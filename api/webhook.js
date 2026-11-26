@@ -137,6 +137,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
           email,
           name: name === 'Anonymous' ? sanitizeName(customerName) : name,
           category,
+          receiptUrl: invoice.hosted_invoice_url || '',
           displayKg: category === 'anual' ? contribution.kg * 12 : contribution.kg,
         },
         invoiceId,
@@ -206,10 +207,26 @@ async function sendReceiptForContribution(contribution, details, eventId, paymen
   try {
     const name = details.name === 'Anonymous' ? '' : details.name;
     const category = details.category;
+    const siteUrl = String(process.env.SITE_URL || '').replace(/\/$/, '');
+    const receiptUrl = details.receiptUrl || (
+      siteUrl &&
+      typeof paymentReference === 'string' &&
+      paymentReference.startsWith('cs_')
+        ? `${siteUrl}/carbonpocket-calculator/sucesso.html?session_id=${encodeURIComponent(paymentReference)}`
+        : ''
+    );
+    if (!receiptUrl) {
+      console.warn('RECEIPT_EMAIL_URL_UNAVAILABLE', {
+        event_id: eventId,
+        payment_reference: paymentReference,
+        code: contribution.code,
+      });
+    }
     const result = await sendContributionReceipt(db, {
       code: contribution.code,
       email: details.email,
       name,
+      receiptUrl,
       badge: category === 'anual'
         ? 'https://carbonpocket.app/carbonpocket-calculator/contributors/icons/annual-badge.png'
         : category === 'mensal'

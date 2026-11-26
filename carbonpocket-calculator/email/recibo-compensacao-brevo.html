@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <!-- Brevo params: nome (use "Contributor" if empty), badge_usuario (badge icon URL or empty), emissao_kg, email, codigo_registro. -->
+  <!-- Brevo params: nome, emissao_kg, email, codigo_registro, recibo_url. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,6 +44,7 @@
                     </td>
                     <td valign="top" align="left" style="padding:12px 0;border-bottom:1px solid rgba(234,245,233,.1);color:#a5f3c7;font-size:15px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere;">
                       {{ params.nome }}
+                      {% if params.badge_usuario %}
                       <img
                         src="{{ params.badge_usuario }}"
                         width="24"
@@ -51,6 +52,7 @@
                         alt=""
                         style="display:inline-block;width:24px;height:24px;margin-left:6px;border:0;vertical-align:middle;"
                       />
+                      {% endif %}
                     </td>
                   </tr>
                   <tr>
@@ -86,6 +88,13 @@
                     </td>
                   </tr>
                 </table>
+                {% if params.recibo_url %}
+                <p style="margin:20px auto 0;text-align:center;">
+                  <a href="{{ params.recibo_url }}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#72e19a;color:#0b1713;font-size:14px;font-weight:bold;text-decoration:none;">
+                    View receipt
+                  </a>
+                </p>
+                {% endif %}
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:500px;margin:20px auto 0;table-layout:fixed;border:1px solid rgba(234,245,233,.16);border-radius:10px;background:rgba(11,23,19,.45);">
                   <tr>
                     <td style="padding:14px 16px;color:#b9c8bc;font-size:13px;line-height:1.6;">
