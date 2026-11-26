@@ -112,7 +112,11 @@
             </nav>
           </section>
         </div>
-        <p class="compensation-service-link"><a id="back-link" href="https://carbonpocket.app/carbonpocket-calculator/"></a></p>
+        <p class="compensation-service-link">
+          <a id="back-link" href="https://carbonpocket.app/carbonpocket-calculator/"></a>
+          <span aria-hidden="true"> · </span>
+          <a id="home-link" href="/"></a>
+        </p>
       </section>
     </main>
     <script>
@@ -309,6 +313,7 @@
         setText('page-previous', t('previous'));
         setText('page-next', t('next'));
         setText('back-link', t('back'));
+        setText('home-link', t('backHome'));
         document.getElementById('contributor-search').placeholder = t('search');
 
         setOptions(document.getElementById('plan-filter'), [

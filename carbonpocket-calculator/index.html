@@ -368,7 +368,11 @@
               <ul data-verification-list></ul>
             </details>
           </aside>
-          <button type="button" class="creditos-comprar">Buy carbon compensation</button>
+          <div class="checkout-acoes">
+            <button type="button" class="button button-primary" data-categoria="avulso">Compensate once</button>
+            <button type="button" class="button button-primary" data-categoria="mensal"><span class="checkout-plan-icon" aria-hidden="true"><img src="./contributors/icons/monthly-badge.png" alt=""></span><span>Monthly subscription</span></button>
+            ${ANNUAL_ENABLED ? '<button type="button" class="button button-primary" data-categoria="anual"><span class="checkout-plan-icon" aria-hidden="true"><img src="./contributors/icons/annual-badge.png" alt=""></span><span>Annual subscription - 15% off</span></button>' : ''}
+          </div>
           <p class="creditos-erro" role="alert"></p>
         `;
 
@@ -452,28 +456,38 @@
           });
         });
 
-        secao.querySelector('.creditos-comprar').addEventListener('click', async (evento) => {
-          const botao = evento.currentTarget;
-          const mensagemErro = secao.querySelector('.creditos-erro');
-          const nome = document.getElementById('nome').value.trim();
-          const email = document.getElementById('email').value.trim();
+        secao.querySelectorAll('[data-categoria]').forEach((botao) => {
+          const conteudoOriginal = botao.innerHTML;
+          botao.addEventListener('click', async () => {
+            const mensagemErro = secao.querySelector('.creditos-erro');
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const exibirNome =
+              document.getElementById('public-name-consent')?.checked === true;
 
-          mensagemErro.textContent = '';
-          botao.disabled = true;
-          botao.textContent = 'Redirecting...';
+            mensagemErro.textContent = '';
+            botao.disabled = true;
+            botao.textContent = 'Redirecting...';
 
-          try {
-            await irParaCheckout('avulso', ultimoValorValido, nome, email);
-          } catch (erro) {
-            botao.disabled = false;
-            botao.textContent = 'Buy carbon compensation';
-            if (erro.status === 400) {
-              mensagemErro.textContent =
-                'Unable to start checkout. Please check the amount and try again.';
-            } else if (erro.message === 'Email is required') {
-              mensagemErro.textContent = 'Please enter your email address.';
-            } else {
-              mensagemErro.textContent = 'Unable to start checkout right now.';
+            try {
+              await irParaCheckout(
+                botao.dataset.categoria,
+                ultimoValorValido,
+                nome,
+                email,
+                exibirNome,
+              );
+            } catch (erro) {
+              botao.disabled = false;
+              botao.innerHTML = conteudoOriginal;
+              if (erro.status === 400) {
+                mensagemErro.textContent =
+                  'Unable to start checkout. Please check the amount and try again.';
+              } else if (erro.message === 'Email is required') {
+                mensagemErro.textContent = 'Please enter your email address.';
+              } else {
+                mensagemErro.textContent = 'Unable to start checkout right now.';
+              }
             }
           }
         });

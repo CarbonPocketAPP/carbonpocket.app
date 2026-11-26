@@ -7,7 +7,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Rank by', recent: 'Most recent', highestKg: 'Most kg contributed', mostMonths: 'Most months contributing', longestStreak: 'Longest current streak',
     pageSize: 'Per page', page: 'Page', previous: 'Previous', next: 'Next', noResults: 'No contributors match these filters.',
     noNames: 'No contributors have chosen to publish their names.', starterBadge: 'Sprout', foundersBadge: 'Founder', streak: 'compensation streak',
-    month: 'month contributing', months: 'months contributing', contributorsCol: 'Contributors', notInformed: 'Not informed', back: 'Back to calculator',
+    month: 'month contributing', months: 'months contributing', contributorsCol: 'Contributors', notInformed: 'Not informed', back: 'Back to calculator', backHome: 'Back to main site',
   },
   pt: {
     title: 'Nossos colaboradores', intro: 'Reconhecemos quem ajuda a financiar a compensação de carbono. Esta página não é um registro público de aposentadoria de créditos.',
@@ -17,7 +17,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Ordenar por', recent: 'Mais recentes', highestKg: 'Mais kg contribuídos', mostMonths: 'Mais meses contribuindo', longestStreak: 'Maior sequência atual',
     pageSize: 'Por página', page: 'Página', previous: 'Anterior', next: 'Próxima', noResults: 'Nenhum colaborador corresponde aos filtros.',
     noNames: 'Nenhum colaborador escolheu publicar o nome.', starterBadge: 'Sprout', foundersBadge: 'Fundador', streak: 'sequência de compensação',
-    month: 'mês contribuindo', months: 'meses contribuindo', contributorsCol: 'Colaboradores', notInformed: 'Não informado', back: 'Voltar à calculadora',
+    month: 'mês contribuindo', months: 'meses contribuindo', contributorsCol: 'Colaboradores', notInformed: 'Não informado', back: 'Voltar à calculadora', backHome: 'Voltar à página principal',
   },
   es: {
     title: 'Nuestros colaboradores', intro: 'Reconocemos a quienes ayudan a financiar la compensación de carbono. Esta página no es un registro público de retiro de créditos.',
@@ -27,7 +27,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Ordenar por', recent: 'Más recientes', highestKg: 'Más kg aportados', mostMonths: 'Más meses contribuyendo', longestStreak: 'Mayor racha actual',
     pageSize: 'Por página', page: 'Página', previous: 'Anterior', next: 'Siguiente', noResults: 'Ningún colaborador coincide con estos filtros.',
     noNames: 'Ningún colaborador eligió publicar su nombre.', starterBadge: 'Sprout', foundersBadge: 'Fundador', streak: 'racha de compensación',
-    month: 'mes contribuyendo', months: 'meses contribuyendo', contributorsCol: 'Colaboradores', notInformed: 'No informado', back: 'Volver a la calculadora',
+    month: 'mes contribuyendo', months: 'meses contribuyendo', contributorsCol: 'Colaboradores', notInformed: 'No informado', back: 'Volver a la calculadora', backHome: 'Volver al sitio principal',
   },
   fr: {
     title: 'Nos contributeurs', intro: 'Nous remercions les personnes qui contribuent au financement de la compensation carbone. Cette page ne constitue pas un registre public de retrait.',
@@ -37,7 +37,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Trier par', recent: 'Plus récents', highestKg: 'Plus grand volume (kg)', mostMonths: 'Plus de mois de contribution', longestStreak: 'Plus longue série actuelle',
     pageSize: 'Par page', page: 'Page', previous: 'Précédent', next: 'Suivant', noResults: 'Aucun contributeur ne correspond aux filtres.',
     noNames: 'Aucun contributeur n’a choisi de publier son nom.', starterBadge: 'Sprout', foundersBadge: 'Fondateur', streak: 'série de compensation',
-    month: 'mois de contribution', months: 'mois de contribution', contributorsCol: 'Contributeurs', notInformed: 'Non renseigné', back: 'Retour au calculateur',
+    month: 'mois de contribution', months: 'mois de contribution', contributorsCol: 'Contributeurs', notInformed: 'Non renseigné', back: 'Retour au calculateur', backHome: 'Retour au site principal',
   },
   de: {
     title: 'Unsere Unterstützer', intro: 'Wir würdigen alle, die zur Finanzierung des CO₂-Ausgleichs beitragen. Diese Seite ist kein öffentliches Register für Stilllegungen.',
@@ -47,7 +47,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Sortieren nach', recent: 'Neueste', highestKg: 'Meiste kg beigetragen', mostMonths: 'Meiste Beitragsmonate', longestStreak: 'Längste aktuelle Serie',
     pageSize: 'Pro Seite', page: 'Seite', previous: 'Zurück', next: 'Weiter', noResults: 'Keine Unterstützer entsprechen diesen Filtern.',
     noNames: 'Niemand hat der Veröffentlichung des Namens zugestimmt.', starterBadge: 'Sprout', foundersBadge: 'Gründer', streak: 'Ausgleichsserie',
-    month: 'Beitragsmonat', months: 'Beitragsmonate', contributorsCol: 'Unterstützer', notInformed: 'Nicht angegeben', back: 'Zurück zum Rechner',
+    month: 'Beitragsmonat', months: 'Beitragsmonate', contributorsCol: 'Unterstützer', notInformed: 'Nicht angegeben', back: 'Zurück zum Rechner', backHome: 'Zur Hauptseite',
   },
   it: {
     title: 'I nostri sostenitori', intro: 'Riconosciamo chi contribuisce a finanziare la compensazione delle emissioni. Questa pagina non è un registro pubblico dei ritiri.',
@@ -57,7 +57,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Ordina per', recent: 'Più recenti', highestKg: 'Più kg contribuiti', mostMonths: 'Più mesi di contributo', longestStreak: 'Sequenza attuale più lunga',
     pageSize: 'Per pagina', page: 'Pagina', previous: 'Precedente', next: 'Successiva', noResults: 'Nessun sostenitore corrisponde ai filtri.',
     noNames: 'Nessun sostenitore ha scelto di pubblicare il proprio nome.', starterBadge: 'Sprout', foundersBadge: 'Fondatore', streak: 'sequenza di compensazione',
-    month: 'mese di contributo', months: 'mesi di contributo', contributorsCol: 'Sostenitori', notInformed: 'Non indicato', back: 'Torna al calcolatore',
+    month: 'mese di contributo', months: 'mesi di contributo', contributorsCol: 'Sostenitori', notInformed: 'Non indicato', back: 'Torna al calcolatore', backHome: 'Torna al sito principale',
   },
   ja: {
     title: '貢献者', intro: '炭素補償の資金を支援する皆さまに感謝します。このページは公開退却記録ではありません。',
@@ -67,7 +67,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: '並べ替え', recent: '新しい順', highestKg: '貢献 kg 数順', mostMonths: '貢献月数順', longestStreak: '現在の連続期間順',
     pageSize: '表示件数', page: 'ページ', previous: '前へ', next: '次へ', noResults: '条件に一致する貢献者はいません。',
     noNames: '名前の公開を選択した貢献者はいません。', starterBadge: 'Sprout', foundersBadge: '創設者', streak: '補償の連続期間',
-    month: '貢献月', months: '貢献月数', contributorsCol: '貢献者', notInformed: '未記入', back: '計算機に戻る',
+    month: '貢献月', months: '貢献月数', contributorsCol: '貢献者', notInformed: '未記入', back: '計算機に戻る', backHome: 'メインページに戻る',
   },
   ko: {
     title: '기여자', intro: '탄소 보상 재원 마련에 도움을 주신 분들께 감사드립니다. 이 페이지는 공개적인 크레딧 폐기 기록이 아닙니다.',
@@ -77,7 +77,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: '정렬 기준', recent: '최신순', highestKg: '기여 kg 순', mostMonths: '기여 개월 순', longestStreak: '현재 연속 기간 순',
     pageSize: '페이지당 표시', page: '페이지', previous: '이전', next: '다음', noResults: '필터와 일치하는 기여자가 없습니다.',
     noNames: '이름 공개를 선택한 기여자가 없습니다.', starterBadge: 'Sprout', foundersBadge: '창립자', streak: '보상 연속 기간',
-    month: '기여 개월', months: '기여 개월', contributorsCol: '기여자', notInformed: '미입력', back: '계산기로 돌아가기',
+    month: '기여 개월', months: '기여 개월', contributorsCol: '기여자', notInformed: '미입력', back: '계산기로 돌아가기', backHome: '메인 페이지로 돌아가기',
   },
   zh: {
     title: '贡献者', intro: '感谢为碳补偿提供支持的每一位贡献者。本页面不是公开的碳信用注销记录。',
@@ -87,7 +87,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: '排序方式', recent: '最近贡献', highestKg: '贡献量最高', mostMonths: '贡献月份最多', longestStreak: '当前连续时间最长',
     pageSize: '每页显示', page: '页', previous: '上一页', next: '下一页', noResults: '没有符合筛选条件的贡献者。',
     noNames: '目前没有贡献者选择公开姓名。', starterBadge: 'Sprout', foundersBadge: '创始人', streak: '连续补偿',
-    month: '贡献月份', months: '贡献月份', contributorsCol: '贡献者', notInformed: '未提供', back: '返回计算器',
+    month: '贡献月份', months: '贡献月份', contributorsCol: '贡献者', notInformed: '未提供', back: '返回计算器', backHome: '返回主页',
   },
   ru: {
     title: 'Наши участники', intro: 'Благодарим всех, кто помогает финансировать компенсацию выбросов. Эта страница не является публичным реестром погашения кредитов.',
@@ -97,7 +97,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Сортировка', recent: 'Сначала новые', highestKg: 'Больше всего кг', mostMonths: 'Больше месяцев участия', longestStreak: 'Самая длинная серия сейчас',
     pageSize: 'На странице', page: 'Страница', previous: 'Назад', next: 'Далее', noResults: 'Нет участников, соответствующих фильтрам.',
     noNames: 'Никто не выбрал публикацию своего имени.', starterBadge: 'Sprout', foundersBadge: 'Основатель', streak: 'серия компенсации',
-    month: 'месяц участия', months: 'месяцев участия', contributorsCol: 'Участники', notInformed: 'Не указано', back: 'Вернуться к калькулятору',
+    month: 'месяц участия', months: 'месяцев участия', contributorsCol: 'Участники', notInformed: 'Не указано', back: 'Вернуться к калькулятору', backHome: 'На главную страницу',
   },
   ar: {
     title: 'المساهمون', intro: 'نقدّر كل من يساعد في تمويل تعويض الكربون. هذه الصفحة ليست سجلًا عامًا لإلغاء أرصدة الكربون.',
@@ -107,7 +107,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'ترتيب حسب', recent: 'الأحدث', highestKg: 'أعلى مساهمة بالكجم', mostMonths: 'أكثر أشهر مساهمة', longestStreak: 'أطول سلسلة حالية',
     pageSize: 'لكل صفحة', page: 'صفحة', previous: 'السابق', next: 'التالي', noResults: 'لا يوجد مساهمون يطابقون عوامل التصفية.',
     noNames: 'لم يختر أي مساهم نشر اسمه.', starterBadge: 'Sprout', foundersBadge: 'المؤسس', streak: 'سلسلة التعويض',
-    month: 'شهر مساهمة', months: 'أشهر مساهمة', contributorsCol: 'المساهمون', notInformed: 'غير محدد', back: 'العودة إلى الحاسبة',
+    month: 'شهر مساهمة', months: 'أشهر مساهمة', contributorsCol: 'المساهمون', notInformed: 'غير محدد', back: 'العودة إلى الحاسبة', backHome: 'العودة إلى الصفحة الرئيسية',
   },
   sv: {
     title: 'Våra bidragsgivare', intro: 'Vi uppmärksammar dem som hjälper till att finansiera klimatkompensation. Sidan är inte ett offentligt register över krediter som dragits in.',
@@ -117,6 +117,6 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     sort: 'Rangordna efter', recent: 'Senaste', highestKg: 'Flest bidragna kg', mostMonths: 'Flest bidragsmånader', longestStreak: 'Längsta aktuella följd',
     pageSize: 'Per sida', page: 'Sida', previous: 'Föregående', next: 'Nästa', noResults: 'Inga bidragsgivare matchar filtren.',
     noNames: 'Ingen har valt att publicera sitt namn.', starterBadge: 'Sprout', foundersBadge: 'Grundare', streak: 'kompensationsföljd',
-    month: 'bidragsmånad', months: 'bidragsmånader', contributorsCol: 'Bidragsgivare', notInformed: 'Inte angivet', back: 'Tillbaka till kalkylatorn',
+    month: 'bidragsmånad', months: 'bidragsmånader', contributorsCol: 'Bidragsgivare', notInformed: 'Inte angivet', back: 'Tillbaka till kalkylatorn', backHome: 'Tillbaka till huvudsidan',
   },
 };

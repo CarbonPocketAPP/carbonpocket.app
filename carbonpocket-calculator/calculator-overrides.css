@@ -230,8 +230,7 @@
   margin: 14px 0;
 }
 
-.creditos-presets button,
-.creditos-comprar {
+.creditos-presets button {
   min-height: 36px;
   padding: 7px 12px;
   border: 1px solid rgba(234, 245, 233, 0.2);
@@ -243,15 +242,9 @@
   cursor: pointer;
 }
 
-.creditos-presets button:hover,
-.creditos-comprar:hover {
+.creditos-presets button:hover {
   border-color: rgba(114, 225, 154, 0.6);
   color: #eaf5e9;
-}
-
-.creditos-comprar:disabled {
-  cursor: wait;
-  opacity: 0.65;
 }
 
 .creditos-avulsos .creditos-erro {
