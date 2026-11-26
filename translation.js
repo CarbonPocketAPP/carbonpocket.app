@@ -9,6 +9,7 @@ const translations = {
         nav_global: 'Global',
         nav_partners: 'Partners',
         nav_plans: 'Plans',
+        nav_contributors: 'Contributors',
         hero_title: 'Know your <span>carbon story</span>',
         hero_sub: 'CarbonPocket calculates your personal footprint based on real emission factors for <strong>96 countries</strong> - and helps you reduce it.',
         btn_appstore: 'Download on App Store',
@@ -157,6 +158,7 @@ const translations = {
         nav_global: 'Global',
         nav_partners: 'Parceiros',
         nav_plans: 'Planos',
+        nav_contributors: 'Colaboradores',
         hero_title: 'Conheça sua <span>história</span> de carbono',
         hero_sub: 'O CarbonPocket calcula sua pegada pessoal com base em fatores reais de emissão para <strong>96 países</strong> - e ajuda você a reduzi-la.',
         btn_appstore: 'Baixar na App Store',
@@ -308,6 +310,7 @@ const translations = {
     nav_global: 'Global',
     nav_partners: 'Socios',
     nav_plans: 'Planes',
+    nav_contributors: 'Colaboradores',
 
     hero_title: 'Conoce tu <span>historia</span> de carbono',
     hero_sub: 'CarbonPocket calcula tu huella personal basada en factores reales de emisión para <strong>96 países</strong> - y te ayuda a reducirla.',
@@ -464,6 +467,7 @@ const translations = {
     nav_global: 'Monde',
     nav_partners: 'Partenaires',
     nav_plans: 'Forfaits',
+    nav_contributors: 'Contributeurs',
 
     hero_title: 'Connaissez votre <span>histoire</span> carbone',
     hero_sub: 'CarbonPocket calcule votre empreinte personnelle basée sur des facteurs d\'émission réels pour <strong>96 pays</strong> - et vous aide à la réduire.',
@@ -620,6 +624,7 @@ const translations = {
     nav_global: 'Global',
     nav_partners: 'Partner',
     nav_plans: 'Pläne',
+    nav_contributors: 'Mitwirkende',
 
     hero_title: 'Kenn deine <span>CO₂-Geschichte</span>',
     hero_sub: 'CarbonPocket berechnet deinen persönlichen Fußabdruck basierend auf echten Emissionsfaktoren für <strong>96 Länder</strong> - und hilft dir, ihn zu reduzieren.',
@@ -776,6 +781,7 @@ const translations = {
     nav_global: 'Globale',
     nav_partners: 'Partner',
     nav_plans: 'Piani',
+    nav_contributors: 'Contributori',
 
     hero_title: 'Conosci la tua <span>storia</span> di carbonio',
     hero_sub: 'CarbonPocket calcola la tua impronta personale basata su fattori di emissione reali per <strong>96 paesi</strong> - e ti aiuta a ridurla.',
@@ -932,6 +938,7 @@ const translations = {
     nav_global: '全球',
     nav_partners: '合作伙伴',
     nav_plans: '方案',
+    nav_contributors: '贡献者',
 
     hero_title: '了解您的<span>碳</span>故事',
     hero_sub: 'CarbonPocket 基于<strong>96个国家</strong>的真实排放因子计算您的个人碳足迹 - 并帮助您减少它。',
@@ -1088,6 +1095,7 @@ const translations = {
     nav_global: 'グローバル',
     nav_partners: 'パートナー',
     nav_plans: 'プラン',
+    nav_contributors: '貢献者',
 
     hero_title: 'あなたの<span>カーボン</span>ストーリーを知ろう',
     hero_sub: 'CarbonPocketは<strong>96カ国</strong>の実際の排出係数に基づいて個人のカーボンフットプリントを計算し、削減を支援します。',
@@ -1244,6 +1252,7 @@ const translations = {
     nav_global: '글로벌',
     nav_partners: '파트너',
     nav_plans: '요금제',
+    nav_contributors: '기여자',
 
     hero_title: '당신의 <span>탄소</span> 이야기를 알아보세요',
     hero_sub: 'CarbonPocket은 <strong>96개국</strong>의 실제 배출 계수를 기반으로 개인 탄소 발자국을 계산하고 줄이는 것을 도와줍니다.',
@@ -1400,6 +1409,7 @@ const translations = {
     nav_global: 'Глобальный',
     nav_partners: 'Партнёры',
     nav_plans: 'Планы',
+    nav_contributors: 'Участники',
 
     hero_title: 'Узнайте свою <span>углеродную</span> историю',
     hero_sub: 'CarbonPocket рассчитывает ваш личный углеродный след на основе реальных коэффициентов выбросов для <strong>96 стран</strong> - и помогает его сократить.',
@@ -1556,6 +1566,7 @@ const translations = {
     nav_global: 'العالمي',
     nav_partners: 'الشركاء',
     nav_plans: 'الخطط',
+    nav_contributors: 'المساهمون',
 
     hero_title: 'اعرف <span>قصة</span> الكربون الخاصة بك',
     hero_sub: 'CarbonPocket يحسب بصمتك الشخصية بناءً على عوامل انبعاثات حقيقية لـ <strong>96 دولة</strong> - ويساعدك على تقليلها.',
@@ -1712,6 +1723,7 @@ const translations = {
     nav_global: 'Globalt',
     nav_partners: 'Partner',
     nav_plans: 'Planer',
+    nav_contributors: 'Bidragsgivare',
 
     hero_title: 'Känn din <span>kolberättelse</span>',
     hero_sub: 'CarbonPocket beräknar ditt personliga fotavtryck baserat på verkliga utsläppsfaktorer för <strong>96 länder</strong> - och hjälper dig att minska det.',

@@ -494,21 +494,25 @@
           }
         });
 
-        const rodape = document.querySelector('footer');
-        if (rodape && !document.getElementById('calculator-footer-links')) {
-          const bloco = document.createElement('p');
-          bloco.id = 'calculator-footer-links';
-          bloco.className = 'calculator-footer-links';
+        const topo = document.querySelector('.topbar');
+        if (topo && !document.getElementById('calculator-header-links')) {
+          const bloco = document.createElement('nav');
+          bloco.id = 'calculator-header-links';
+          bloco.className = 'calculator-header-links';
           const contribuidores = document.createElement('a');
           contribuidores.href = 'https://carbonpocket.app/carbonpocket-calculator/contributors/';
-          contribuidores.textContent = 'View contributors';
+          contribuidores.textContent = 'Contributors';
           const servico = document.createElement('a');
           servico.href = 'https://carbonpocket.app/compensation-service/';
           servico.target = '_blank';
           servico.rel = 'noopener noreferrer';
           servico.textContent = 'Learn about carbon compensation';
-          bloco.append(contribuidores, document.createTextNode(' · '), servico);
-          rodape.appendChild(bloco);
+          const separador = document.createElement('span');
+          separador.className = 'calculator-header-links-sep';
+          separador.setAttribute('aria-hidden', 'true');
+          separador.textContent = '·';
+          bloco.append(contribuidores, separador, servico);
+          topo.insertBefore(bloco, topo.firstChild);
         }
       }
 

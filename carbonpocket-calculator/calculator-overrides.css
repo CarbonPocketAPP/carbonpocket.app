@@ -444,19 +444,67 @@
   color: #72e19a;
 }
 
-.calculator-footer-links {
-  margin: 0;
-  text-align: right;
+.calculator-header-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: #9daea3;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
-.calculator-footer-links a {
-  color: #9fb0a2;
+.calculator-header-links a {
+  color: inherit;
   text-decoration: none;
 }
 
-.calculator-footer-links a:hover {
+.calculator-header-links a:hover,
+.calculator-header-links a:focus-visible {
   color: #72e19a;
   text-decoration: underline;
+}
+
+.calculator-header-links-sep {
+  color: rgba(157, 174, 163, 0.5);
+}
+
+@media (max-width: 720px) {
+  .calculator-header-links-sep,
+  .calculator-header-links a:last-of-type {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    padding: 12px 0;
+    gap: 8px;
+  }
+
+  .brand {
+    position: static;
+    transform: none;
+    order: 1;
+  }
+
+  .calculator-header-links {
+    margin: 0;
+    align-self: flex-start;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .calculator-header-links-sep,
+  .calculator-header-links a:last-of-type {
+    display: inline;
+  }
 }
 
 .checkout-sucesso {
