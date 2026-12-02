@@ -12,7 +12,6 @@ const rootFiles = [
   '01-onboarding-welcome-dark.jpg',
   '02-results-ring-dark.jpg',
   '03-recommendations-dark.jpg',
-  'estrutura-da-landing-page-carbonpocket.svg',
   'sitemap.xml',
   'CNAME',
   '_headers',
