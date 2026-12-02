@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { sanitizeName } from './name.js';
+import { reportError } from '../lib/sentry.js';
 
 const priceIds = {
   unico: process.env.STRIPE_PRICE_UNICO,
@@ -165,6 +166,10 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('ERRO_STRIPE_CHECKOUT', error.type, error.code, error.param);
+    await reportError(error, {
+      route: '/api/checkout',
+      tags: { stripe_type: error?.type, stripe_code: error?.code },
+    });
     return res.status(500).json({
       erro: 'Unable to start payment',
     });

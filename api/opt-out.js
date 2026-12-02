@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { eq } from 'drizzle-orm';
 import { db } from '../lib/db.js';
 import { attestations, contributorProfiles } from '../lib/schema.js';
+import { reportError } from '../lib/sentry.js';
 
 const responseMessage = 'Your request has been received.';
 const CODE_RE = /^CP-\d{4}-[A-HJ-NP-Z2-9]{8}$/;
@@ -100,6 +101,7 @@ export default async function handler(req, res) {
     }
   } catch (error) {
     console.error('ERRO_STRIPE_EXCLUSAO_NOME', error?.type, error?.code);
+    await reportError(error, { route: '/api/opt-out' });
     return res.status(503).json({ message: 'Unable to process request. Please try again later.' });
   }
 
