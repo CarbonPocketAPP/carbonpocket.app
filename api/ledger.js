@@ -1,5 +1,6 @@
 import { desc, eq, sql } from 'drizzle-orm';
 import { db } from '../lib/db.js';
+import { reportError } from '../lib/sentry.js';
 import { attestations, retirementBatches } from '../lib/schema.js';
 
 export default async function handler(req, res) {
@@ -71,6 +72,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ rounds });
   } catch (error) {
     console.error('ERRO_BANCO_LEDGER', error.name, error.code);
+    await reportError(error, { route: '/api/ledger' });
     return res.status(503).json({ error: 'ledger_unavailable' });
   }
 }

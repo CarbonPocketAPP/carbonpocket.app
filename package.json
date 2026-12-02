@@ -1,6 +1,7 @@
 {
   "type": "module",
   "dependencies": {
+    "@sentry/node": "11.22.0",
     "@vercel/functions": "^3.11.2",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
