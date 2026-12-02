@@ -3,7 +3,6 @@ import { eq } from 'drizzle-orm';
 import { sanitizeName } from './name.js';
 import { db } from '../lib/db.js';
 import { attestations } from '../lib/schema.js';
-import { reportError } from '../lib/sentry.js';
 
 function formatarBRL(centavos) {
   if (centavos === null || centavos === undefined) return null;
@@ -51,7 +50,6 @@ export default async function handler(req, res) {
       databaseCode = contribution?.code ?? null;
     } catch (error) {
       console.error('ERRO_COD_REGISTRO_CONTRIBUICAO', error.name, error.code);
-      await reportError(error, { route: '/api/session', tags: { step: 'attestation_lookup' } });
     }
 
     return res.status(200).json({
@@ -76,10 +74,6 @@ export default async function handler(req, res) {
       return res.status(404).json({ erro: 'Payment not found' });
     }
     console.error('ERRO_STRIPE_SESSAO', error?.type, error?.code, error?.statusCode);
-    await reportError(error, {
-      route: '/api/session',
-      tags: { stripe_type: error?.type, stripe_code: error?.code },
-    });
     return res.status(500).json({ erro: 'Unable to retrieve payment' });
   }
 }

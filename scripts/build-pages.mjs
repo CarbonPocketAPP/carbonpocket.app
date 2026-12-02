@@ -7,8 +7,6 @@ const output = path.join(root, 'public');
 const rootFiles = [
   'index.html',
   'translation.js',
-  'sentry.min.js',
-  'sentry-init.js',
   'brand.css',
   'icon.png',
   '01-onboarding-welcome-dark.jpg',

@@ -1,6 +1,5 @@
 import { asc, eq } from 'drizzle-orm';
 import { db, withDbRetry } from '../lib/db.js';
-import { reportError } from '../lib/sentry.js';
 import { contributorPayments, contributorProfiles } from '../lib/schema.js';
 
 export default async function handler(req, res) {
@@ -197,7 +196,6 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('ERRO_NEON_CONTRIBUINTES', error?.name, error?.code, error?.message);
-    await reportError(error, { route: '/api/contributors' });
     return res.status(500).json({ erro: 'Unable to load contributors' });
   }
 }
