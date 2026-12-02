@@ -1,5 +1,5 @@
 import { asc, eq } from 'drizzle-orm';
-import { db } from '../lib/db.js';
+import { db, withDbRetry } from '../lib/db.js';
 import { contributorPayments, contributorProfiles } from '../lib/schema.js';
 
 export default async function handler(req, res) {
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const rows = await db
+    const rows = await withDbRetry(() => db
       .select({
         paymentId: contributorPayments.id,
         contributorId: contributorProfiles.id,
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         contributorProfiles,
         eq(contributorPayments.contributorId, contributorProfiles.id),
       )
-      .orderBy(asc(contributorPayments.occurredAt));
+      .orderBy(asc(contributorPayments.occurredAt)));
 
     const yearStats = new Map();
     const countryStats = new Map();
@@ -195,7 +195,7 @@ export default async function handler(req, res) {
       updated_at: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('ERRO_NEON_CONTRIBUINTES', error?.name);
+    console.error('ERRO_NEON_CONTRIBUINTES', error?.name, error?.code, error?.message);
     return res.status(500).json({ erro: 'Unable to load contributors' });
   }
 }
