@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#0b1713" />
     <title>Our contributors | CarbonPocket</title>
     <link rel="stylesheet" href="../assets/index-hQOtl3ms.css" />
-    <link rel="stylesheet" href="../calculator-overrides.css" />
+    <link rel="stylesheet" href="../calculator-overrides.css?v=2" />
     <script src="../countries.js"></script>
-    <script src="./translations.js"></script>
+    <script src="./translations.js?v=2"></script>
     <style>
       .contributors-language-bar { width: auto; margin: 0 0 18px auto; padding: 0; background: transparent; text-align: right; }
       .contributors-language-bar .lang-select { max-width: min(230px, calc(100vw - 48px)); }
@@ -22,6 +22,21 @@
         border-radius: 9px; background: #102119; color: #eaf5e9; font: inherit;
       }
       .contributors-list li { align-items: center; }
+      #contributors-title, #contributors-list-title {
+        color: #f3f1e7; font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: -0.04em;
+        text-transform: uppercase; line-height: 1.05;
+      }
+      #contributors-title { font-size: clamp(26px, 6vw, 34px); }
+      #contributors-list-title { font-size: 20px; }
+      .contributor-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .contributor-medal {
+        flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%; color: #1a1408; font-size: 14px; font-weight: 800;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.22), 0 0 0 2px rgba(255,255,255,.08);
+      }
+      .medal-1 { background: radial-gradient(circle at 35% 30%, #fff3b0, #f5c542 45%, #b8860b); }
+      .medal-2 { background: radial-gradient(circle at 35% 30%, #ffffff, #c9d1d6 45%, #8a959c); }
+      .medal-3 { background: radial-gradient(circle at 35% 30%, #ffd9b3, #cd7f32 45%, #8b4f1d); color: #fff4e8; }
       .contributor-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
       .contributor-name { color: #eaf5e9; font-weight: 650; overflow-wrap: anywhere; }
       .contributor-badges { display: inline-flex; align-items: center; gap: 7px; }
@@ -229,8 +244,27 @@
         const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
         list.replaceChildren();
 
+        const topRanks = new Map(
+          [...allContributors]
+            .filter((person) => (Number(person.kg) || 0) > 0)
+            .sort((a, b) => (Number(b.kg) || 0) - (Number(a.kg) || 0) || a.contributedAt - b.contributedAt)
+            .slice(0, 3)
+            .map((person, index) => [person, index + 1]),
+        );
+
         for (const person of pageItems) {
           const item = document.createElement('li');
+          const main = document.createElement('div');
+          main.className = 'contributor-main';
+          const rank = topRanks.get(person);
+          if (rank) {
+            const medal = document.createElement('span');
+            medal.className = `contributor-medal medal-${rank}`;
+            medal.textContent = String(rank);
+            medal.title = `${t('rankLabel')} ${rank}`;
+            medal.setAttribute('aria-label', `${t('rankLabel')} ${rank}`);
+            main.appendChild(medal);
+          }
           const identity = document.createElement('div');
           identity.className = 'contributor-identity';
           const name = document.createElement('strong');
@@ -268,7 +302,8 @@
           const quantity = document.createElement('span');
           quantity.className = 'contributor-kg';
           quantity.textContent = `${kgFormatter.format(Number(person.kg) || 0)} kg`;
-          item.append(identity, quantity);
+          main.appendChild(identity);
+          item.append(main, quantity);
           list.appendChild(item);
         }
 

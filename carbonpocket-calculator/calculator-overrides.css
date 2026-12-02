@@ -410,8 +410,18 @@
   line-height: 1.45;
 }
 
-.checkout-erro {
-  color: #ffb4a8;
+.checkout-erro,
+.creditos-avulsos .creditos-erro {
+  margin-top: 10px;
+  color: #ff5c5c;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.checkout-erro:empty,
+.creditos-avulsos .creditos-erro:empty {
+  display: none;
 }
 
 .checkout-parceiro {
