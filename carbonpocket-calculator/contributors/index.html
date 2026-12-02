@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../assets/index-hQOtl3ms.css" />
     <link rel="stylesheet" href="../calculator-overrides.css?v=3" />
     <script src="../countries.js"></script>
-    <script src="./translations.js?v=2"></script>
+    <script src="./translations.js?v=3"></script>
     <style>
       .contributors-language-bar { width: auto; margin: 0 0 18px auto; padding: 0; background: transparent; text-align: right; }
       .contributors-language-bar .lang-select { max-width: min(230px, calc(100vw - 48px)); }
@@ -22,6 +22,25 @@
         border-radius: 9px; background: #102119; color: #eaf5e9; font: inherit;
       }
       .contributors-list li { align-items: center; }
+      .plan-picker-field { display: grid; gap: 5px; color: #9fb0a2; font-size: 12px; }
+      .plan-picker { position: relative; }
+      .plan-picker-button, .plan-picker-list li {
+        display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 10px 12px;
+        color: #eaf5e9; font: inherit; font-size: 14px; text-align: start; cursor: pointer;
+      }
+      .plan-picker-button {
+        border: 1px solid rgba(234,245,233,.16); border-radius: 9px; background: #102119;
+      }
+      .plan-picker-button::after { content: ""; margin-inline-start: auto; border: 5px solid transparent; border-top-color: #9fb0a2; transform: translateY(3px); }
+      .plan-picker-list {
+        position: absolute; z-index: 20; inset-inline: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+        border: 1px solid rgba(234,245,233,.16); border-radius: 9px; background: #102119; box-shadow: 0 12px 28px rgba(0,0,0,.4);
+      }
+      .plan-picker-list li { border-radius: 6px; }
+      .plan-picker-list li:hover, .plan-picker-list li.is-active { background: rgba(114,225,154,.12); }
+      .plan-picker-list li[aria-selected="true"] { color: #a5f3c7; }
+      .plan-picker-icon { flex: 0 0 auto; width: 20px; height: 20px; object-fit: contain; }
+      .plan-picker-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       #contributors-title, #contributors-list-title {
         color: #f3f1e7; font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: -0.04em;
         text-transform: uppercase; line-height: 1.05;
@@ -114,7 +133,12 @@
             <div class="contributors-controls">
               <label><span id="search-label"></span><input id="contributor-search" type="search" /></label>
               <label><span id="country-filter-label"></span><select id="country-filter"></select></label>
-              <label><span id="plan-filter-label"></span><select id="plan-filter"></select></label>
+              <div class="plan-picker-field"><span id="plan-filter-label"></span><select id="plan-filter" hidden></select>
+                <div class="plan-picker">
+                  <button id="plan-picker-button" class="plan-picker-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="plan-filter-label plan-picker-button"></button>
+                  <ul id="plan-picker-list" class="plan-picker-list" role="listbox" aria-labelledby="plan-filter-label" hidden></ul>
+                </div>
+              </div>
               <label><span id="sort-label"></span><select id="sort-filter"></select></label>
               <label><span id="page-size-label"></span><select id="page-size"><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
             </div>
@@ -217,6 +241,73 @@
         if (label) badge.appendChild(document.createTextNode(label));
         container.appendChild(badge);
       }
+
+      const planIcons = { mensal: './icons/monthly-badge.png', anual: './icons/annual-badge.png' };
+      const planSelect = document.getElementById('plan-filter');
+      const planButton = document.getElementById('plan-picker-button');
+      const planList = document.getElementById('plan-picker-list');
+
+      function planOptionContent(target, value, label) {
+        target.replaceChildren();
+        if (planIcons[value]) {
+          const icon = document.createElement('img');
+          icon.className = 'plan-picker-icon';
+          icon.src = planIcons[value];
+          icon.alt = '';
+          target.appendChild(icon);
+        }
+        const text = document.createElement('span');
+        text.className = 'plan-picker-label';
+        text.textContent = label;
+        target.appendChild(text);
+      }
+
+      function renderPlanPicker() {
+        const options = Array.from(planSelect.options);
+        const selected = options.find((option) => option.value === planSelect.value) || options[0];
+        if (selected) planOptionContent(planButton, selected.value, selected.textContent);
+        planList.replaceChildren(...options.map((option) => {
+          const item = document.createElement('li');
+          item.role = 'option';
+          item.dataset.value = option.value;
+          item.setAttribute('aria-selected', String(option.value === planSelect.value));
+          planOptionContent(item, option.value, option.textContent);
+          item.addEventListener('click', () => choosePlan(option.value));
+          return item;
+        }));
+      }
+
+      function setPlanListOpen(open) {
+        planList.hidden = !open;
+        planButton.setAttribute('aria-expanded', String(open));
+      }
+
+      function choosePlan(value) {
+        planSelect.value = value;
+        planSelect.dispatchEvent(new Event('change'));
+        renderPlanPicker();
+        setPlanListOpen(false);
+        planButton.focus();
+      }
+
+      planButton.addEventListener('click', () => setPlanListOpen(planList.hidden));
+      planButton.addEventListener('keydown', (event) => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        const options = Array.from(planSelect.options);
+        const index = options.findIndex((option) => option.value === planSelect.value);
+        const next = options[(index + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length];
+        choosePlan(next.value);
+      });
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.plan-picker')) setPlanListOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !planList.hidden) {
+          setPlanListOpen(false);
+          planButton.focus();
+        }
+      });
 
       function visibleContributors() {
         const query = document.getElementById('contributor-search').value.trim().toLocaleLowerCase();
@@ -357,6 +448,7 @@
           { value: 'mensal', label: t('monthly') },
           { value: 'anual', label: t('annual') },
         ], document.getElementById('plan-filter').value || 'all');
+        renderPlanPicker();
         setOptions(document.getElementById('sort-filter'), [
           { value: 'recent', label: t('recent') },
           { value: 'kg', label: t('highestKg') },
