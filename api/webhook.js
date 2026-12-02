@@ -10,6 +10,7 @@ import {
 } from '../lib/contributor-ledger.js';
 import { sendContributionReceipt } from '../lib/receipt-email.js';
 import { db } from '../lib/db.js';
+import { reportError } from '../lib/sentry.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -254,6 +255,11 @@ async function sendReceiptForContribution(contribution, details, eventId, paymen
       code: contribution.code,
       erro: error.name,
     });
+    await reportError(error, {
+      route: '/api/webhook',
+      tags: { step: 'receipt_email' },
+      extra: { event_id: eventId, code: contribution.code },
+    });
   }
 }
 
@@ -411,6 +417,7 @@ export default async function handler(req, res) {
   } catch (error) {
     // Erros inesperados são registrados sem incluir corpo, segredo ou endereço de e-mail.
     console.error('ERRO_PROCESSAMENTO_WEBHOOK', error.name);
+    await reportError(error, { route: '/api/webhook', tags: { stripe_event: event?.type } });
     return res.status(500).json({ erro: 'Unable to process event' });
   }
 }
