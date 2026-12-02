@@ -653,3 +653,20 @@
     gap: 12px;
   }
 }
+
+/* Line breaking for non-Latin scripts */
+html:lang(ja),
+html:lang(zh) {
+  line-break: strict;
+}
+
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html:lang(ja) h1,
+html:lang(ja) h2,
+html:lang(ja) h3 {
+  word-break: auto-phrase;
+}

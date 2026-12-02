@@ -18,10 +18,10 @@
     />
     <script type="module" crossorigin src="./assets/index-8xHqDnEA.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-hQOtl3ms.css">
-    <link rel="stylesheet" href="./calculator-overrides.css?v=2" />
-    <script src="translations.js?v=1"></script>
-    <script src="translation2.js?v=2"></script>
-    <script src="translation.js?v=2"></script>
+    <link rel="stylesheet" href="./calculator-overrides.css?v=3" />
+    <script src="translations.js?v=3"></script>
+    <script src="translation2.js?v=3"></script>
+    <script src="translation.js?v=3"></script>
   </head>
   <body>
     <div class="lang-bar">
@@ -571,6 +571,9 @@
         ['Compensate once', 'comp_control_once'],
         ['Monthly subscription', 'comp_control_monthly'],
         ['Please enter your email address.', 'checkout_error_email'],
+        ['Contributors', 'header_contributors'],
+        ['Explore your footprint', 'graphs_explore'],
+        ['kg average', 'comparison_kg_average'],
         ['Home.', 'chapter_home'],
         ['Eat.', 'chapter_eat'],
         ['More.', 'chapter_more'],
@@ -621,6 +624,12 @@
         fr: { cat: 'chat', smallDog: 'petit chien', largeDog: 'grand chien' },
         de: { cat: 'Katze', smallDog: 'kleinen Hund', largeDog: 'großen Hund' },
         it: { cat: 'gatto', smallDog: 'cane piccolo', largeDog: 'cane grande' },
+        zh: { cat: '猫', smallDog: '小型犬', largeDog: '大型犬' },
+        ja: { cat: '猫', smallDog: '小型犬', largeDog: '大型犬' },
+        ko: { cat: '고양이', smallDog: '소형견', largeDog: '대형견' },
+        ru: { cat: 'кошка', smallDog: 'маленькая собака', largeDog: 'большая собака' },
+        ar: { cat: 'قطة', smallDog: 'كلب صغير', largeDog: 'كلب كبير' },
+        sv: { cat: 'katt', smallDog: 'liten hund', largeDog: 'stor hund' },
       };
 
       function identificarTipoPetCalculadora(texto) {
@@ -1065,10 +1074,12 @@
         idiomaSelecionado = translations[idiomaSalvo] ? idiomaSalvo : 'en';
         seletor.value = idiomaSelecionado;
         document.documentElement.lang = idiomaSelecionado;
+        document.documentElement.dir = idiomaSelecionado === 'ar' ? 'rtl' : 'ltr';
         seletor.addEventListener('change', () => {
           idiomaSelecionado = translations[seletor.value] ? seletor.value : 'en';
           seletor.value = idiomaSelecionado;
           document.documentElement.lang = idiomaSelecionado;
+          document.documentElement.dir = idiomaSelecionado === 'ar' ? 'rtl' : 'ltr';
           try {
             localStorage.setItem('carbonpocket-lang', idiomaSelecionado);
           } catch (erro) {
