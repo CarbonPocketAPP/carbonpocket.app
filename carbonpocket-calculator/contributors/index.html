@@ -50,12 +50,12 @@
       .contributor-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
       .contributor-medal {
         flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-        width: 30px; height: 30px; border-radius: 50%; color: #1a1408; font-size: 14px; font-weight: 800;
-        box-shadow: inset 0 -2px 0 rgba(0,0,0,.22), 0 0 0 2px rgba(255,255,255,.08);
+        width: 22px; height: 22px; border-radius: 50%; color: #14201a; font-size: 11px; font-weight: 700;
+        opacity: .72; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
       }
-      .medal-1 { background: radial-gradient(circle at 35% 30%, #fff3b0, #f5c542 45%, #b8860b); }
-      .medal-2 { background: radial-gradient(circle at 35% 30%, #ffffff, #c9d1d6 45%, #8a959c); }
-      .medal-3 { background: radial-gradient(circle at 35% 30%, #ffd9b3, #cd7f32 45%, #8b4f1d); color: #fff4e8; }
+      .medal-1 { background: #c9a961; }
+      .medal-2 { background: #a9b2b7; }
+      .medal-3 { background: #a77b55; }
       .contributor-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
       .contributor-name { color: #eaf5e9; font-weight: 650; overflow-wrap: anywhere; }
       .contributor-badges { display: inline-flex; align-items: center; gap: 7px; }
@@ -66,6 +66,7 @@
       .badge-streak-fire { color: #ffad70; }
       .badge-streak-lightning { color: #ffe478; }
       .badge-streak-diamond { color: #8bd5ff; }
+      .badge-top10 img { width: 20px; height: 20px; opacity: .8; }
       .contributor-meta { color: #9fb0a2; font-size: 12px; }
       .contributor-identity > .contributor-meta { flex-basis: 100%; }
       .contributor-kg { color: #a5f3c7 !important; font-weight: 700; }
@@ -232,13 +233,13 @@
           .format(new Date(timestamp * 1000));
       }
 
-      function appendBadge(container, className, icon, label, title) {
+      function appendBadge(container, className, icon, label, title, extension = 'png') {
         const badge = document.createElement('span');
         badge.className = `contributor-badge ${className}`;
         badge.title = title;
         badge.setAttribute('aria-label', title);
         const image = document.createElement('img');
-        image.src = `./icons/${icon}.png`;
+        image.src = `./icons/${icon}.${extension}`;
         image.alt = '';
         image.setAttribute('aria-hidden', 'true');
         badge.appendChild(image);
@@ -329,7 +330,7 @@
           months: (a, b) => b.monthsContributing - a.monthsContributing || b.kg - a.kg,
           streak: (a, b) => b.streak - a.streak || b.monthsContributing - a.monthsContributing,
         };
-        return filtered.sort(sorts[sort] || sorts.recent);
+        return filtered.sort(sorts[sort] || sorts.kg);
       }
 
       function renderContributorList() {
@@ -344,7 +345,7 @@
           [...allContributors]
             .filter((person) => (Number(person.kg) || 0) > 0)
             .sort((a, b) => (Number(b.kg) || 0) - (Number(a.kg) || 0) || a.contributedAt - b.contributedAt)
-            .slice(0, 3)
+            .slice(0, 10)
             .map((person, index) => [person, index + 1]),
         );
 
@@ -353,7 +354,7 @@
           const main = document.createElement('div');
           main.className = 'contributor-main';
           const rank = topRanks.get(person);
-          if (rank) {
+          if (rank && rank <= 3) {
             const medal = document.createElement('span');
             medal.className = `contributor-medal medal-${rank}`;
             medal.textContent = String(rank);
@@ -368,6 +369,9 @@
           name.textContent = displayName(person);
           const badges = document.createElement('div');
           badges.className = 'contributor-badges';
+          if (rank > 3) {
+            appendBadge(badges, 'badge-top10', 'top10', '', `${t('top10')} · ${t('rankLabel')} ${rank}`, 'svg');
+          }
           if (person.planTypes?.includes('mensal')) {
             appendBadge(badges, 'badge-starter', 'monthly-badge', '', t('starterBadge'));
           }
@@ -458,7 +462,7 @@
           { value: 'kg', label: t('highestKg') },
           { value: 'months', label: t('mostMonths') },
           { value: 'streak', label: t('longestStreak') },
-        ], document.getElementById('sort-filter').value || 'recent');
+        ], document.getElementById('sort-filter').value || 'kg');
         setOptions(document.getElementById('country-filter'), [
           { value: 'all', label: t('allCountries') },
           ...Array.from(new Set(allContributors.flatMap((person) => person.countries || [])))
