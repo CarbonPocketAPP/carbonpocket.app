@@ -1,6 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 import { db, withDbRetry } from '../lib/db.js';
 import { contributorPayments, contributorProfiles } from '../lib/schema.js';
+import { isBlockedName } from '../lib/name-filter.js';
 
 export default async function handler(req, res) {
   const base = String(process.env.SITE_URL || '').replace(/\/$/, '');
@@ -75,8 +76,12 @@ export default async function handler(req, res) {
 
       let profile = contributorsById.get(row.contributorId);
       if (!profile) {
+        // Names on the block list stay on the leaderboard, shown as
+        // Anonymous in the reader's language.
+        const anonymous = isBlockedName(row.name);
         profile = {
-          name: row.name,
+          name: anonymous ? 'Anonymous' : row.name,
+          anonymous,
           kg: 0,
           contributedAt: 0,
           countries: new Set(),
@@ -149,6 +154,7 @@ export default async function handler(req, res) {
     const contributors = Array.from(contributorsById.values())
       .map((profile) => ({
         name: profile.name,
+        ...(profile.anonymous ? { anonymous: true } : {}),
         kg: profile.kg,
         contributedAt: profile.contributedAt,
         countries: Array.from(profile.countries),

@@ -1,6 +1,6 @@
 window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
   en: {
-    rankLabel: 'Rank', title: 'Our contributors', intro: 'Recognizing the people helping fund carbon compensation. This is not a public-registry retirement record.',
+    anonymous: 'Anonymous', rankLabel: 'Rank', title: 'Our contributors', intro: 'Recognizing the people helping fund carbon compensation. This is not a public-registry retirement record.',
     loading: 'Loading contributors...', noData: 'The first compensation round has not been published yet.', error: 'Unable to load contributors right now.',
     totalKg: 'kg contributed', people: 'contributors', byYear: 'By year', byCountry: 'By country', year: 'Year', kg: 'kg', search: 'Search names',
     allCountries: 'All countries', allPlans: 'All plans', monthly: 'Starter monthly', annual: 'Founders annual', plan: 'Plan',
@@ -10,7 +10,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'month contributing', months: 'months contributing', contributorsCol: 'Contributors', notInformed: 'Not informed', back: 'Back to calculator', backHome: 'Back to main site',
   },
   pt: {
-    rankLabel: 'Posição', title: 'Nossos colaboradores', intro: 'Reconhecemos quem ajuda a financiar a compensação de carbono. Esta página não é um registro público de aposentadoria de créditos.',
+    anonymous: 'Anônimo', rankLabel: 'Posição', title: 'Nossos colaboradores', intro: 'Reconhecemos quem ajuda a financiar a compensação de carbono. Esta página não é um registro público de aposentadoria de créditos.',
     loading: 'Carregando colaboradores...', noData: 'A primeira rodada de compensação ainda não foi publicada.', error: 'Não foi possível carregar os colaboradores agora.',
     totalKg: 'kg contribuídos', people: 'colaboradores', byYear: 'Por ano', byCountry: 'Por país', year: 'Ano', kg: 'kg', search: 'Buscar nomes',
     allCountries: 'Todos os países', allPlans: 'Todos os planos', monthly: 'Inicial mensal', annual: 'Fundadores anual', plan: 'Plano',
@@ -20,7 +20,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'mês contribuindo', months: 'meses contribuindo', contributorsCol: 'Colaboradores', notInformed: 'Não informado', back: 'Voltar à calculadora', backHome: 'Voltar à página principal',
   },
   es: {
-    rankLabel: 'Puesto', title: 'Nuestros colaboradores', intro: 'Reconocemos a quienes ayudan a financiar la compensación de carbono. Esta página no es un registro público de retiro de créditos.',
+    anonymous: 'Anónimo', rankLabel: 'Puesto', title: 'Nuestros colaboradores', intro: 'Reconocemos a quienes ayudan a financiar la compensación de carbono. Esta página no es un registro público de retiro de créditos.',
     loading: 'Cargando colaboradores...', noData: 'La primera ronda de compensación aún no se ha publicado.', error: 'No se pudieron cargar los colaboradores.',
     totalKg: 'kg aportados', people: 'colaboradores', byYear: 'Por año', byCountry: 'Por país', year: 'Año', kg: 'kg', search: 'Buscar nombres',
     allCountries: 'Todos los países', allPlans: 'Todos los planes', monthly: 'Inicial mensual', annual: 'Fundadores anual', plan: 'Plan',
@@ -30,7 +30,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'mes contribuyendo', months: 'meses contribuyendo', contributorsCol: 'Colaboradores', notInformed: 'No informado', back: 'Volver a la calculadora', backHome: 'Volver al sitio principal',
   },
   fr: {
-    rankLabel: 'Rang', title: 'Nos contributeurs', intro: 'Nous remercions les personnes qui contribuent au financement de la compensation carbone. Cette page ne constitue pas un registre public de retrait.',
+    anonymous: 'Anonyme', rankLabel: 'Rang', title: 'Nos contributeurs', intro: 'Nous remercions les personnes qui contribuent au financement de la compensation carbone. Cette page ne constitue pas un registre public de retrait.',
     loading: 'Chargement des contributeurs...', noData: 'Le premier cycle de compensation n’a pas encore été publié.', error: 'Impossible de charger les contributeurs.',
     totalKg: 'kg apportés', people: 'contributeurs', byYear: 'Par année', byCountry: 'Par pays', year: 'Année', kg: 'kg', search: 'Rechercher un nom',
     allCountries: 'Tous les pays', allPlans: 'Toutes les formules', monthly: 'Starter mensuel', annual: 'Fondateurs annuel', plan: 'Formule',
@@ -40,7 +40,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'mois de contribution', months: 'mois de contribution', contributorsCol: 'Contributeurs', notInformed: 'Non renseigné', back: 'Retour au calculateur', backHome: 'Retour au site principal',
   },
   de: {
-    rankLabel: 'Platz', title: 'Unsere Unterstützer', intro: 'Wir würdigen alle, die zur Finanzierung des CO₂-Ausgleichs beitragen. Diese Seite ist kein öffentliches Register für Stilllegungen.',
+    anonymous: 'Anonym', rankLabel: 'Platz', title: 'Unsere Unterstützer', intro: 'Wir würdigen alle, die zur Finanzierung des CO₂-Ausgleichs beitragen. Diese Seite ist kein öffentliches Register für Stilllegungen.',
     loading: 'Unterstützer werden geladen...', noData: 'Die erste Ausgleichsrunde wurde noch nicht veröffentlicht.', error: 'Unterstützer konnten nicht geladen werden.',
     totalKg: 'kg beigetragen', people: 'Unterstützer', byYear: 'Nach Jahr', byCountry: 'Nach Land', year: 'Jahr', kg: 'kg', search: 'Namen suchen',
     allCountries: 'Alle Länder', allPlans: 'Alle Tarife', monthly: 'Starter monatlich', annual: 'Gründer jährlich', plan: 'Tarif',
@@ -50,7 +50,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'Beitragsmonat', months: 'Beitragsmonate', contributorsCol: 'Unterstützer', notInformed: 'Nicht angegeben', back: 'Zurück zum Rechner', backHome: 'Zur Hauptseite',
   },
   it: {
-    rankLabel: 'Posizione', title: 'I nostri sostenitori', intro: 'Riconosciamo chi contribuisce a finanziare la compensazione delle emissioni. Questa pagina non è un registro pubblico dei ritiri.',
+    anonymous: 'Anonimo', rankLabel: 'Posizione', title: 'I nostri sostenitori', intro: 'Riconosciamo chi contribuisce a finanziare la compensazione delle emissioni. Questa pagina non è un registro pubblico dei ritiri.',
     loading: 'Caricamento sostenitori...', noData: 'Il primo ciclo di compensazione non è ancora stato pubblicato.', error: 'Impossibile caricare i sostenitori.',
     totalKg: 'kg contribuiti', people: 'sostenitori', byYear: 'Per anno', byCountry: 'Per paese', year: 'Anno', kg: 'kg', search: 'Cerca nomi',
     allCountries: 'Tutti i paesi', allPlans: 'Tutti i piani', monthly: 'Starter mensile', annual: 'Fondatori annuale', plan: 'Piano',
@@ -60,7 +60,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'mese di contributo', months: 'mesi di contributo', contributorsCol: 'Sostenitori', notInformed: 'Non indicato', back: 'Torna al calcolatore', backHome: 'Torna al sito principale',
   },
   ja: {
-    rankLabel: '順位', title: '貢献者', intro: '炭素補償の資金を支援する皆さまに感謝します。このページは公開退却記録ではありません。',
+    anonymous: '匿名', rankLabel: '順位', title: '貢献者', intro: '炭素補償の資金を支援する皆さまに感謝します。このページは公開退却記録ではありません。',
     loading: '貢献者を読み込み中...', noData: '最初の補償サイクルはまだ公開されていません。', error: '貢献者を読み込めませんでした。',
     totalKg: '貢献量 kg', people: '貢献者', byYear: '年別', byCountry: '国別', year: '年', kg: 'kg', search: '名前を検索',
     allCountries: 'すべての国', allPlans: 'すべてのプラン', monthly: 'スターター 月額', annual: '創設者 年額', plan: 'プラン',
@@ -70,7 +70,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: '貢献月', months: '貢献月数', contributorsCol: '貢献者', notInformed: '未記入', back: '計算機に戻る', backHome: 'メインページに戻る',
   },
   ko: {
-    rankLabel: '순위', title: '기여자', intro: '탄소 보상 재원 마련에 도움을 주신 분들께 감사드립니다. 이 페이지는 공개적인 크레딧 폐기 기록이 아닙니다.',
+    anonymous: '익명', rankLabel: '순위', title: '기여자', intro: '탄소 보상 재원 마련에 도움을 주신 분들께 감사드립니다. 이 페이지는 공개적인 크레딧 폐기 기록이 아닙니다.',
     loading: '기여자 불러오는 중...', noData: '첫 번째 보상 주기가 아직 공개되지 않았습니다.', error: '기여자를 불러오지 못했습니다.',
     totalKg: '기여 kg', people: '기여자', byYear: '연도별', byCountry: '국가별', year: '연도', kg: 'kg', search: '이름 검색',
     allCountries: '모든 국가', allPlans: '모든 플랜', monthly: '스타터 월간', annual: '창립자 연간', plan: '플랜',
@@ -80,7 +80,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: '기여 개월', months: '기여 개월', contributorsCol: '기여자', notInformed: '미입력', back: '계산기로 돌아가기', backHome: '메인 페이지로 돌아가기',
   },
   zh: {
-    rankLabel: '排名', title: '贡献者', intro: '感谢为碳补偿提供支持的每一位贡献者。本页面不是公开的碳信用注销记录。',
+    anonymous: '匿名', rankLabel: '排名', title: '贡献者', intro: '感谢为碳补偿提供支持的每一位贡献者。本页面不是公开的碳信用注销记录。',
     loading: '正在加载贡献者...', noData: '首个补偿周期尚未发布。', error: '暂时无法加载贡献者。',
     totalKg: '贡献量（kg）', people: '贡献者', byYear: '按年份', byCountry: '按国家/地区', year: '年份', kg: 'kg', search: '搜索姓名',
     allCountries: '所有国家/地区', allPlans: '所有计划', monthly: '入门 月度', annual: '创始者 年度', plan: '计划',
@@ -90,7 +90,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: '贡献月份', months: '贡献月份', contributorsCol: '贡献者', notInformed: '未提供', back: '返回计算器', backHome: '返回主页',
   },
   ru: {
-    rankLabel: 'Место', title: 'Наши участники', intro: 'Благодарим всех, кто помогает финансировать компенсацию выбросов. Эта страница не является публичным реестром погашения кредитов.',
+    anonymous: 'Аноним', rankLabel: 'Место', title: 'Наши участники', intro: 'Благодарим всех, кто помогает финансировать компенсацию выбросов. Эта страница не является публичным реестром погашения кредитов.',
     loading: 'Загрузка участников...', noData: 'Первый цикл компенсации ещё не опубликован.', error: 'Не удалось загрузить список участников.',
     totalKg: 'кг внесено', people: 'участников', byYear: 'По годам', byCountry: 'По странам', year: 'Год', kg: 'кг', search: 'Поиск по имени',
     allCountries: 'Все страны', allPlans: 'Все планы', monthly: 'Стартовый, ежемесячно', annual: 'Основатели, ежегодно', plan: 'План',
@@ -100,7 +100,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'месяц участия', months: 'месяцев участия', contributorsCol: 'Участники', notInformed: 'Не указано', back: 'Вернуться к калькулятору', backHome: 'На главную страницу',
   },
   ar: {
-    rankLabel: 'المركز', title: 'المساهمون', intro: 'نقدّر كل من يساعد في تمويل تعويض الكربون. هذه الصفحة ليست سجلًا عامًا لإلغاء أرصدة الكربون.',
+    anonymous: 'مجهول', rankLabel: 'المركز', title: 'المساهمون', intro: 'نقدّر كل من يساعد في تمويل تعويض الكربون. هذه الصفحة ليست سجلًا عامًا لإلغاء أرصدة الكربون.',
     loading: 'جارٍ تحميل المساهمين...', noData: 'لم تُنشر جولة التعويض الأولى بعد.', error: 'تعذر تحميل المساهمين الآن.',
     totalKg: 'كجم مساهمة', people: 'المساهمون', byYear: 'حسب السنة', byCountry: 'حسب الدولة', year: 'السنة', kg: 'كجم', search: 'ابحث بالاسم',
     allCountries: 'كل الدول', allPlans: 'كل الخطط', monthly: 'المبتدئ شهري', annual: 'المؤسسون سنوي', plan: 'الخطة',
@@ -110,7 +110,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     month: 'شهر مساهمة', months: 'أشهر مساهمة', contributorsCol: 'المساهمون', notInformed: 'غير محدد', back: 'العودة إلى الحاسبة', backHome: 'العودة إلى الصفحة الرئيسية',
   },
   sv: {
-    rankLabel: 'Plats', title: 'Våra bidragsgivare', intro: 'Vi uppmärksammar dem som hjälper till att finansiera klimatkompensation. Sidan är inte ett offentligt register över krediter som dragits in.',
+    anonymous: 'Anonym', rankLabel: 'Plats', title: 'Våra bidragsgivare', intro: 'Vi uppmärksammar dem som hjälper till att finansiera klimatkompensation. Sidan är inte ett offentligt register över krediter som dragits in.',
     loading: 'Laddar bidragsgivare...', noData: 'Den första kompensationsomgången har inte publicerats ännu.', error: 'Det gick inte att ladda bidragsgivarna.',
     totalKg: 'kg bidragna', people: 'bidragsgivare', byYear: 'Per år', byCountry: 'Per land', year: 'År', kg: 'kg', search: 'Sök namn',
     allCountries: 'Alla länder', allPlans: 'Alla planer', monthly: 'Starter månadsvis', annual: 'Grundare årsvis', plan: 'Plan',
