@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <!-- Brevo params: nome, emissao_kg, email, codigo_registro, recibo_url. -->
+  <!-- Brevo params: nome, badge_usuario, emissao_kg, email, codigo_registro, recibo_url, recibo_pagina (true when recibo_url is the website receipt page, which accepts &lang=xx). -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,17 +88,38 @@
                     </td>
                   </tr>
                 </table>
-                {% if params.recibo_url %}
-                <p style="margin:20px auto 0;text-align:center;">
+                {% if params.recibo_pagina %}
+                <p style="margin:24px auto 0;text-align:center;">
                   <a href="{{ params.recibo_url }}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#72e19a;color:#0b1713;font-size:14px;font-weight:bold;text-decoration:none;">
-                    View receipt
+                    View your receipt online
+                  </a>
+                </p>
+                <p style="margin:14px auto 0;max-width:500px;color:#b9c8bc;font-size:13px;line-height:1.8;text-align:center;">
+                  Open your receipt in another language:<br />
+                  <a href="{{ params.recibo_url }}&amp;lang=en" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">English</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=pt" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Português</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=es" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Español</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=fr" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Français</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=de" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Deutsch</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=it" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Italiano</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=ja" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">日本語</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=ko" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">한국어</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=zh" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">中文</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=ru" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Русский</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=ar" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;" dir="rtl">العربية</a> &middot;
+                  <a href="{{ params.recibo_url }}&amp;lang=sv" style="color:#a5f3c7;text-decoration:underline;white-space:nowrap;">Svenska</a>
+                </p>
+                {% elif params.recibo_url %}
+                <p style="margin:24px auto 0;text-align:center;">
+                  <a href="{{ params.recibo_url }}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#72e19a;color:#0b1713;font-size:14px;font-weight:bold;text-decoration:none;">
+                    View your invoice
                   </a>
                 </p>
                 {% endif %}
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:500px;margin:20px auto 0;table-layout:fixed;border:1px solid rgba(234,245,233,.16);border-radius:10px;background:rgba(11,23,19,.45);">
                   <tr>
                     <td style="padding:14px 16px;color:#b9c8bc;font-size:13px;line-height:1.6;">
-                      This contribution is not certified, does not constitute carbon neutralization, is not a CRVE, and is not valid for SBCE or NDC purposes.
+                      This receipt is your guarantee of the compensation Carbon Pocket is making. It is not a certificate, does not constitute carbon neutralization by itself, is not a CRVE, and is not valid for SBCE or NDC purposes.
                     </td>
                   </tr>
                 </table>
