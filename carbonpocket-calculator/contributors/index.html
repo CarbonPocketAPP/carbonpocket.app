@@ -179,6 +179,10 @@
         return labelsByLanguage[language]?.[key] || labelsByLanguage.en[key] || key;
       }
 
+      function displayName(person) {
+        return person.anonymous ? t('anonymous') : person.name;
+      }
+
       function countryName(code) {
         if (code === 'nao_informado') return t('notInformed');
         try {
@@ -315,7 +319,7 @@
         const plan = document.getElementById('plan-filter').value;
         const sort = document.getElementById('sort-filter').value;
         const filtered = allContributors.filter((person) =>
-          person.name.toLocaleLowerCase().includes(query) &&
+          displayName(person).toLocaleLowerCase().includes(query) &&
           (country === 'all' || person.countries?.includes(country)) &&
           (plan === 'all' || person.planTypes?.includes(plan)),
         );
@@ -361,7 +365,7 @@
           identity.className = 'contributor-identity';
           const name = document.createElement('strong');
           name.className = 'contributor-name';
-          name.textContent = person.name;
+          name.textContent = displayName(person);
           const badges = document.createElement('div');
           badges.className = 'contributor-badges';
           if (person.planTypes?.includes('mensal')) {
