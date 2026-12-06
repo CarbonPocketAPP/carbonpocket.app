@@ -201,7 +201,12 @@ export default async function handler(req, res) {
       updated_at: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('ERRO_NEON_CONTRIBUINTES', error?.name, error?.code, error?.message);
+    // Drizzle wraps the driver error, so the real reason (bad login, missing
+    // table, TLS) is on error.cause. Log its code and message, never the URL.
+    console.error('ERRO_NEON_CONTRIBUINTES', error?.name, error?.code, error?.message, {
+      cause_code: error?.cause?.code,
+      cause: String(error?.cause?.message || '').slice(0, 300),
+    });
     return res.status(500).json({ erro: 'Unable to load contributors' });
   }
 }
