@@ -1,0 +1,8 @@
+# Vercel runs only the API (api/ functions and the lib/ code they import).
+# The site itself is built and served by GitHub Pages, so nothing else is
+# uploaded: no scratch files, scripts or large images on *.vercel.app.
+/*
+!/api
+!/lib
+!/package.json
+!/package-lock.json

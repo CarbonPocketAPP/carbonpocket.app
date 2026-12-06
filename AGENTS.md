@@ -17,6 +17,8 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`) |
 | `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
 | `tests/` | Node tests |
+| `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
+| `.vercelignore` | Vercel uploads only `api/`, `lib/` and the package files |
 | `.env.example` | Names of the env vars set in Vercel |
 
 ## How it ships
