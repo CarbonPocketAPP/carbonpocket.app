@@ -18,7 +18,8 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
 | `tests/` | Node tests |
 | `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
-| `.vercelignore` | Vercel uploads only `api/`, `lib/` and the package files |
+| `.vercelignore` | Vercel uploads only `api/`, `lib/`, the package files, `vercel.json` and `vercel-static/` |
+| `vercel.json` + `vercel-static/` | Vercel serves no static files except a 404 page; `lib/` is only bundled into the functions |
 | `.env.example` | Names of the env vars set in Vercel |
 
 ## How it ships
