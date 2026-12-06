@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { sanitizeName } from './name.js';
 import { db } from '../lib/db.js';
 import { attestations } from '../lib/schema.js';
+import { maskEmail } from '../lib/mask-email.js';
 
 function formatarBRL(centavos) {
   if (centavos === null || centavos === undefined) return null;
@@ -60,7 +61,7 @@ export default async function handler(req, res) {
       amount_total_display: formatarBRL(session.amount_total),
       currency: session.currency,
       quantity: session.line_items?.data?.[0]?.quantity ?? null,
-      customer_email: session.customer_details?.email ?? session.customer_email ?? null,
+      customer_email: maskEmail(session.customer_details?.email ?? session.customer_email ?? null),
       categoria: session.metadata?.categoria ?? null,
       emissao_kg: session.metadata?.emissao_kg ?? null,
       nome: sanitizeName(session.metadata?.nome),

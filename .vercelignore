@@ -1,0 +1,13 @@
+# Vercel runs only the API (api/ functions and the lib/ code they import).
+# The site itself is built and served elsewhere, so nothing else is
+# uploaded: no scratch files, scripts or large images on *.vercel.app.
+# vercel.json points the static output at vercel-static/ (a 404 page only),
+# so lib/ and the package files are bundled into the functions but are
+# never served as files.
+/*
+!/api
+!/lib
+!/package.json
+!/package-lock.json
+!/vercel.json
+!/vercel-static
