@@ -1,20 +1,21 @@
 import Stripe from 'stripe';
 import { linkAttestationToContributor, recordContributorPayment } from '../lib/contributor-ledger.js';
 import { createUnpooledDatabase } from './db-unpooled.js';
-
-function isPublicConsent(metadata = {}) {
-  return metadata.opt_out === 'false' && metadata.exibir_nome === 'true';
-}
+import {
+  clampKg,
+  normalizeCountryCode,
+  isPublicConsent,
+  invoiceLineForSubscription,
+} from '../lib/stripe-metadata.js';
 
 function countryFrom(metadata = {}) {
-  const country = String(metadata.pais || '').toUpperCase();
-  return /^[A-Z]{2}$/.test(country) ? country : 'nao_informado';
+  return normalizeCountryCode(metadata.pais);
 }
 
-function contributionKg(value) {
-  const kg = Number(value);
-  if (!Number.isFinite(kg) || kg <= 0) return null;
-  return Math.min(100000, Math.max(25, Math.round(kg)));
+function invoiceLine(invoice, subscriptionId) {
+  const lines = invoice.lines?.data || [];
+  return invoiceLineForSubscription(invoice, subscriptionId) ||
+    lines.find((item) => item.quantity !== null && item.quantity !== undefined);
 }
 
 function invoiceKg(invoice, subscriptionId, fallback) {
@@ -22,15 +23,7 @@ function invoiceKg(invoice, subscriptionId, fallback) {
   const quantity = line?.quantity ?? invoice.lines?.data?.find(
     (item) => item.quantity !== null && item.quantity !== undefined,
   )?.quantity;
-  return contributionKg(quantity ?? fallback);
-}
-
-function invoiceLine(invoice, subscriptionId) {
-  const lines = invoice.lines?.data || [];
-  return lines.find((line) =>
-    line.subscription === subscriptionId ||
-    line.parent?.subscription_item_details?.subscription === subscriptionId,
-  ) || lines.find((item) => item.quantity !== null && item.quantity !== undefined);
+  return clampKg(quantity ?? fallback);
 }
 
 async function forEachPage(listPage, visit) {
@@ -81,7 +74,7 @@ try {
       };
 
       if (session.mode === 'payment') {
-        const kg = contributionKg(session.metadata?.emissao_kg);
+        const kg = clampKg(session.metadata?.emissao_kg);
         if (!kg) return;
         const result = await recordContributorPayment(db, {
           stripeReference: session.id,
