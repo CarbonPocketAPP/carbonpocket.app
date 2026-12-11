@@ -389,6 +389,12 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       nav a { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
       .plan-card.featured .badge-save { right: 0.8rem; font-size: 0.55rem; }
     }
+  
+    [dir="rtl"] .site-brand { direction: ltr; unicode-bidi: isolate; }
+    /* Line breaking for non-Latin scripts */
+    html:lang(ja), html:lang(zh) { line-break: strict; }
+    html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) h3 { word-break: auto-phrase; }
+    html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -409,8 +415,8 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
     </select>
   </div>
   <header class="site-header">
-    <a class="site-brand" href="/" aria-label="CarbonPocket home">Carbon<span>Pocket</span></a>
-    <nav aria-label="Primary navigation">
+    <a class="site-brand" href="/" aria-label="CarbonPocket home" data-i18n-aria="aria_home">Carbon<span>Pocket</span></a>
+    <nav aria-label="Primary navigation" data-i18n-aria="aria_nav">
       <ul>
         <li><a href="#how" data-i18n="nav_how">How it works</a></li>
         <li><a href="#app" data-i18n="nav_app">App</a></li>
@@ -457,7 +463,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
           <div class="hero-stat"><strong data-i18n="stat_quick_number">3</strong><span data-i18n="stat_quick_text">min to get started</span></div>
           <div class="hero-stat"><strong data-i18n="stat_countries">96</strong><span data-i18n="stat_countries_text">Countries supported</span></div>
         </div>
-        <div class="hero-langs" aria-label="Select language">
+        <div class="hero-langs" aria-label="Select language" data-i18n-aria="aria_lang">
           <span class="active" data-lang="en">English</span>
           <span data-lang="pt">Português</span>
           <span data-lang="es">Español</span>
@@ -528,7 +534,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
         </div>
 
         <div class="dash-visual">
-          <img src="02-results-ring-dark.jpg" alt="CarbonPocket results ring showing carbon footprint breakdown" />
+          <img src="02-results-ring-dark.jpg" alt="CarbonPocket results ring showing carbon footprint breakdown" data-i18n-alt="alt_results_ring" />
         </div>
       </div>
     </section>
@@ -627,15 +633,15 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
             <tr><th data-i18n="th_region">Region</th><th data-i18n="th_countries">Countries</th></tr>
           </thead>
           <tbody>
-            <tr class="table-row"><td class="region-name" data-i18n="region_south_america">South America</td><td><span class="flag-emoji">🇧🇷</span> Brazil, <span class="flag-emoji">🇦🇷</span> Argentina, <span class="flag-emoji">🇨🇱</span> Chile, <span class="flag-emoji">🇨🇴</span> Colombia, <span class="flag-emoji">🇵🇪</span> Peru, <span class="flag-emoji">🇧🇴</span> Bolivia, <span class="flag-emoji">🇪🇨</span> Ecuador, <span class="flag-emoji">🇻🇪</span> Venezuela, <span class="flag-emoji">🇺🇾</span> Uruguay, <span class="flag-emoji">🇵🇾</span> Paraguay, <span class="flag-emoji">🇬🇾</span> Guyana, <span class="flag-emoji">🇸🇷</span> Suriname</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_central_caribbean">Central & Caribbean</td><td><span class="flag-emoji">🇲🇽</span> Mexico, <span class="flag-emoji">🇨🇷</span> Costa Rica, <span class="flag-emoji">🇵🇦</span> Panama, <span class="flag-emoji">🇬🇹</span> Guatemala, <span class="flag-emoji">🇭🇳</span> Honduras, <span class="flag-emoji">🇸🇻</span> El Salvador, <span class="flag-emoji">🇳🇮</span> Nicaragua, <span class="flag-emoji">🇧🇿</span> Belize, <span class="flag-emoji">🇩🇴</span> Dominican Republic, <span class="flag-emoji">🇯🇲</span> Jamaica, <span class="flag-emoji">🇨🇺</span> Cuba, <span class="flag-emoji">🇭🇹</span> Haiti, <span class="flag-emoji">🇹🇹</span> Trinidad & Tobago, <span class="flag-emoji">🇧🇸</span> Bahamas, <span class="flag-emoji">🇧🇧</span> Barbados, <span class="flag-emoji">🇵🇷</span> Puerto Rico</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_north_america">North America</td><td><span class="flag-emoji">🇺🇸</span> United States, <span class="flag-emoji">🇨🇦</span> Canada</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_europe">Europe</td><td><span class="flag-emoji">🇬🇧</span> United Kingdom, <span class="flag-emoji">🇫🇷</span> France, <span class="flag-emoji">🇩🇪</span> Germany, <span class="flag-emoji">🇮🇹</span> Italy, <span class="flag-emoji">🇪🇸</span> Spain, <span class="flag-emoji">🇵🇹</span> Portugal, <span class="flag-emoji">🇵🇱</span> Poland, <span class="flag-emoji">🇳🇴</span> Norway, <span class="flag-emoji">🇸🇪</span> Sweden, <span class="flag-emoji">🇫🇮</span> Finland, <span class="flag-emoji">🇩🇰</span> Denmark, <span class="flag-emoji">🇳🇱</span> Netherlands, <span class="flag-emoji">🇨🇭</span> Switzerland, <span class="flag-emoji">🇦🇹</span> Austria, <span class="flag-emoji">🇧🇪</span> Belgium, <span class="flag-emoji">🇷🇴</span> Romania, <span class="flag-emoji">🇧🇬</span> Bulgaria, <span class="flag-emoji">🇬🇷</span> Greece, <span class="flag-emoji">🇭🇺</span> Hungary, <span class="flag-emoji">🇮🇪</span> Ireland, <span class="flag-emoji">🇨🇿</span> Czech Republic, <span class="flag-emoji">🇭🇷</span> Croatia, <span class="flag-emoji">🇪🇪</span> Estonia, <span class="flag-emoji">🇱🇹</span> Lithuania, <span class="flag-emoji">🇷🇸</span> Serbia, <span class="flag-emoji">🇸🇰</span> Slovakia, <span class="flag-emoji">🇷🇺</span> Russia, <span class="flag-emoji">🇺🇦</span> Ukraine, <span class="flag-emoji">🇹🇷</span> Turkey</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_middle_east">Middle East & Central Asia</td><td><span class="flag-emoji">🇰🇿</span> Kazakhstan, <span class="flag-emoji">🇮🇱</span> Israel, <span class="flag-emoji">🇸🇦</span> Saudi Arabia, <span class="flag-emoji">🇦🇪</span> UAE, <span class="flag-emoji">🇶🇦</span> Qatar, <span class="flag-emoji">🇮🇷</span> Iran, <span class="flag-emoji">🇮🇶</span> Iraq, <span class="flag-emoji">🇰🇼</span> Kuwait, <span class="flag-emoji">🇴🇲</span> Oman, <span class="flag-emoji">🇧🇭</span> Bahrain, <span class="flag-emoji">🇯🇴</span> Jordan, <span class="flag-emoji">🇱🇧</span> Lebanon</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_africa">Africa</td><td><span class="flag-emoji">🇪🇬</span> Egypt, <span class="flag-emoji">🇿🇦</span> South Africa, <span class="flag-emoji">🇳🇬</span> Nigeria, <span class="flag-emoji">🇩🇿</span> Algeria</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_east_asia">East Asia</td><td><span class="flag-emoji">🇨🇳</span> China (incl. HK), <span class="flag-emoji">🇭🇰</span> Hong Kong, <span class="flag-emoji">🇹🇼</span> Taiwan, <span class="flag-emoji">🇯🇵</span> Japan, <span class="flag-emoji">🇰🇷</span> South Korea, <span class="flag-emoji">🇲🇳</span> Mongolia</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_south_se_asia">South & SE Asia</td><td><span class="flag-emoji">🇮🇳</span> India, <span class="flag-emoji">🇮🇩</span> Indonesia, <span class="flag-emoji">🇲🇾</span> Malaysia, <span class="flag-emoji">🇵🇭</span> Philippines, <span class="flag-emoji">🇸🇬</span> Singapore, <span class="flag-emoji">🇹🇭</span> Thailand, <span class="flag-emoji">🇻🇳</span> Vietnam, <span class="flag-emoji">🇧🇩</span> Bangladesh, <span class="flag-emoji">🇵🇰</span> Pakistan, <span class="flag-emoji">🇱🇰</span> Sri Lanka, <span class="flag-emoji">🇳🇵</span> Nepal, <span class="flag-emoji">🇲🇲</span> Myanmar, <span class="flag-emoji">🇰🇭</span> Cambodia</td></tr>
-            <tr class="table-row"><td class="region-name" data-i18n="region_oceania">Oceania</td><td><span class="flag-emoji">🇦🇺</span> Australia, <span class="flag-emoji">🇳🇿</span> New Zealand</td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_south_america">South America</td><td><span class="flag-emoji">🇧🇷</span> <span data-country="BR">Brazil</span>, <span class="flag-emoji">🇦🇷</span> <span data-country="AR">Argentina</span>, <span class="flag-emoji">🇨🇱</span> <span data-country="CL">Chile</span>, <span class="flag-emoji">🇨🇴</span> <span data-country="CO">Colombia</span>, <span class="flag-emoji">🇵🇪</span> <span data-country="PE">Peru</span>, <span class="flag-emoji">🇧🇴</span> <span data-country="BO">Bolivia</span>, <span class="flag-emoji">🇪🇨</span> <span data-country="EC">Ecuador</span>, <span class="flag-emoji">🇻🇪</span> <span data-country="VE">Venezuela</span>, <span class="flag-emoji">🇺🇾</span> <span data-country="UY">Uruguay</span>, <span class="flag-emoji">🇵🇾</span> <span data-country="PY">Paraguay</span>, <span class="flag-emoji">🇬🇾</span> <span data-country="GY">Guyana</span>, <span class="flag-emoji">🇸🇷</span> <span data-country="SR">Suriname</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_central_caribbean">Central & Caribbean</td><td><span class="flag-emoji">🇲🇽</span> <span data-country="MX">Mexico</span>, <span class="flag-emoji">🇨🇷</span> <span data-country="CR">Costa Rica</span>, <span class="flag-emoji">🇵🇦</span> <span data-country="PA">Panama</span>, <span class="flag-emoji">🇬🇹</span> <span data-country="GT">Guatemala</span>, <span class="flag-emoji">🇭🇳</span> <span data-country="HN">Honduras</span>, <span class="flag-emoji">🇸🇻</span> <span data-country="SV">El Salvador</span>, <span class="flag-emoji">🇳🇮</span> <span data-country="NI">Nicaragua</span>, <span class="flag-emoji">🇧🇿</span> <span data-country="BZ">Belize</span>, <span class="flag-emoji">🇩🇴</span> <span data-country="DO">Dominican Republic</span>, <span class="flag-emoji">🇯🇲</span> <span data-country="JM">Jamaica</span>, <span class="flag-emoji">🇨🇺</span> <span data-country="CU">Cuba</span>, <span class="flag-emoji">🇭🇹</span> <span data-country="HT">Haiti</span>, <span class="flag-emoji">🇹🇹</span> <span data-country="TT">Trinidad & Tobago</span>, <span class="flag-emoji">🇧🇸</span> <span data-country="BS">Bahamas</span>, <span class="flag-emoji">🇧🇧</span> <span data-country="BB">Barbados</span>, <span class="flag-emoji">🇵🇷</span> <span data-country="PR">Puerto Rico</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_north_america">North America</td><td><span class="flag-emoji">🇺🇸</span> <span data-country="US">United States</span>, <span class="flag-emoji">🇨🇦</span> <span data-country="CA">Canada</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_europe">Europe</td><td><span class="flag-emoji">🇬🇧</span> <span data-country="GB">United Kingdom</span>, <span class="flag-emoji">🇫🇷</span> <span data-country="FR">France</span>, <span class="flag-emoji">🇩🇪</span> <span data-country="DE">Germany</span>, <span class="flag-emoji">🇮🇹</span> <span data-country="IT">Italy</span>, <span class="flag-emoji">🇪🇸</span> <span data-country="ES">Spain</span>, <span class="flag-emoji">🇵🇹</span> <span data-country="PT">Portugal</span>, <span class="flag-emoji">🇵🇱</span> <span data-country="PL">Poland</span>, <span class="flag-emoji">🇳🇴</span> <span data-country="NO">Norway</span>, <span class="flag-emoji">🇸🇪</span> <span data-country="SE">Sweden</span>, <span class="flag-emoji">🇫🇮</span> <span data-country="FI">Finland</span>, <span class="flag-emoji">🇩🇰</span> <span data-country="DK">Denmark</span>, <span class="flag-emoji">🇳🇱</span> <span data-country="NL">Netherlands</span>, <span class="flag-emoji">🇨🇭</span> <span data-country="CH">Switzerland</span>, <span class="flag-emoji">🇦🇹</span> <span data-country="AT">Austria</span>, <span class="flag-emoji">🇧🇪</span> <span data-country="BE">Belgium</span>, <span class="flag-emoji">🇷🇴</span> <span data-country="RO">Romania</span>, <span class="flag-emoji">🇧🇬</span> <span data-country="BG">Bulgaria</span>, <span class="flag-emoji">🇬🇷</span> <span data-country="GR">Greece</span>, <span class="flag-emoji">🇭🇺</span> <span data-country="HU">Hungary</span>, <span class="flag-emoji">🇮🇪</span> <span data-country="IE">Ireland</span>, <span class="flag-emoji">🇨🇿</span> <span data-country="CZ">Czech Republic</span>, <span class="flag-emoji">🇭🇷</span> <span data-country="HR">Croatia</span>, <span class="flag-emoji">🇪🇪</span> <span data-country="EE">Estonia</span>, <span class="flag-emoji">🇱🇹</span> <span data-country="LT">Lithuania</span>, <span class="flag-emoji">🇷🇸</span> <span data-country="RS">Serbia</span>, <span class="flag-emoji">🇸🇰</span> <span data-country="SK">Slovakia</span>, <span class="flag-emoji">🇷🇺</span> <span data-country="RU">Russia</span>, <span class="flag-emoji">🇺🇦</span> <span data-country="UA">Ukraine</span>, <span class="flag-emoji">🇹🇷</span> <span data-country="TR">Turkey</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_middle_east">Middle East & Central Asia</td><td><span class="flag-emoji">🇰🇿</span> <span data-country="KZ">Kazakhstan</span>, <span class="flag-emoji">🇮🇱</span> <span data-country="IL">Israel</span>, <span class="flag-emoji">🇸🇦</span> <span data-country="SA">Saudi Arabia</span>, <span class="flag-emoji">🇦🇪</span> <span data-country="AE">UAE</span>, <span class="flag-emoji">🇶🇦</span> <span data-country="QA">Qatar</span>, <span class="flag-emoji">🇮🇷</span> <span data-country="IR">Iran</span>, <span class="flag-emoji">🇮🇶</span> <span data-country="IQ">Iraq</span>, <span class="flag-emoji">🇰🇼</span> <span data-country="KW">Kuwait</span>, <span class="flag-emoji">🇴🇲</span> <span data-country="OM">Oman</span>, <span class="flag-emoji">🇧🇭</span> <span data-country="BH">Bahrain</span>, <span class="flag-emoji">🇯🇴</span> <span data-country="JO">Jordan</span>, <span class="flag-emoji">🇱🇧</span> <span data-country="LB">Lebanon</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_africa">Africa</td><td><span class="flag-emoji">🇪🇬</span> <span data-country="EG">Egypt</span>, <span class="flag-emoji">🇿🇦</span> <span data-country="ZA">South Africa</span>, <span class="flag-emoji">🇳🇬</span> <span data-country="NG">Nigeria</span>, <span class="flag-emoji">🇩🇿</span> <span data-country="DZ">Algeria</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_east_asia">East Asia</td><td><span class="flag-emoji">🇨🇳</span> <span data-country="CN">China (incl. HK)</span>, <span class="flag-emoji">🇭🇰</span> <span data-country="HK">Hong Kong</span>, <span class="flag-emoji">🇹🇼</span> <span data-country="TW">Taiwan</span>, <span class="flag-emoji">🇯🇵</span> <span data-country="JP">Japan</span>, <span class="flag-emoji">🇰🇷</span> <span data-country="KR">South Korea</span>, <span class="flag-emoji">🇲🇳</span> <span data-country="MN">Mongolia</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_south_se_asia">South & SE Asia</td><td><span class="flag-emoji">🇮🇳</span> <span data-country="IN">India</span>, <span class="flag-emoji">🇮🇩</span> <span data-country="ID">Indonesia</span>, <span class="flag-emoji">🇲🇾</span> <span data-country="MY">Malaysia</span>, <span class="flag-emoji">🇵🇭</span> <span data-country="PH">Philippines</span>, <span class="flag-emoji">🇸🇬</span> <span data-country="SG">Singapore</span>, <span class="flag-emoji">🇹🇭</span> <span data-country="TH">Thailand</span>, <span class="flag-emoji">🇻🇳</span> <span data-country="VN">Vietnam</span>, <span class="flag-emoji">🇧🇩</span> <span data-country="BD">Bangladesh</span>, <span class="flag-emoji">🇵🇰</span> <span data-country="PK">Pakistan</span>, <span class="flag-emoji">🇱🇰</span> <span data-country="LK">Sri Lanka</span>, <span class="flag-emoji">🇳🇵</span> <span data-country="NP">Nepal</span>, <span class="flag-emoji">🇲🇲</span> <span data-country="MM">Myanmar</span>, <span class="flag-emoji">🇰🇭</span> <span data-country="KH">Cambodia</span></td></tr>
+            <tr class="table-row"><td class="region-name" data-i18n="region_oceania">Oceania</td><td><span class="flag-emoji">🇦🇺</span> <span data-country="AU">Australia</span>, <span class="flag-emoji">🇳🇿</span> <span data-country="NZ">New Zealand</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -648,17 +654,17 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       <div class="partner-banner">
         <div class="partner-left">
           <div class="badge-group">
-            <span>Verra VCS: certification standard for the credits</span>
-            <span>REDD+ (avoided deforestation)</span>
-            <span>BR Carbon: credit supplier</span>
+            <span data-i18n="partner_badge_standard">Verra VCS: certification standard for the credits</span>
+            <span data-i18n="partner_badge_redd">REDD+ (avoided deforestation)</span>
+            <span data-i18n="partner_badge_supplier">BR Carbon: credit supplier</span>
           </div>
           <h3 data-i18n="partner_title">Verified credits, fully disclosed</h3>
           <p data-i18n="partner_text">Verra VCS certified REDD+ credits, retired in the public registry. Project, serial range and retirement ID are published for every cycle. Carbon Pocket is not certified or endorsed by Verra. Co-benefit information is that published by the project developer.</p>
           <a class="partner-visit" href="https://brcarbon.com.br/brazilian-amazon/" target="_blank" rel="noopener noreferrer">Brazilian Amazon REDD+ APD Project ↗</a>
-          <a class="partner-visit" href="https://brcarbon.com.br" target="_blank" rel="noopener">Visit brcarbon.com.br →</a>
+          <a class="partner-visit" href="https://brcarbon.com.br" target="_blank" rel="noopener" data-i18n="partner_visit">Visit brcarbon.com.br →</a>
         </div>
         <div class="partner-right">
-          <div class="partner-logo" aria-label="BR Carbon supplier mark">BR</div>
+          <div class="partner-logo" aria-label="BR Carbon supplier mark" data-i18n-aria="aria_partner_logo">BR</div>
           <div class="company">BR Carbon</div>
           <div class="subtitle" data-i18n="partner_subtitle">Credit supplier</div>
           <div class="website">brcarbon.com.br</div>
@@ -674,104 +680,104 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       <div class="country-selector">
         <label for="countrySelect" data-i18n="country_label">🌍 Select your country</label>
         <select id="countrySelect">
-          <option value="DZ">🇩🇿 Algeria (350 kg/mo)</option>
-          <option value="AR">🇦🇷 Argentina (480 kg/mo)</option>
-          <option value="AU">🇦🇺 Australia (1300 kg/mo)</option>
-          <option value="AT">🇦🇹 Austria (480 kg/mo)</option>
-          <option value="BS">🇧🇸 Bahamas (550 kg/mo)</option>
-          <option value="BH">🇧🇭 Bahrain (1700 kg/mo)</option>
-          <option value="BD">🇧🇩 Bangladesh (100 kg/mo)</option>
-          <option value="BB">🇧🇧 Barbados (450 kg/mo)</option>
-          <option value="BZ">🇧🇿 Belize (350 kg/mo)</option>
-          <option value="BE">🇧🇪 Belgium (540 kg/mo)</option>
-          <option value="BO">🇧🇴 Bolivia (350 kg/mo)</option>
-          <option value="BR" selected>🇧🇷 Brazil (440 kg/mo)</option>
-          <option value="BG">🇧🇬 Bulgaria (520 kg/mo)</option>
-          <option value="CA">🇨🇦 Canada (1300 kg/mo)</option>
-          <option value="CL">🇨🇱 Chile (460 kg/mo)</option>
-          <option value="CN">🇨🇳 China (700 kg/mo)</option>
-          <option value="CO">🇨🇴 Colombia (380 kg/mo)</option>
-          <option value="CR">🇨🇷 Costa Rica (350 kg/mo)</option>
-          <option value="HR">🇭🇷 Croatia (480 kg/mo)</option>
-          <option value="CU">🇨🇺 Cuba (350 kg/mo)</option>
-          <option value="CZ">🇨🇿 Czech Republic (590 kg/mo)</option>
-          <option value="DK">🇩🇰 Denmark (460 kg/mo)</option>
-          <option value="DO">🇩🇴 Dominican Republic (380 kg/mo)</option>
-          <option value="EC">🇪🇨 Ecuador (370 kg/mo)</option>
-          <option value="EG">🇪🇬 Egypt (280 kg/mo)</option>
-          <option value="SV">🇸🇻 El Salvador (300 kg/mo)</option>
-          <option value="EE">🇪🇪 Estonia (700 kg/mo)</option>
-          <option value="FI">🇫🇮 Finland (450 kg/mo)</option>
-          <option value="FR">🇫🇷 France (480 kg/mo)</option>
-          <option value="DE">🇩🇪 Germany (700 kg/mo)</option>
-          <option value="GR">🇬🇷 Greece (530 kg/mo)</option>
-          <option value="GT">🇬🇹 Guatemala (300 kg/mo)</option>
-          <option value="GY">🇬🇾 Guyana (450 kg/mo)</option>
-          <option value="HT">🇭🇹 Haiti (150 kg/mo)</option>
-          <option value="HN">🇭🇳 Honduras (280 kg/mo)</option>
-          <option value="HK">🇭🇰 Hong Kong (600 kg/mo)</option>
-          <option value="HU">🇭🇺 Hungary (500 kg/mo)</option>
-          <option value="IN">🇮🇳 India (220 kg/mo)</option>
-          <option value="ID">🇮🇩 Indonesia (250 kg/mo)</option>
-          <option value="IQ">🇮🇶 Iraq (500 kg/mo)</option>
-          <option value="IE">🇮🇪 Ireland (540 kg/mo)</option>
-          <option value="IL">🇮🇱 Israel (700 kg/mo)</option>
-          <option value="IT">🇮🇹 Italy (560 kg/mo)</option>
-          <option value="JM">🇯🇲 Jamaica (380 kg/mo)</option>
-          <option value="JP">🇯🇵 Japan (750 kg/mo)</option>
-          <option value="JO">🇯🇴 Jordan (350 kg/mo)</option>
-          <option value="KZ">🇰🇿 Kazakhstan (1100 kg/mo)</option>
-          <option value="KW">🇰🇼 Kuwait (1800 kg/mo)</option>
-          <option value="KH">🇰🇭 Cambodia (100 kg/mo)</option>
-          <option value="LT">🇱🇹 Lithuania (480 kg/mo)</option>
-          <option value="LB">🇱🇧 Lebanon (400 kg/mo)</option>
-          <option value="LK">🇱🇰 Sri Lanka (120 kg/mo)</option>
-          <option value="MM">🇲🇲 Myanmar (90 kg/mo)</option>
-          <option value="MN">🇲🇳 Mongolia (900 kg/mo)</option>
-          <option value="MY">🇲🇾 Malaysia (700 kg/mo)</option>
-          <option value="MX">🇲🇽 Mexico (500 kg/mo)</option>
-          <option value="NP">🇳🇵 Nepal (60 kg/mo)</option>
-          <option value="NL">🇳🇱 Netherlands (560 kg/mo)</option>
-          <option value="NZ">🇳🇿 New Zealand (600 kg/mo)</option>
-          <option value="NI">🇳🇮 Nicaragua (280 kg/mo)</option>
-          <option value="NG">🇳🇬 Nigeria (60 kg/mo)</option>
-          <option value="NO">🇳🇴 Norway (400 kg/mo)</option>
-          <option value="OM">🇴🇲 Oman (1300 kg/mo)</option>
-          <option value="PK">🇵🇰 Pakistan (120 kg/mo)</option>
-          <option value="PA">🇵🇦 Panama (400 kg/mo)</option>
-          <option value="PY">🇵🇾 Paraguay (380 kg/mo)</option>
-          <option value="PE">🇵🇪 Peru (340 kg/mo)</option>
-          <option value="PH">🇵🇭 Philippines (150 kg/mo)</option>
-          <option value="PL">🇵🇱 Poland (650 kg/mo)</option>
-          <option value="PT">🇵🇹 Portugal (500 kg/mo)</option>
-          <option value="QA">🇶🇦 Qatar (2600 kg/mo)</option>
-          <option value="RO">🇷🇴 Romania (500 kg/mo)</option>
-          <option value="RU">🇷🇺 Russia (950 kg/mo)</option>
-          <option value="SA">🇸🇦 Saudi Arabia (1400 kg/mo)</option>
-          <option value="RS">🇷🇸 Serbia (550 kg/mo)</option>
-          <option value="SG">🇸🇬 Singapore (900 kg/mo)</option>
-          <option value="SK">🇸🇰 Slovakia (520 kg/mo)</option>
-          <option value="ES">🇪🇸 Spain (520 kg/mo)</option>
-          <option value="SE">🇸🇪 Sweden (420 kg/mo)</option>
-          <option value="CH">🇨🇭 Switzerland (450 kg/mo)</option>
-          <option value="TW">🇹🇼 Taiwan (950 kg/mo)</option>
-          <option value="TH">🇹🇭 Thailand (350 kg/mo)</option>
-          <option value="TT">🇹🇹 Trinidad and Tobago (1200 kg/mo)</option>
-          <option value="TR">🇹🇷 Turkey (560 kg/mo)</option>
-          <option value="UA">🇺🇦 Ukraine (420 kg/mo)</option>
-          <option value="AE">🇦🇪 United Arab Emirates (1600 kg/mo)</option>
-          <option value="GB">🇬🇧 United Kingdom (620 kg/mo)</option>
-          <option value="US">🇺🇸 United States (1500 kg/mo)</option>
-          <option value="UY">🇺🇾 Uruguay (420 kg/mo)</option>
-          <option value="VE">🇻🇪 Venezuela (420 kg/mo)</option>
-          <option value="VN">🇻🇳 Vietnam (300 kg/mo)</option>
-          <option value="PR">🇵🇷 Puerto Rico (700 kg/mo)</option>
-          <option value="GY">🇬🇾 Guyana (450 kg/mo)</option>
-          <option value="SR">🇸🇷 Suriname (420 kg/mo)</option>
-          <option value="GLOBAL">🌐 Other / Global average (500 kg/mo)</option>
+          <option value="DZ" data-flag="🇩🇿" data-avg="350">🇩🇿 Algeria (350 kg/mo)</option>
+          <option value="AR" data-flag="🇦🇷" data-avg="480">🇦🇷 Argentina (480 kg/mo)</option>
+          <option value="AU" data-flag="🇦🇺" data-avg="1300">🇦🇺 Australia (1300 kg/mo)</option>
+          <option value="AT" data-flag="🇦🇹" data-avg="480">🇦🇹 Austria (480 kg/mo)</option>
+          <option value="BS" data-flag="🇧🇸" data-avg="550">🇧🇸 Bahamas (550 kg/mo)</option>
+          <option value="BH" data-flag="🇧🇭" data-avg="1700">🇧🇭 Bahrain (1700 kg/mo)</option>
+          <option value="BD" data-flag="🇧🇩" data-avg="100">🇧🇩 Bangladesh (100 kg/mo)</option>
+          <option value="BB" data-flag="🇧🇧" data-avg="450">🇧🇧 Barbados (450 kg/mo)</option>
+          <option value="BZ" data-flag="🇧🇿" data-avg="350">🇧🇿 Belize (350 kg/mo)</option>
+          <option value="BE" data-flag="🇧🇪" data-avg="540">🇧🇪 Belgium (540 kg/mo)</option>
+          <option value="BO" data-flag="🇧🇴" data-avg="350">🇧🇴 Bolivia (350 kg/mo)</option>
+          <option value="BR" selected data-flag="🇧🇷" data-avg="440">🇧🇷 Brazil (440 kg/mo)</option>
+          <option value="BG" data-flag="🇧🇬" data-avg="520">🇧🇬 Bulgaria (520 kg/mo)</option>
+          <option value="CA" data-flag="🇨🇦" data-avg="1300">🇨🇦 Canada (1300 kg/mo)</option>
+          <option value="CL" data-flag="🇨🇱" data-avg="460">🇨🇱 Chile (460 kg/mo)</option>
+          <option value="CN" data-flag="🇨🇳" data-avg="700">🇨🇳 China (700 kg/mo)</option>
+          <option value="CO" data-flag="🇨🇴" data-avg="380">🇨🇴 Colombia (380 kg/mo)</option>
+          <option value="CR" data-flag="🇨🇷" data-avg="350">🇨🇷 Costa Rica (350 kg/mo)</option>
+          <option value="HR" data-flag="🇭🇷" data-avg="480">🇭🇷 Croatia (480 kg/mo)</option>
+          <option value="CU" data-flag="🇨🇺" data-avg="350">🇨🇺 Cuba (350 kg/mo)</option>
+          <option value="CZ" data-flag="🇨🇿" data-avg="590">🇨🇿 Czech Republic (590 kg/mo)</option>
+          <option value="DK" data-flag="🇩🇰" data-avg="460">🇩🇰 Denmark (460 kg/mo)</option>
+          <option value="DO" data-flag="🇩🇴" data-avg="380">🇩🇴 Dominican Republic (380 kg/mo)</option>
+          <option value="EC" data-flag="🇪🇨" data-avg="370">🇪🇨 Ecuador (370 kg/mo)</option>
+          <option value="EG" data-flag="🇪🇬" data-avg="280">🇪🇬 Egypt (280 kg/mo)</option>
+          <option value="SV" data-flag="🇸🇻" data-avg="300">🇸🇻 El Salvador (300 kg/mo)</option>
+          <option value="EE" data-flag="🇪🇪" data-avg="700">🇪🇪 Estonia (700 kg/mo)</option>
+          <option value="FI" data-flag="🇫🇮" data-avg="450">🇫🇮 Finland (450 kg/mo)</option>
+          <option value="FR" data-flag="🇫🇷" data-avg="480">🇫🇷 France (480 kg/mo)</option>
+          <option value="DE" data-flag="🇩🇪" data-avg="700">🇩🇪 Germany (700 kg/mo)</option>
+          <option value="GR" data-flag="🇬🇷" data-avg="530">🇬🇷 Greece (530 kg/mo)</option>
+          <option value="GT" data-flag="🇬🇹" data-avg="300">🇬🇹 Guatemala (300 kg/mo)</option>
+          <option value="GY" data-flag="🇬🇾" data-avg="450">🇬🇾 Guyana (450 kg/mo)</option>
+          <option value="HT" data-flag="🇭🇹" data-avg="150">🇭🇹 Haiti (150 kg/mo)</option>
+          <option value="HN" data-flag="🇭🇳" data-avg="280">🇭🇳 Honduras (280 kg/mo)</option>
+          <option value="HK" data-flag="🇭🇰" data-avg="600">🇭🇰 Hong Kong (600 kg/mo)</option>
+          <option value="HU" data-flag="🇭🇺" data-avg="500">🇭🇺 Hungary (500 kg/mo)</option>
+          <option value="IN" data-flag="🇮🇳" data-avg="220">🇮🇳 India (220 kg/mo)</option>
+          <option value="ID" data-flag="🇮🇩" data-avg="250">🇮🇩 Indonesia (250 kg/mo)</option>
+          <option value="IQ" data-flag="🇮🇶" data-avg="500">🇮🇶 Iraq (500 kg/mo)</option>
+          <option value="IE" data-flag="🇮🇪" data-avg="540">🇮🇪 Ireland (540 kg/mo)</option>
+          <option value="IL" data-flag="🇮🇱" data-avg="700">🇮🇱 Israel (700 kg/mo)</option>
+          <option value="IT" data-flag="🇮🇹" data-avg="560">🇮🇹 Italy (560 kg/mo)</option>
+          <option value="JM" data-flag="🇯🇲" data-avg="380">🇯🇲 Jamaica (380 kg/mo)</option>
+          <option value="JP" data-flag="🇯🇵" data-avg="750">🇯🇵 Japan (750 kg/mo)</option>
+          <option value="JO" data-flag="🇯🇴" data-avg="350">🇯🇴 Jordan (350 kg/mo)</option>
+          <option value="KZ" data-flag="🇰🇿" data-avg="1100">🇰🇿 Kazakhstan (1100 kg/mo)</option>
+          <option value="KW" data-flag="🇰🇼" data-avg="1800">🇰🇼 Kuwait (1800 kg/mo)</option>
+          <option value="KH" data-flag="🇰🇭" data-avg="100">🇰🇭 Cambodia (100 kg/mo)</option>
+          <option value="LT" data-flag="🇱🇹" data-avg="480">🇱🇹 Lithuania (480 kg/mo)</option>
+          <option value="LB" data-flag="🇱🇧" data-avg="400">🇱🇧 Lebanon (400 kg/mo)</option>
+          <option value="LK" data-flag="🇱🇰" data-avg="120">🇱🇰 Sri Lanka (120 kg/mo)</option>
+          <option value="MM" data-flag="🇲🇲" data-avg="90">🇲🇲 Myanmar (90 kg/mo)</option>
+          <option value="MN" data-flag="🇲🇳" data-avg="900">🇲🇳 Mongolia (900 kg/mo)</option>
+          <option value="MY" data-flag="🇲🇾" data-avg="700">🇲🇾 Malaysia (700 kg/mo)</option>
+          <option value="MX" data-flag="🇲🇽" data-avg="500">🇲🇽 Mexico (500 kg/mo)</option>
+          <option value="NP" data-flag="🇳🇵" data-avg="60">🇳🇵 Nepal (60 kg/mo)</option>
+          <option value="NL" data-flag="🇳🇱" data-avg="560">🇳🇱 Netherlands (560 kg/mo)</option>
+          <option value="NZ" data-flag="🇳🇿" data-avg="600">🇳🇿 New Zealand (600 kg/mo)</option>
+          <option value="NI" data-flag="🇳🇮" data-avg="280">🇳🇮 Nicaragua (280 kg/mo)</option>
+          <option value="NG" data-flag="🇳🇬" data-avg="60">🇳🇬 Nigeria (60 kg/mo)</option>
+          <option value="NO" data-flag="🇳🇴" data-avg="400">🇳🇴 Norway (400 kg/mo)</option>
+          <option value="OM" data-flag="🇴🇲" data-avg="1300">🇴🇲 Oman (1300 kg/mo)</option>
+          <option value="PK" data-flag="🇵🇰" data-avg="120">🇵🇰 Pakistan (120 kg/mo)</option>
+          <option value="PA" data-flag="🇵🇦" data-avg="400">🇵🇦 Panama (400 kg/mo)</option>
+          <option value="PY" data-flag="🇵🇾" data-avg="380">🇵🇾 Paraguay (380 kg/mo)</option>
+          <option value="PE" data-flag="🇵🇪" data-avg="340">🇵🇪 Peru (340 kg/mo)</option>
+          <option value="PH" data-flag="🇵🇭" data-avg="150">🇵🇭 Philippines (150 kg/mo)</option>
+          <option value="PL" data-flag="🇵🇱" data-avg="650">🇵🇱 Poland (650 kg/mo)</option>
+          <option value="PT" data-flag="🇵🇹" data-avg="500">🇵🇹 Portugal (500 kg/mo)</option>
+          <option value="QA" data-flag="🇶🇦" data-avg="2600">🇶🇦 Qatar (2600 kg/mo)</option>
+          <option value="RO" data-flag="🇷🇴" data-avg="500">🇷🇴 Romania (500 kg/mo)</option>
+          <option value="RU" data-flag="🇷🇺" data-avg="950">🇷🇺 Russia (950 kg/mo)</option>
+          <option value="SA" data-flag="🇸🇦" data-avg="1400">🇸🇦 Saudi Arabia (1400 kg/mo)</option>
+          <option value="RS" data-flag="🇷🇸" data-avg="550">🇷🇸 Serbia (550 kg/mo)</option>
+          <option value="SG" data-flag="🇸🇬" data-avg="900">🇸🇬 Singapore (900 kg/mo)</option>
+          <option value="SK" data-flag="🇸🇰" data-avg="520">🇸🇰 Slovakia (520 kg/mo)</option>
+          <option value="ES" data-flag="🇪🇸" data-avg="520">🇪🇸 Spain (520 kg/mo)</option>
+          <option value="SE" data-flag="🇸🇪" data-avg="420">🇸🇪 Sweden (420 kg/mo)</option>
+          <option value="CH" data-flag="🇨🇭" data-avg="450">🇨🇭 Switzerland (450 kg/mo)</option>
+          <option value="TW" data-flag="🇹🇼" data-avg="950">🇹🇼 Taiwan (950 kg/mo)</option>
+          <option value="TH" data-flag="🇹🇭" data-avg="350">🇹🇭 Thailand (350 kg/mo)</option>
+          <option value="TT" data-flag="🇹🇹" data-avg="1200">🇹🇹 Trinidad and Tobago (1200 kg/mo)</option>
+          <option value="TR" data-flag="🇹🇷" data-avg="560">🇹🇷 Turkey (560 kg/mo)</option>
+          <option value="UA" data-flag="🇺🇦" data-avg="420">🇺🇦 Ukraine (420 kg/mo)</option>
+          <option value="AE" data-flag="🇦🇪" data-avg="1600">🇦🇪 United Arab Emirates (1600 kg/mo)</option>
+          <option value="GB" data-flag="🇬🇧" data-avg="620">🇬🇧 United Kingdom (620 kg/mo)</option>
+          <option value="US" data-flag="🇺🇸" data-avg="1500">🇺🇸 United States (1500 kg/mo)</option>
+          <option value="UY" data-flag="🇺🇾" data-avg="420">🇺🇾 Uruguay (420 kg/mo)</option>
+          <option value="VE" data-flag="🇻🇪" data-avg="420">🇻🇪 Venezuela (420 kg/mo)</option>
+          <option value="VN" data-flag="🇻🇳" data-avg="300">🇻🇳 Vietnam (300 kg/mo)</option>
+          <option value="PR" data-flag="🇵🇷" data-avg="700">🇵🇷 Puerto Rico (700 kg/mo)</option>
+          <option value="GY" data-flag="🇬🇾" data-avg="450">🇬🇾 Guyana (450 kg/mo)</option>
+          <option value="SR" data-flag="🇸🇷" data-avg="420">🇸🇷 Suriname (420 kg/mo)</option>
+          <option value="GLOBAL" data-flag="🌐" data-avg="500">🌐 Other / Global average (500 kg/mo)</option>
         </select>
         <!-- TODO: Replace the source/year placeholders with validated source data. -->
-        <div class="country-avg"><span data-i18n="avg_label">National average:</span> <strong id="avgDisplay">440</strong> <span data-i18n="avg_unit">kg CO₂e/month</span> <span data-i18n="avg_source_note">(source: [SOURCE], [YEAR])</span></div>
+        <div class="country-avg"><span data-i18n="avg_label">National average:</span> <strong id="avgDisplay">440</strong> <span data-i18n="avg_unit">kg CO₂e/month</span> <span data-i18n="avg_source_note" hidden>(source: [SOURCE], [YEAR])</span></div>
       </div>
       <div class="plans-grid">
         <article class="plan-card">
@@ -846,10 +852,41 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
     </div>
   </footer>
 
-  <script src="translation.js"></script>
+  <script src="translation.js?v=2"></script>
   <script>
 
     let currentLanguage = 'en';
+
+    function tk(key, values) {
+      return t(key, currentLanguage).replace(/\[([A-Z]+)\]/g, function(token, name) {
+        return values && values[name] !== undefined ? values[name] : token;
+      });
+    }
+
+    function countryLabel(code, lang) {
+      if (code === 'GLOBAL') return t('country_global', lang);
+      try {
+        var names = new Intl.DisplayNames([lang], { type: 'region' });
+        return names.of(code) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function translateCountryNames(lang) {
+      document.querySelectorAll('[data-country]').forEach(function(el) {
+        if (!el.dataset.englishName) el.dataset.englishName = el.textContent;
+        var name = lang === 'en' ? null : countryLabel(el.dataset.country, lang);
+        el.textContent = name || el.dataset.englishName;
+      });
+      document.querySelectorAll('#countrySelect option[data-avg]').forEach(function(option) {
+        if (!option.dataset.englishName) option.dataset.englishName = option.textContent;
+        var name = lang === 'en' ? null : countryLabel(option.value, lang);
+        option.textContent = name
+          ? option.dataset.flag + ' ' + name + ' (' + option.dataset.avg + ' ' + t('country_option_unit', lang) + ')'
+          : option.dataset.englishName;
+      });
+    }
 
 
     function renderPage(lang) {
@@ -892,6 +929,15 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       });
 
       document.documentElement.lang = normalizedLang;
+      document.documentElement.dir = normalizedLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'), normalizedLang));
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(function(el) {
+        el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'), normalizedLang));
+      });
+      translateCountryNames(normalizedLang);
 
       updateCountry(document.getElementById('countrySelect')?.value || 'BR');
     }
@@ -1004,34 +1050,29 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       var c = countryData[code] || countryData['BR'];
       var avg = c.avg;
       var pricePerTon = 20;
-      var isPortuguese = currentLanguage === 'pt';
       var monthlyCost = (avg / 1000) * pricePerTon;
       var annualCost = monthlyCost * 12 * 0.85; // 15% off
 
       // Update display
       if (document.getElementById('avgDisplay')) document.getElementById('avgDisplay').textContent = avg;
       if (document.getElementById('avgDisplayPt')) document.getElementById('avgDisplayPt').textContent = avg;
-      var sourceNote = document.querySelector('[data-i18n="avg_source_note"]');
-      if (sourceNote) sourceNote.textContent = isPortuguese
-        ? '(fonte: [FONTE], [ANO])'
-        : '(source: [SOURCE], [YEAR])';
 
       // Starter
       if (document.getElementById('starterPrice')) document.getElementById('starterPrice').textContent = '$' + monthlyCost.toFixed(2);
       if (document.getElementById('starterMetric')) document.getElementById('starterMetric').innerHTML =
-        (isPortuguese ? 'Compensação mensal estimada de <strong>' : 'Estimated monthly compensation of <strong>') + avg + '</strong> kg CO₂e/mo';
+        tk('plan_metric_monthly', { KG: avg });
 
       // Annual Plan (15% off)
       if (document.getElementById('aiPrice')) document.getElementById('aiPrice').textContent = '$' + annualCost.toFixed(2);
       var monthlyFromAnnual = (annualCost / 12).toFixed(2);
-      if (document.getElementById('aiPeriod')) document.getElementById('aiPeriod').textContent = '$' + monthlyFromAnnual + '/mo - 15% off the monthly price';
+      if (document.getElementById('aiPeriod')) document.getElementById('aiPeriod').textContent = tk('plan_ai_period_dynamic', { PRICE: monthlyFromAnnual });
       if (document.getElementById('aiMetric')) document.getElementById('aiMetric').innerHTML =
-        (isPortuguese ? 'Compensação mensal estimada de <strong>' : 'Estimated monthly compensation of <strong>') + avg + '</strong> kg CO₂e/mo';
+        tk('plan_metric_monthly', { KG: avg });
 
       // One-Time
       if (document.getElementById('oneTimePrice')) document.getElementById('oneTimePrice').textContent = '$' + monthlyCost.toFixed(2);
       if (document.getElementById('oneTimeMetric')) document.getElementById('oneTimeMetric').innerHTML =
-        (isPortuguese ? 'Compensação estimada de <strong>' : 'Estimated compensation of <strong>') + avg + '</strong> kg CO₂e · $20/ton';
+        tk('plan_metric_once', { KG: avg });
 
       // Update paygo
       var slider = document.getElementById('paygo-slider');
@@ -1045,15 +1086,12 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       var c = countryData[code] || countryData['BR'];
       var avg = c.avg;
       var pricePerTon = 20;
-      var isPortuguese = currentLanguage === 'pt';
 
       var kg = Math.round(avg * pct / 100);
       var price = ((avg / 1000) * pricePerTon * pct / 100).toFixed(2);
-      if (document.getElementById('paygo-price')) document.getElementById('paygo-price').innerHTML = '$' + price + '<span>/mo</span>';
+      if (document.getElementById('paygo-price')) document.getElementById('paygo-price').innerHTML = '$' + price + '<span>' + t('plan_starter_period', currentLanguage) + '</span>';
       if (document.getElementById('paygo-metric')) document.getElementById('paygo-metric').textContent =
-        isPortuguese
-          ? 'Volume mensal estimado de compensação: ' + kg + ' kg CO₂e'
-          : 'Estimated monthly compensation volume: ' + kg + ' kg CO₂e';
+        tk('paygo_metric_dynamic', { KG: kg });
       if (document.getElementById('paygoPct')) document.getElementById('paygoPct').textContent = pct + '%';
     }
 

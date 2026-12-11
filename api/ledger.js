@@ -70,7 +70,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ rounds });
   } catch (error) {
-    console.error('ERRO_BANCO_LEDGER', error.name);
+    console.error('ERRO_BANCO_LEDGER', error.name, error.code);
     return res.status(503).json({ error: 'ledger_unavailable' });
   }
 }

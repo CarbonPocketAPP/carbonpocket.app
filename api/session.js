@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { sanitizeName } from './name.js';
 import { db } from '../lib/db.js';
 import { attestations } from '../lib/schema.js';
+import { maskEmail } from '../lib/mask-email.js';
 
 function formatarBRL(centavos) {
   if (centavos === null || centavos === undefined) return null;
@@ -49,7 +50,7 @@ export default async function handler(req, res) {
         .limit(1);
       databaseCode = contribution?.code ?? null;
     } catch (error) {
-      console.error('ERRO_COD_REGISTRO_CONTRIBUICAO', error.name);
+      console.error('ERRO_COD_REGISTRO_CONTRIBUICAO', error.name, error.code);
     }
 
     return res.status(200).json({
@@ -60,14 +61,20 @@ export default async function handler(req, res) {
       amount_total_display: formatarBRL(session.amount_total),
       currency: session.currency,
       quantity: session.line_items?.data?.[0]?.quantity ?? null,
-      customer_email: session.customer_details?.email ?? session.customer_email ?? null,
+      customer_email: maskEmail(session.customer_details?.email ?? session.customer_email ?? null),
       categoria: session.metadata?.categoria ?? null,
       emissao_kg: session.metadata?.emissao_kg ?? null,
       nome: sanitizeName(session.metadata?.nome),
       database_code: databaseCode,
     });
-  } catch {
-    console.error('ERRO_STRIPE_SESSAO');
+  } catch (error) {
+    // A session id that Stripe does not know (stale link, test-mode id on the
+    // live key, or a typo) is a client error, not a server failure.
+    if (error?.code === 'resource_missing' || error?.statusCode === 404) {
+      console.warn('SESSAO_STRIPE_NAO_ENCONTRADA');
+      return res.status(404).json({ erro: 'Payment not found' });
+    }
+    console.error('ERRO_STRIPE_SESSAO', error?.type, error?.code, error?.statusCode);
     return res.status(500).json({ erro: 'Unable to retrieve payment' });
   }
 }

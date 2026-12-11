@@ -119,6 +119,19 @@
         stroke-linejoin: round;
       }
 
+      .receipt-disclaimer {
+        max-width: 500px;
+        margin: 20px auto 0;
+        padding: 14px 16px;
+        border: 1px solid rgba(234, 245, 233, 0.16);
+        border-radius: 10px;
+        background: rgba(11, 23, 19, 0.45);
+        color: #b9c8bc;
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
       @media (max-width: 480px) {
         #payment-details > div {
           grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr);
@@ -210,6 +223,7 @@
           <div><dt id="payment-email-label"></dt><dd id="payment-email"></dd></div>
           <div><dt id="payment-code-label"></dt><dd id="payment-code"></dd></div>
         </dl>
+        <p class="receipt-disclaimer" id="receipt-disclaimer" hidden></p>
         <div class="receipt-actions" id="receipt-actions" hidden>
           <button id="print-confirmation" class="button button-primary" type="button"></button>
           <button id="share-confirmation" class="button button-primary" type="button"></button>
@@ -241,6 +255,7 @@
       const shareButton = document.getElementById('share-confirmation');
       const shareStatus = document.getElementById('share-status');
       const printHint = document.getElementById('print-hint');
+      const disclaimer = document.getElementById('receipt-disclaimer');
       const calculatorLink = document.getElementById('calculator-link');
       const contributorsLink = document.getElementById('contributors-link');
       const languageSelect = document.getElementById('receipt-language');
@@ -290,6 +305,7 @@
         printButton.textContent = text('printPdf');
         shareButton.textContent = text('shareImage');
         printHint.textContent = text('printHint');
+        disclaimer.textContent = text('disclaimer');
         calculatorLink.textContent = text('back');
         contributorsLink.textContent = text('contributors');
         contributorsLink.hidden = paymentState !== 'completed';
@@ -337,6 +353,7 @@
         document.getElementById('payment-code').textContent =
           payment.database_code ?? text('codePending');
         details.hidden = false;
+        disclaimer.hidden = false;
         actions.hidden = false;
         printHint.hidden = false;
       }
@@ -500,6 +517,12 @@
         if (receiptTranslations[savedLanguage]) currentLanguage = savedLanguage;
       } catch {
         // Use English when browser storage is unavailable.
+      }
+      // Receipt emails link here with ?lang=xx so a reader can open the
+      // receipt straight in their language. It wins over the saved choice.
+      const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+      if (requestedLanguage && receiptTranslations[requestedLanguage]) {
+        currentLanguage = requestedLanguage;
       }
       languageSelect.value = currentLanguage;
       applyLanguage();

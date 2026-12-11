@@ -410,8 +410,18 @@
   line-height: 1.45;
 }
 
-.checkout-erro {
-  color: #ffb4a8;
+.checkout-erro,
+.creditos-avulsos .creditos-erro {
+  margin-top: 10px;
+  color: #ff5c5c;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.checkout-erro:empty,
+.creditos-avulsos .creditos-erro:empty {
+  display: none;
 }
 
 .checkout-parceiro {
@@ -642,4 +652,21 @@
     flex-direction: column;
     gap: 12px;
   }
+}
+
+/* Line breaking for non-Latin scripts */
+html:lang(ja),
+html:lang(zh) {
+  line-break: strict;
+}
+
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html:lang(ja) h1,
+html:lang(ja) h2,
+html:lang(ja) h3 {
+  word-break: auto-phrase;
 }

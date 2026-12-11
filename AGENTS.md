@@ -1,0 +1,46 @@
+# AGENTS.md: carbonpocket.app website router
+
+Start here. This file only points to where things are. It does not hold the details.
+
+## Where am I
+
+The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverless functions.
+
+| Path | What it is |
+|---|---|
+| `index.html`, `translation.js` | Landing page and its strings |
+| `carbonpocket-calculator/` | Calculator, Stripe checkout, success page, ledger, receipt page |
+| `carbonpocket-calculator/contributors/` | Public contributors page and its strings |
+| `compensation-service/` | Service terms (PT, and `en/`) |
+| `privacy/`, `delete-account/`, `verify/` | Legal pages and email verification |
+| `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name |
+| `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`), Stripe metadata helpers (`lib/stripe-metadata.js`: reuse, do not copy) |
+| `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
+| `tests/` | Node tests |
+| `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
+| `.vercelignore` | Vercel uploads only `api/`, `lib/`, the package files, `vercel.json` and `vercel-static/` |
+| `vercel.json` + `vercel-static/` | Vercel serves no static files except a 404 page; `lib/` is only bundled into the functions |
+| `.env.example` | Names of the env vars set in Vercel |
+
+## How it ships
+
+- Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app.
+- API: Vercel project `carbonpocket.app` deploys `main` to production automatically.
+- See `README.md` for headers, Cloudflare and contributor grouping details.
+
+## Rules that always apply
+
+- Never run `drizzle-kit push`. Migrations are reviewed SQL in `scripts/*.sql`, run by hand on Neon.
+- Any visible text change goes in all 12 languages (en, pt, es, fr, de, it, ja, ko, zh, ru, ar, sv).
+  Check each one rendered, not just the keys.
+- The receipt email is sent once per purchase from the webhook. Keep the send-once guard.
+
+## Where to go for task X
+
+| Task | Go to |
+|---|---|
+| Change landing page text | `index.html` + `translation.js` |
+| Change calculator or checkout text | `carbonpocket-calculator/translation.js`, `carbonpocket-calculator/translation2.js` |
+| Change receipt page or email text | `carbonpocket-calculator/receipt-translations.js`, `lib/receipt-email.js` |
+| Change payments or prices | `api/checkout.js`, `api/webhook.js`, Stripe price IDs in `.env.example` |
+| Change the database | `lib/schema.js` + a new SQL file in `scripts/` |

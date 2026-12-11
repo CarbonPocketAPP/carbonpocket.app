@@ -426,3 +426,23 @@ const receiptPlanBadgeLabels = {
 Object.entries(receiptPlanBadgeLabels).forEach(function ([lang, labels]) {
   Object.assign(window.CARBONPOCKET_RECEIPT_TRANSLATIONS[lang], labels);
 });
+
+// Legal notice shown on the receipt page and printed with it. Keep in sync
+// with carbonpocket-calculator/email/recibo-compensacao-brevo.html.
+const receiptDisclaimers = {
+  en: 'This receipt is your guarantee of the compensation Carbon Pocket is making. It is not a certificate, does not constitute carbon neutralization by itself, is not a CRVE, and is not valid for SBCE or NDC purposes.',
+  pt: 'Este recibo é a sua garantia da compensação que a Carbon Pocket está realizando. Ele não é um certificado, não constitui neutralização de carbono por si só, não é um CRVE e não é válido para fins do SBCE ou de NDC.',
+  es: 'Este recibo es tu garantía de la compensación que Carbon Pocket está realizando. No es un certificado, no constituye por sí mismo una neutralización de carbono, no es un CRVE y no es válido para fines del SBCE ni de NDC.',
+  fr: "Ce reçu est votre garantie de la compensation réalisée par Carbon Pocket. Il ne s'agit pas d'un certificat, il ne constitue pas à lui seul une neutralisation carbone, ce n'est pas un CRVE et il n'est pas valable aux fins du SBCE ou des NDC.",
+  de: 'Diese Quittung ist Ihre Garantie für die Kompensation, die Carbon Pocket durchführt. Sie ist kein Zertifikat, stellt für sich allein keine CO₂-Neutralisierung dar, ist kein CRVE und ist nicht für SBCE- oder NDC-Zwecke gültig.',
+  it: 'Questa ricevuta è la tua garanzia della compensazione che Carbon Pocket sta effettuando. Non è un certificato, non costituisce di per sé una neutralizzazione del carbonio, non è un CRVE e non è valida ai fini dello SBCE o degli NDC.',
+  ja: 'この領収書は、Carbon Pocket が行っている補償をお客様に保証するものです。証明書ではなく、それ自体でカーボンニュートラル化を構成するものではなく、CRVE でもなく、SBCE または NDC の目的には有効ではありません。',
+  ko: '이 영수증은 Carbon Pocket이 진행하는 보상에 대한 귀하의 보증입니다. 인증서가 아니며, 그 자체로 탄소 중립화를 의미하지 않고, CRVE가 아니며, SBCE 또는 NDC 목적으로 유효하지 않습니다.',
+  zh: '本收据是您对 Carbon Pocket 正在进行的补偿的保证。它不是证书，其本身不构成碳中和，不是 CRVE，也不适用于 SBCE 或 NDC 用途。',
+  ru: 'Эта квитанция — ваша гарантия компенсации, которую осуществляет Carbon Pocket. Она не является сертификатом, сама по себе не означает углеродную нейтрализацию, не является CRVE и не действительна для целей SBCE или NDC.',
+  ar: 'هذا الإيصال هو ضمانك للتعويض الذي تقوم به Carbon Pocket. وهو ليس شهادة، ولا يشكّل بحد ذاته تحييدًا للكربون، وليس CRVE، وغير صالح لأغراض SBCE أو NDC.',
+  sv: 'Detta kvitto är din garanti för den kompensation som Carbon Pocket genomför. Det är inte ett certifikat, utgör inte i sig koldioxidneutralisering, är inte en CRVE och är inte giltigt för SBCE- eller NDC-ändamål.',
+};
+Object.entries(receiptDisclaimers).forEach(function ([lang, disclaimer]) {
+  window.CARBONPOCKET_RECEIPT_TRANSLATIONS[lang].disclaimer = disclaimer;
+});

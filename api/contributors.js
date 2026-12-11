@@ -1,6 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
-import { db } from '../lib/db.js';
+import { db, withDbRetry } from '../lib/db.js';
 import { contributorPayments, contributorProfiles } from '../lib/schema.js';
+import { isBlockedName } from '../lib/name-filter.js';
 
 export default async function handler(req, res) {
   const base = String(process.env.SITE_URL || '').replace(/\/$/, '');
@@ -20,7 +21,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const rows = await db
+    const rows = await withDbRetry(() => db
       .select({
         paymentId: contributorPayments.id,
         contributorId: contributorProfiles.id,
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
         contributorProfiles,
         eq(contributorPayments.contributorId, contributorProfiles.id),
       )
-      .orderBy(asc(contributorPayments.occurredAt));
+      .orderBy(asc(contributorPayments.occurredAt)));
 
     const yearStats = new Map();
     const countryStats = new Map();
@@ -75,8 +76,12 @@ export default async function handler(req, res) {
 
       let profile = contributorsById.get(row.contributorId);
       if (!profile) {
+        // Names on the block list stay on the leaderboard, shown as
+        // Anonymous in the reader's language.
+        const anonymous = isBlockedName(row.name);
         profile = {
-          name: row.name,
+          name: anonymous ? 'Anonymous' : row.name,
+          anonymous,
           kg: 0,
           contributedAt: 0,
           countries: new Set(),
@@ -149,6 +154,7 @@ export default async function handler(req, res) {
     const contributors = Array.from(contributorsById.values())
       .map((profile) => ({
         name: profile.name,
+        ...(profile.anonymous ? { anonymous: true } : {}),
         kg: profile.kg,
         contributedAt: profile.contributedAt,
         countries: Array.from(profile.countries),
@@ -195,7 +201,12 @@ export default async function handler(req, res) {
       updated_at: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('ERRO_NEON_CONTRIBUINTES', error?.name);
+    // Drizzle wraps the driver error, so the real reason (bad login, missing
+    // table, TLS) is on error.cause. Log its code and message, never the URL.
+    console.error('ERRO_NEON_CONTRIBUINTES', error?.name, error?.code, error?.message, {
+      cause_code: error?.cause?.code,
+      cause: String(error?.cause?.message || '').slice(0, 300),
+    });
     return res.status(500).json({ erro: 'Unable to load contributors' });
   }
 }
