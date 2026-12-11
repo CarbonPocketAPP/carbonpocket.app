@@ -10,6 +10,12 @@ import {
 } from '../lib/contributor-ledger.js';
 import { sendContributionReceipt } from '../lib/receipt-email.js';
 import { db } from '../lib/db.js';
+import {
+  clampKg,
+  normalizeCountryCode,
+  isPublicConsent,
+  invoiceLineForSubscription,
+} from '../lib/stripe-metadata.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -29,18 +35,10 @@ function subscriptionIdFromInvoice(invoice) {
 }
 
 function invoiceQuantity(invoice, subscriptionId, fallback) {
-  const line = invoiceSubscriptionLine(invoice, subscriptionId);
+  const line = invoiceLineForSubscription(invoice, subscriptionId);
   return line?.quantity === null || line?.quantity === undefined
     ? Number(fallback)
     : Number(line.quantity);
-}
-
-function invoiceSubscriptionLine(invoice, subscriptionId) {
-  const lines = invoice.lines?.data || [];
-  return lines.find((line) =>
-    line.subscription === subscriptionId ||
-    line.parent?.subscription_item_details?.subscription === subscriptionId,
-  );
 }
 
 async function accumulatePaidInvoice(stripe, invoice) {
@@ -78,9 +76,8 @@ async function accumulatePaidInvoice(stripe, invoice) {
     return;
   }
 
-  const kgInteiro = Math.min(100000, Math.max(25, Math.round(kg)));
-  const countryCode = String(metadata.pais || '').toUpperCase();
-  const country = /^[A-Z]{2}$/.test(countryCode) ? countryCode : 'nao_informado';
+  const kgInteiro = clampKg(kg);
+  const country = normalizeCountryCode(metadata.pais);
   const name = sanitizeName(metadata.nome || invoice.customer_name);
   const customer = subscription.customer;
   const liveCustomer = customer && typeof customer === 'object' && !customer.deleted
@@ -92,7 +89,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
     '',
   ).trim().toLowerCase();
   const customerName = liveCustomer?.name;
-  const invoiceLine = invoiceSubscriptionLine(invoice, subscriptionId);
+  const invoiceLine = invoiceLineForSubscription(invoice, subscriptionId);
   const coverageStart = metadata.categoria === 'anual' && invoiceLine?.period?.start
     ? new Date(invoiceLine.period.start * 1000)
     : undefined;
@@ -112,7 +109,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
     coverageEnd,
     email,
     name: name === 'Anonymous' ? sanitizeName(customerName) : name,
-    consent: metadata.opt_out === 'false' && metadata.exibir_nome === 'true',
+    consent: isPublicConsent(metadata),
   });
   console.log(result.created ? 'WEBHOOK_INVOICE_RECORDED' : 'WEBHOOK_INVOICE_DUPLICATE', JSON.stringify({
     invoice_id: invoiceId,
@@ -156,12 +153,11 @@ async function processCheckoutSession(stripe, session, eventId) {
 
   const metadata = currentSession.metadata || {};
   if (!metadata.origem || metadata.origem === 'site') {
-    const consent = metadata.opt_out === 'false' && metadata.exibir_nome === 'true';
+    const consent = isPublicConsent(metadata);
     const name = sanitizeName(metadata.nome || currentSession.customer_details?.name);
     const email = currentSession.customer_details?.email ||
       currentSession.customer_email || '';
-    const countryCode = String(metadata.pais || '').toUpperCase();
-    const country = /^[A-Z]{2}$/.test(countryCode) ? countryCode : 'nao_informado';
+    const country = normalizeCountryCode(metadata.pais);
     if (currentSession.mode === 'payment') {
       await recordContributorPayment(db, {
         stripeReference: currentSession.id,

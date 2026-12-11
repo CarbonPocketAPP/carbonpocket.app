@@ -14,7 +14,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `compensation-service/` | Service terms (PT, and `en/`) |
 | `privacy/`, `delete-account/`, `verify/` | Legal pages and email verification |
 | `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name |
-| `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`) |
+| `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`), Stripe metadata helpers (`lib/stripe-metadata.js`: reuse, do not copy) |
 | `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
 | `tests/` | Node tests |
 | `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
