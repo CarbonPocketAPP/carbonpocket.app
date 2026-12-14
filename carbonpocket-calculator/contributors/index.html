@@ -60,6 +60,8 @@
       .contributor-top10 img { display: block; width: 24px; height: 24px; opacity: .85; }
       .contributor-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
       .contributor-name { color: #eaf5e9; font-weight: 650; overflow-wrap: anywhere; }
+      .contributor-app-badge { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: 6px; padding: 1px 5px 1px 6px; border: 1.4px solid #8de0ad; border-radius: 5px; font-size: 9px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.5; color: #8de0ad; vertical-align: middle; position: relative; }
+      .contributor-app-badge::before { content: ''; position: absolute; top: -3px; left: 50%; transform: translateX(-50%); width: 5px; height: 1.4px; background: #8de0ad; border-radius: 1px; }
       .contributor-flags { display: inline-block; margin-inline-start: 6px; font-weight: 400; line-height: 1; white-space: nowrap; }
       .contributor-flag + .contributor-flag { margin-inline-start: 3px; }
       .contributor-badges { display: inline-flex; align-items: center; gap: 7px; }
@@ -381,6 +383,15 @@
           const name = document.createElement('strong');
           name.className = 'contributor-name';
           name.textContent = displayName(person);
+          if (person.fromApp) {
+            const appBadge = document.createElement('span');
+            appBadge.className = 'contributor-app-badge';
+            appBadge.textContent = 'app';
+            appBadge.title = t('appBadge');
+            appBadge.setAttribute('role', 'img');
+            appBadge.setAttribute('aria-label', t('appBadge'));
+            name.appendChild(appBadge);
+          }
           const flagCodes = (person.countries || []).filter((code) => /^[A-Z]{2}$/.test(code));
           if (flagCodes.length) {
             const flags = document.createElement('span');

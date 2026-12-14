@@ -30,6 +30,7 @@ export default async function handler(req, res) {
         kg: contributorPayments.kg,
         country: contributorPayments.country,
         planType: contributorPayments.planType,
+        origin: contributorPayments.origin,
         occurredAt: contributorPayments.occurredAt,
         coverageStart: contributorPayments.coverageStart,
         coverageEnd: contributorPayments.coverageEnd,
@@ -43,6 +44,7 @@ export default async function handler(req, res) {
 
     const yearStats = new Map();
     const countryStats = new Map();
+    const originStats = new Map();
     const matrixStats = new Map();
     const contributorsById = new Map();
     let totalKg = 0;
@@ -67,10 +69,12 @@ export default async function handler(req, res) {
       const contributorKey = publicProfile ? `profile:${row.contributorId}` : 'anonymous';
       const year = occurredAt.getUTCFullYear();
       const country = /^[A-Z]{2}$/.test(row.country) ? row.country : 'nao_informado';
+      const origin = row.origin === 'app' ? 'app' : 'site';
       totalKg += kg;
       addStatistic(yearStats, year, kg, contributorKey);
       addStatistic(countryStats, country, kg, contributorKey);
-      addStatistic(matrixStats, `${year}:site`, kg, contributorKey);
+      addStatistic(originStats, origin, kg, contributorKey);
+      addStatistic(matrixStats, `${year}:${origin}`, kg, contributorKey);
 
       if (!publicProfile) continue;
 
@@ -87,6 +91,7 @@ export default async function handler(req, res) {
           countries: new Set(),
           planTypes: new Set(),
           paidMonths: new Set(),
+          fromApp: false,
         };
         contributorsById.set(row.contributorId, profile);
       }
@@ -95,6 +100,7 @@ export default async function handler(req, res) {
       profile.kg += kg;
       profile.contributedAt = Math.max(profile.contributedAt, occurredAtSeconds);
       profile.countries.add(country);
+      if (origin === 'app') profile.fromApp = true;
       if (row.planType === 'mensal' || row.planType === 'anual') {
         profile.planTypes.add(row.planType);
       }
@@ -155,6 +161,7 @@ export default async function handler(req, res) {
       .map((profile) => ({
         name: profile.name,
         ...(profile.anonymous ? { anonymous: true } : {}),
+        ...(profile.fromApp ? { fromApp: true } : {}),
         kg: profile.kg,
         contributedAt: profile.contributedAt,
         countries: Array.from(profile.countries),
@@ -189,11 +196,11 @@ export default async function handler(req, res) {
         kg: totalKg,
         contributors: contributors.length,
       },
-      por_origem: [{
-        origem: 'site',
-        kg: totalKg,
-        contributors: contributors.length,
-      }],
+      por_origem: Array.from(originStats, ([origem, statistic]) => ({
+        origem,
+        kg: statistic.kg,
+        contributors: statistic.contributors.size,
+      })).sort((a, b) => a.origem.localeCompare(b.origem)),
       por_ano: porAno,
       matriz,
       por_pais: porPais,

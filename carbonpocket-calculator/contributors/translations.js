@@ -6,7 +6,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'All countries', allPlans: 'All plans', monthly: 'Starter monthly', annual: 'Founders annual', plan: 'Plan',
     sort: 'Rank by', recent: 'Most recent', highestKg: 'Most kg contributed', mostMonths: 'Most months contributing', longestStreak: 'Longest current streak',
     pageSize: 'Per page', page: 'Page', previous: 'Previous', next: 'Next', noResults: 'No contributors match these filters.',
-    noNames: 'No contributors have chosen to publish their names.', starterBadge: 'Sprout', foundersBadge: 'Founder', streak: 'compensation streak',
+    noNames: 'No contributors have chosen to publish their names.', starterBadge: 'Sprout', foundersBadge: 'Founder', appBadge: 'Contributed via the CarbonPocket app', streak: 'compensation streak',
     month: 'month contributing', months: 'months contributing', contributorsCol: 'Contributors', notInformed: 'Not informed', back: 'Back to calculator', backHome: 'Back to main site',
   },
   pt: {
@@ -16,7 +16,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Todos os países', allPlans: 'Todos os planos', monthly: 'Inicial mensal', annual: 'Fundadores anual', plan: 'Plano',
     sort: 'Ordenar por', recent: 'Mais recentes', highestKg: 'Mais kg contribuídos', mostMonths: 'Mais meses contribuindo', longestStreak: 'Maior sequência atual',
     pageSize: 'Por página', page: 'Página', previous: 'Anterior', next: 'Próxima', noResults: 'Nenhum colaborador corresponde aos filtros.',
-    noNames: 'Nenhum colaborador escolheu publicar o nome.', starterBadge: 'Broto', foundersBadge: 'Fundador', streak: 'sequência de compensação',
+    noNames: 'Nenhum colaborador escolheu publicar o nome.', starterBadge: 'Broto', foundersBadge: 'Fundador', appBadge: 'Contribuiu pelo app do CarbonPocket', streak: 'sequência de compensação',
     month: 'mês contribuindo', months: 'meses contribuindo', contributorsCol: 'Colaboradores', notInformed: 'Não informado', back: 'Voltar à calculadora', backHome: 'Voltar à página principal',
   },
   es: {
@@ -26,7 +26,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Todos los países', allPlans: 'Todos los planes', monthly: 'Inicial mensual', annual: 'Fundadores anual', plan: 'Plan',
     sort: 'Ordenar por', recent: 'Más recientes', highestKg: 'Más kg aportados', mostMonths: 'Más meses contribuyendo', longestStreak: 'Mayor racha actual',
     pageSize: 'Por página', page: 'Página', previous: 'Anterior', next: 'Siguiente', noResults: 'Ningún colaborador coincide con estos filtros.',
-    noNames: 'Ningún colaborador eligió publicar su nombre.', starterBadge: 'Brote', foundersBadge: 'Fundador', streak: 'racha de compensación',
+    noNames: 'Ningún colaborador eligió publicar su nombre.', starterBadge: 'Brote', foundersBadge: 'Fundador', appBadge: 'Contribuyó a través de la app de CarbonPocket', streak: 'racha de compensación',
     month: 'mes contribuyendo', months: 'meses contribuyendo', contributorsCol: 'Colaboradores', notInformed: 'No informado', back: 'Volver a la calculadora', backHome: 'Volver al sitio principal',
   },
   fr: {
@@ -36,7 +36,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Tous les pays', allPlans: 'Toutes les formules', monthly: 'Starter mensuel', annual: 'Fondateurs annuel', plan: 'Formule',
     sort: 'Trier par', recent: 'Plus récents', highestKg: 'Plus grand volume (kg)', mostMonths: 'Plus de mois de contribution', longestStreak: 'Plus longue série actuelle',
     pageSize: 'Par page', page: 'Page', previous: 'Précédent', next: 'Suivant', noResults: 'Aucun contributeur ne correspond aux filtres.',
-    noNames: 'Aucun contributeur n’a choisi de publier son nom.', starterBadge: 'Pousse', foundersBadge: 'Fondateur', streak: 'série de compensation',
+    noNames: 'Aucun contributeur n’a choisi de publier son nom.', starterBadge: 'Pousse', foundersBadge: 'Fondateur', appBadge: "A contribué via l'application CarbonPocket", streak: 'série de compensation',
     month: 'mois de contribution', months: 'mois de contribution', contributorsCol: 'Contributeurs', notInformed: 'Non renseigné', back: 'Retour au calculateur', backHome: 'Retour au site principal',
   },
   de: {
@@ -46,7 +46,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Alle Länder', allPlans: 'Alle Tarife', monthly: 'Starter monatlich', annual: 'Gründer jährlich', plan: 'Tarif',
     sort: 'Sortieren nach', recent: 'Neueste', highestKg: 'Meiste kg beigetragen', mostMonths: 'Meiste Beitragsmonate', longestStreak: 'Längste aktuelle Serie',
     pageSize: 'Pro Seite', page: 'Seite', previous: 'Zurück', next: 'Weiter', noResults: 'Keine Unterstützer entsprechen diesen Filtern.',
-    noNames: 'Niemand hat der Veröffentlichung des Namens zugestimmt.', starterBadge: 'Keimling', foundersBadge: 'Gründer', streak: 'Ausgleichsserie',
+    noNames: 'Niemand hat der Veröffentlichung des Namens zugestimmt.', starterBadge: 'Keimling', foundersBadge: 'Gründer', appBadge: 'Über die CarbonPocket-App beigetragen', streak: 'Ausgleichsserie',
     month: 'Beitragsmonat', months: 'Beitragsmonate', contributorsCol: 'Unterstützer', notInformed: 'Nicht angegeben', back: 'Zurück zum Rechner', backHome: 'Zur Hauptseite',
   },
   it: {
@@ -56,7 +56,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Tutti i paesi', allPlans: 'Tutti i piani', monthly: 'Starter mensile', annual: 'Fondatori annuale', plan: 'Piano',
     sort: 'Ordina per', recent: 'Più recenti', highestKg: 'Più kg contribuiti', mostMonths: 'Più mesi di contributo', longestStreak: 'Sequenza attuale più lunga',
     pageSize: 'Per pagina', page: 'Pagina', previous: 'Precedente', next: 'Successiva', noResults: 'Nessun sostenitore corrisponde ai filtri.',
-    noNames: 'Nessun sostenitore ha scelto di pubblicare il proprio nome.', starterBadge: 'Germoglio', foundersBadge: 'Fondatore', streak: 'sequenza di compensazione',
+    noNames: 'Nessun sostenitore ha scelto di pubblicare il proprio nome.', starterBadge: 'Germoglio', foundersBadge: 'Fondatore', appBadge: "Contribuito tramite l'app CarbonPocket", streak: 'sequenza di compensazione',
     month: 'mese di contributo', months: 'mesi di contributo', contributorsCol: 'Sostenitori', notInformed: 'Non indicato', back: 'Torna al calcolatore', backHome: 'Torna al sito principale',
   },
   ja: {
@@ -66,7 +66,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'すべての国', allPlans: 'すべてのプラン', monthly: 'スターター 月額', annual: '創設者 年額', plan: 'プラン',
     sort: '並べ替え', recent: '新しい順', highestKg: '貢献 kg 数順', mostMonths: '貢献月数順', longestStreak: '現在の連続期間順',
     pageSize: '表示件数', page: 'ページ', previous: '前へ', next: '次へ', noResults: '条件に一致する貢献者はいません。',
-    noNames: '名前の公開を選択した貢献者はいません。', starterBadge: '芽', foundersBadge: '創設者', streak: '補償の連続期間',
+    noNames: '名前の公開を選択した貢献者はいません。', starterBadge: '芽', foundersBadge: '創設者', appBadge: 'CarbonPocketアプリから貢献', streak: '補償の連続期間',
     month: '貢献月', months: '貢献月数', contributorsCol: '貢献者', notInformed: '未記入', back: '計算機に戻る', backHome: 'メインページに戻る',
   },
   ko: {
@@ -76,7 +76,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: '모든 국가', allPlans: '모든 플랜', monthly: '스타터 월간', annual: '창립자 연간', plan: '플랜',
     sort: '정렬 기준', recent: '최신순', highestKg: '기여 kg 순', mostMonths: '기여 개월 순', longestStreak: '현재 연속 기간 순',
     pageSize: '페이지당 표시', page: '페이지', previous: '이전', next: '다음', noResults: '필터와 일치하는 기여자가 없습니다.',
-    noNames: '이름 공개를 선택한 기여자가 없습니다.', starterBadge: '새싹', foundersBadge: '창립자', streak: '보상 연속 기간',
+    noNames: '이름 공개를 선택한 기여자가 없습니다.', starterBadge: '새싹', foundersBadge: '창립자', appBadge: 'CarbonPocket 앱을 통해 기여함', streak: '보상 연속 기간',
     month: '기여 개월', months: '기여 개월', contributorsCol: '기여자', notInformed: '미입력', back: '계산기로 돌아가기', backHome: '메인 페이지로 돌아가기',
   },
   zh: {
@@ -86,7 +86,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: '所有国家/地区', allPlans: '所有计划', monthly: '入门 月度', annual: '创始者 年度', plan: '计划',
     sort: '排序方式', recent: '最近贡献', highestKg: '贡献量最高', mostMonths: '贡献月份最多', longestStreak: '当前连续时间最长',
     pageSize: '每页显示', page: '页', previous: '上一页', next: '下一页', noResults: '没有符合筛选条件的贡献者。',
-    noNames: '目前没有贡献者选择公开姓名。', starterBadge: '新芽', foundersBadge: '创始人', streak: '连续补偿',
+    noNames: '目前没有贡献者选择公开姓名。', starterBadge: '新芽', foundersBadge: '创始人', appBadge: '通过 CarbonPocket 应用贡献', streak: '连续补偿',
     month: '贡献月份', months: '贡献月份', contributorsCol: '贡献者', notInformed: '未提供', back: '返回计算器', backHome: '返回主页',
   },
   ru: {
@@ -96,7 +96,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Все страны', allPlans: 'Все планы', monthly: 'Стартовый, ежемесячно', annual: 'Основатели, ежегодно', plan: 'План',
     sort: 'Сортировка', recent: 'Сначала новые', highestKg: 'Больше всего кг', mostMonths: 'Больше месяцев участия', longestStreak: 'Самая длинная серия сейчас',
     pageSize: 'На странице', page: 'Страница', previous: 'Назад', next: 'Далее', noResults: 'Нет участников, соответствующих фильтрам.',
-    noNames: 'Никто не выбрал публикацию своего имени.', starterBadge: 'Росток', foundersBadge: 'Основатель', streak: 'серия компенсации',
+    noNames: 'Никто не выбрал публикацию своего имени.', starterBadge: 'Росток', foundersBadge: 'Основатель', appBadge: 'Внёс вклад через приложение CarbonPocket', streak: 'серия компенсации',
     month: 'месяц участия', months: 'месяцев участия', contributorsCol: 'Участники', notInformed: 'Не указано', back: 'Вернуться к калькулятору', backHome: 'На главную страницу',
   },
   ar: {
@@ -106,7 +106,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'كل الدول', allPlans: 'كل الخطط', monthly: 'المبتدئ شهري', annual: 'المؤسسون سنوي', plan: 'الخطة',
     sort: 'ترتيب حسب', recent: 'الأحدث', highestKg: 'أعلى مساهمة بالكجم', mostMonths: 'أكثر أشهر مساهمة', longestStreak: 'أطول سلسلة حالية',
     pageSize: 'لكل صفحة', page: 'صفحة', previous: 'السابق', next: 'التالي', noResults: 'لا يوجد مساهمون يطابقون عوامل التصفية.',
-    noNames: 'لم يختر أي مساهم نشر اسمه.', starterBadge: 'البرعم', foundersBadge: 'المؤسس', streak: 'سلسلة التعويض',
+    noNames: 'لم يختر أي مساهم نشر اسمه.', starterBadge: 'البرعم', foundersBadge: 'المؤسس', appBadge: 'ساهم عبر تطبيق CarbonPocket', streak: 'سلسلة التعويض',
     month: 'شهر مساهمة', months: 'أشهر مساهمة', contributorsCol: 'المساهمون', notInformed: 'غير محدد', back: 'العودة إلى الحاسبة', backHome: 'العودة إلى الصفحة الرئيسية',
   },
   sv: {
@@ -116,7 +116,7 @@ window.CARBONPOCKET_CONTRIBUTOR_TRANSLATIONS = {
     allCountries: 'Alla länder', allPlans: 'Alla planer', monthly: 'Starter månadsvis', annual: 'Grundare årsvis', plan: 'Plan',
     sort: 'Rangordna efter', recent: 'Senaste', highestKg: 'Flest bidragna kg', mostMonths: 'Flest bidragsmånader', longestStreak: 'Längsta aktuella följd',
     pageSize: 'Per sida', page: 'Sida', previous: 'Föregående', next: 'Nästa', noResults: 'Inga bidragsgivare matchar filtren.',
-    noNames: 'Ingen har valt att publicera sitt namn.', starterBadge: 'Grodd', foundersBadge: 'Grundare', streak: 'kompensationsföljd',
+    noNames: 'Ingen har valt att publicera sitt namn.', starterBadge: 'Grodd', foundersBadge: 'Grundare', appBadge: 'Bidrog via CarbonPocket-appen', streak: 'kompensationsföljd',
     month: 'bidragsmånad', months: 'bidragsmånader', contributorsCol: 'Bidragsgivare', notInformed: 'Inte angivet', back: 'Tillbaka till kalkylatorn', backHome: 'Tillbaka till huvudsidan',
   },
 };
