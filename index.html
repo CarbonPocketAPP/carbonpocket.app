@@ -423,6 +423,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
         <li><a href="#app" data-i18n="nav_app">App</a></li>
         <li><a href="#standards" data-i18n="nav_standards">Standards</a></li>
         <li><a href="#global" data-i18n="nav_global">Global</a></li>
+        <li><a href="#calculator" data-i18n="nav_calculator">Calculator</a></li>
         <li><a href="#partners" data-i18n="nav_partners">Partners</a></li>
         <li><a href="#plans" data-i18n="nav_plans">Plans</a></li>
         <li><a href="/carbonpocket-calculator/contributors/" data-i18n="nav_contributors">Contributors</a></li>
@@ -645,6 +646,37 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
             <tr class="table-row"><td class="region-name" data-i18n="region_oceania">Oceania</td><td><span class="flag-emoji">🇦🇺</span> <span data-country="AU">Australia</span>, <span class="flag-emoji">🇳🇿</span> <span data-country="NZ">New Zealand</span></td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="calculator" class="reveal section">
+      <span class="section-tag" data-i18n="tag_calculator">Calculator</span>
+      <h2 class="section-title" data-i18n="section_calc_title">See your footprint, visually</h2>
+      <p class="section-sub" data-i18n="section_calc_sub">A free two-minute web calculator turns your everyday habits into a clear monthly breakdown - no account needed.</p>
+
+      <div class="dashboard-layout">
+        <div class="dashboard-grid">
+          <div class="dash-item">
+            <div class="dash-icon">🧮</div>
+            <h3 data-i18n="calc_item1_title">Instant category breakdown</h3>
+            <p data-i18n="calc_item1_text">A few short questions turn into a donut chart of what drives your footprint: getting around, food, home energy, purchases and more.</p>
+          </div>
+          <div class="dash-item">
+            <div class="dash-icon">📈</div>
+            <h3 data-i18n="calc_item2_title">Compare against your baseline</h3>
+            <p data-i18n="calc_item2_text">See each category next to your country's average, so you know exactly where you stand.</p>
+          </div>
+          <div class="dash-item">
+            <div class="dash-icon">🔒</div>
+            <h3 data-i18n="calc_item3_title">Private by design</h3>
+            <p data-i18n="calc_item3_text">Everything is calculated in your browser. Nothing is stored unless you choose to compensate.</p>
+          </div>
+          <a class="partner-visit" href="/carbonpocket-calculator/" data-i18n="calc_cta">Try the calculator →</a>
+        </div>
+
+        <div class="dash-visual">
+          <img src="04-calculator-graph-dark.png" alt="CarbonPocket calculator donut chart and baseline comparison graph" data-i18n-alt="alt_calculator_graph" />
+        </div>
       </div>
     </section>
 
@@ -1223,8 +1255,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
         });
       }, { threshold: 0.15 });
 
-      const dashLayout = document.querySelector('.dashboard-layout');
-      if (dashLayout) dashObserver.observe(dashLayout);
+      document.querySelectorAll('.dashboard-layout').forEach(layout => dashObserver.observe(layout));
 
       // Partner section fade-in
       const partnerObserver = new IntersectionObserver((entries) => {

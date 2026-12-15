@@ -12,6 +12,7 @@ const rootFiles = [
   '01-onboarding-welcome-dark.jpg',
   '02-results-ring-dark.jpg',
   '03-recommendations-dark.jpg',
+  '04-calculator-graph-dark.png',
   'sitemap.xml',
   'CNAME',
   '_headers',
