@@ -181,6 +181,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.creditos-preco strong,
+.contributors-summary strong {
+  font-variant-numeric: tabular-nums;
+}
+
 .creditos-campo {
   display: grid;
   gap: 5px;
