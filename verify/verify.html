@@ -37,6 +37,9 @@
             background: #22c55e;
             color: white;
             text-decoration: none;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
             border-radius: 10px;
             font-weight: 600;
             font-size: 15px;
@@ -69,6 +72,13 @@
 <div class="card" id="loadingCard">
     <div class="spinner"></div>
     <p>Verifying your email...</p>
+</div>
+
+<div class="card hidden" id="confirmCard">
+    <div class="icon">✉️</div>
+    <h1 id="confirmTitle"></h1>
+    <p id="confirmText"></p>
+    <button type="button" class="btn" id="confirmButton"></button>
 </div>
 
 <div class="card hidden" id="successCard">
@@ -110,51 +120,90 @@
         document.getElementById('errorMessage').textContent = 'The verification link appears to be malformed.';
         document.getElementById('errorCard').classList.remove('hidden');
     } else {
-        var apiUrl = ['https://carbonpocket-verify', '.bold-firefly-b719', '.workers.dev'].join('');
-        var controller = new AbortController();
-        var timeout = setTimeout(function() { controller.abort(); }, 10000);
+        // Mail scanners open links and run their scripts, so opening this page
+        // must not confirm anything: only the person's own tap does. Otherwise
+        // someone could get another person's address confirmed on their phone.
+        var CONFIRM_TEXTS = {
+            en: ['Confirm your email?', 'Only continue if you asked for this in the Carbon Pocket app. If you didn\u2019t, close this page.', 'Confirm my email'],
+            pt: ['Confirmar seu e-mail?', 'Continue apenas se você pediu isso no app Carbon Pocket. Se não pediu, feche esta página.', 'Confirmar meu e-mail'],
+            es: ['¿Confirmar tu correo?', 'Continúa solo si lo pediste en la app Carbon Pocket. Si no, cierra esta página.', 'Confirmar mi correo'],
+            fr: ['Confirmer votre e-mail ?', 'Continuez uniquement si vous l\u2019avez demandé dans l\u2019application Carbon Pocket. Sinon, fermez cette page.', 'Confirmer mon e-mail'],
+            de: ['E-Mail-Adresse bestätigen?', 'Fahre nur fort, wenn du dies in der Carbon Pocket App angefordert hast. Falls nicht, schließe diese Seite.', 'Meine E-Mail bestätigen'],
+            it: ['Confermare la tua email?', 'Continua solo se lo hai richiesto nell\u2019app Carbon Pocket. In caso contrario, chiudi questa pagina.', 'Conferma la mia email'],
+            ja: ['メールアドレスを確認しますか？', 'Carbon Pocket アプリでご自身が依頼した場合のみ続けてください。心当たりがない場合は、このページを閉じてください。', 'メールアドレスを確認する'],
+            ko: ['이메일을 인증할까요?', 'Carbon Pocket 앱에서 직접 요청한 경우에만 계속하세요. 요청하지 않았다면 이 페이지를 닫으세요.', '내 이메일 인증하기'],
+            zh: ['确认您的邮箱？', '仅当您在 Carbon Pocket 应用中提出过此请求时才继续。如果没有，请关闭此页面。', '确认我的邮箱'],
+            ru: ['Подтвердить ваш email?', 'Продолжайте, только если вы запросили это в приложении Carbon Pocket. Если нет, закройте эту страницу.', 'Подтвердить мой email'],
+            ar: ['هل تريد تأكيد بريدك الإلكتروني؟', 'تابع فقط إذا طلبت ذلك في تطبيق Carbon Pocket. إذا لم تطلبه، فأغلق هذه الصفحة.', 'تأكيد بريدي الإلكتروني'],
+            sv: ['Bekräfta din e-post?', 'Fortsätt bara om du begärde detta i appen Carbon Pocket. Om inte, stäng den här sidan.', 'Bekräfta min e-post'],
+            hi: ['अपना ईमेल सत्यापित करें?', 'केवल तभी आगे बढ़ें जब आपने Carbon Pocket ऐप में इसका अनुरोध किया हो। अगर नहीं किया, तो यह पेज बंद कर दें।', 'मेरा ईमेल सत्यापित करें']
+        };
+        var savedLanguage = null;
+        try { savedLanguage = localStorage.getItem('carbonpocket-lang'); } catch (e) { /* Works without storage. */ }
+        var language = String(savedLanguage || navigator.language || 'en').slice(0, 2).toLowerCase();
+        if (!Object.prototype.hasOwnProperty.call(CONFIRM_TEXTS, language)) language = 'en';
+        var confirmCard = document.getElementById('confirmCard');
+        var confirmButton = document.getElementById('confirmButton');
+        confirmCard.lang = language;
+        confirmCard.dir = language === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('confirmTitle').textContent = CONFIRM_TEXTS[language][0];
+        document.getElementById('confirmText').textContent = CONFIRM_TEXTS[language][1];
+        confirmButton.textContent = CONFIRM_TEXTS[language][2];
+        document.getElementById('loadingCard').classList.add('hidden');
+        confirmCard.classList.remove('hidden');
+        confirmButton.addEventListener('click', function() {
+            confirmCard.classList.add('hidden');
+            document.getElementById('loadingCard').classList.remove('hidden');
+            verifyToken();
+        }, { once: true });
 
-        function doVerify(method) {
-            var opts = { method: method, signal: controller.signal };
-            if (method === 'POST') {
-                opts.headers = { 'Content-Type': 'application/json' };
-                opts.body = JSON.stringify({ token: token });
+        function verifyToken() {
+            var apiUrl = ['https://carbonpocket-verify', '.bold-firefly-b719', '.workers.dev'].join('');
+            var controller = new AbortController();
+            var timeout = setTimeout(function() { controller.abort(); }, 10000);
+
+            function doVerify(method) {
+                var opts = { method: method, signal: controller.signal };
+                if (method === 'POST') {
+                    opts.headers = { 'Content-Type': 'application/json' };
+                    opts.body = JSON.stringify({ token: token });
+                }
+                var url = method === 'GET' ? apiUrl + '?token=' + encodeURIComponent(token) : apiUrl;
+                return fetch(url, opts);
             }
-            var url = method === 'GET' ? apiUrl + '?token=' + encodeURIComponent(token) : apiUrl;
-            return fetch(url, opts);
-        }
 
-        doVerify('POST').then(function(res) {
-            return res.status === 405 ? doVerify('GET') : res;
-        }).then(function(res) {
-            clearTimeout(timeout);
-            return res.json();
-        }).then(function(data) {
-            var isValid = data && typeof data === 'object' && (data.success === true || data.success === false);
-            if (!isValid) {
+            doVerify('POST').then(function(res) {
+                return res.status === 405 ? doVerify('GET') : res;
+            }).then(function(res) {
+                clearTimeout(timeout);
+                return res.json();
+            }).then(function(data) {
+                var isValid = data && typeof data === 'object' && (data.success === true || data.success === false);
+                if (!isValid) {
+                    document.getElementById('loadingCard').classList.add('hidden');
+                    document.getElementById('errorTitle').textContent = 'Invalid Response';
+                    document.getElementById('errorMessage').textContent = 'The server returned an unexpected response. Please try again.';
+                    document.getElementById('errorCard').classList.remove('hidden');
+                    return;
+                }
                 document.getElementById('loadingCard').classList.add('hidden');
-                document.getElementById('errorTitle').textContent = 'Invalid Response';
-                document.getElementById('errorMessage').textContent = 'The server returned an unexpected response. Please try again.';
+                if (data.success) {
+                    document.getElementById('successCard').classList.remove('hidden');
+                } else {
+                    var title = (data.title || 'Invalid or Expired Link').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
+                    var msg = (data.message || 'This verification link is invalid or has expired.').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
+                    document.getElementById('errorTitle').textContent = title;
+                    document.getElementById('errorMessage').textContent = msg;
+                    document.getElementById('errorCard').classList.remove('hidden');
+                }
+            }).catch(function() {
+                clearTimeout(timeout);
+                document.getElementById('loadingCard').classList.add('hidden');
+                document.getElementById('errorTitle').textContent = 'Connection Error';
+                document.getElementById('errorMessage').textContent = 'Could not connect to the server. Please try again later.';
                 document.getElementById('errorCard').classList.remove('hidden');
-                return;
-            }
-            document.getElementById('loadingCard').classList.add('hidden');
-            if (data.success) {
-                document.getElementById('successCard').classList.remove('hidden');
-            } else {
-                var title = (data.title || 'Invalid or Expired Link').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
-                var msg = (data.message || 'This verification link is invalid or has expired.').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
-                document.getElementById('errorTitle').textContent = title;
-                document.getElementById('errorMessage').textContent = msg;
-                document.getElementById('errorCard').classList.remove('hidden');
-            }
-        }).catch(function() {
-            clearTimeout(timeout);
-            document.getElementById('loadingCard').classList.add('hidden');
-            document.getElementById('errorTitle').textContent = 'Connection Error';
-            document.getElementById('errorMessage').textContent = 'Could not connect to the server. Please try again later.';
-            document.getElementById('errorCard').classList.remove('hidden');
-        });
+            });
+        }
     }
 </script>
 

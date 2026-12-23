@@ -10,8 +10,9 @@ Actions** before its first deployment.
 
 The root `_headers` file sets security response headers for hosts that support
 that convention, including the Cloudflare Workers static-assets deployment.
-GitHub Pages does not apply `_headers`, so publishing through Pages alone
-cannot add `X-Frame-Options`, `nosniff`, or CSP response headers. To get those
+GitHub Pages does not apply `_headers`, so each page also carries its own CSP in
+a `<meta>` tag (keep it in new pages). Publishing through Pages alone still
+cannot add `X-Frame-Options`, `nosniff`, or `frame-ancestors`. To get those
 headers on the custom domain, serve the site through Cloudflare (or another
 host/proxy that supports response-header rules); do not treat a checked-in
 `_headers` file as protection on GitHub Pages.
