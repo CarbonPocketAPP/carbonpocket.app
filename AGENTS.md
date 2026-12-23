@@ -11,6 +11,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `index.html`, `translation.js` | Landing page and its strings |
 | `carbonpocket-calculator/` | Calculator, Stripe checkout, success page, ledger, receipt page |
 | `carbonpocket-calculator/contributors/` | Public contributors page and its strings |
+| `curiosity/` | Everyday carbon quiz and comparisons: figures in `data.js`, strings in `translations.js` |
 | `compensation-service/` | Service terms (PT, and `en/`) |
 | `privacy/`, `delete-account/`, `verify/` | Legal pages and email verification |
 | `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name |
@@ -41,6 +42,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 |---|---|
 | Change landing page text | `index.html` + `translation.js` |
 | Change calculator or checkout text | `carbonpocket-calculator/translation.js`, `carbonpocket-calculator/translation2.js` |
+| Change curiosity questions or figures | `curiosity/data.js` + `curiosity/translations.js` (`carbonpocket-calculator/share-result.js` repeats three figures) |
 | Change receipt page or email text | `carbonpocket-calculator/receipt-translations.js`, `lib/receipt-email.js` |
 | Change payments or prices | `api/checkout.js`, `api/webhook.js`, Stripe price IDs in `.env.example` |
 | Change the database | `lib/schema.js` + a new SQL file in `scripts/` |

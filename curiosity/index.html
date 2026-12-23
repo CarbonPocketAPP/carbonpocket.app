@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a120e" />
+  <title>Everyday carbon quiz | CarbonPocket</title>
+  <meta name="description" content="One steak: how many bananas? Guess the footprint of everyday things, then compare them yourself." />
+  <link rel="canonical" href="https://carbonpocket.app/curiosity/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://carbonpocket.app/curiosity/" />
+  <meta property="og:title" content="One steak: how many bananas?" />
+  <meta property="og:description" content="Guess the footprint of everyday things, then compare them yourself." />
+  <meta property="og:image" content="https://carbonpocket.app/share-curiosity.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="One steak: how many bananas? The everyday carbon quiz by CarbonPocket." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/carbonpocket-calculator/carbonpocket-app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/brand.css" />
+  <link rel="stylesheet" href="/curiosity/curiosity.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <a class="site-brand" href="/" aria-label="CarbonPocket">Carbon<span>Pocket</span></a>
+    <nav>
+      <a href="/" data-t="nav_home">Home</a>
+      <a href="/carbonpocket-calculator/" data-t="nav_calc">Calculator</a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">🇬🇧 English</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="sv">🇸🇪 Svenska</option>
+      </select>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="tag" data-t="tag">Curiosities</p>
+      <h1 data-t="title">Small things, surprising footprints</h1>
+      <p class="sub" data-t="sub">Take a guess before you look.</p>
+    </div>
+    <section id="quiz" class="quiz is-question"></section>
+    <section class="compare">
+      <h2 data-t="cmp_title">Compare everyday things</h2>
+      <p class="sub" data-t="cmp_sub">Tap any two and see how they measure up.</p>
+      <div id="compare-result" class="compare-result" aria-live="polite"></div>
+      <div id="items"></div>
+    </section>
+    <section class="note">
+      <h2 data-t="note_title">Where the numbers come from</h2>
+      <p data-t="note"></p>
+    </section>
+  </main>
+  <script src="/curiosity/data.js?v=1"></script>
+  <script src="/curiosity/translations.js?v=1"></script>
+  <script src="/curiosity/curiosity.js?v=1"></script>
+</body>
+</html>

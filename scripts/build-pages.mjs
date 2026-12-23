@@ -13,6 +13,8 @@ const rootFiles = [
   '02-results-ring-dark.jpg',
   '03-recommendations-dark.jpg',
   '04-calculator-graph-dark.png',
+  'share-home.png',
+  'share-curiosity.png',
   'sitemap.xml',
   'CNAME',
   '_headers',
@@ -21,6 +23,7 @@ const rootFiles = [
 const staticDirectories = [
   'carbonpocket-calculator',
   'compensation-service',
+  'curiosity',
   'delete-account',
   'privacy',
   'verify',
