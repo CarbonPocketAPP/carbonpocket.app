@@ -555,7 +555,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
         <article class="standard-card">
           <div class="icon">📊</div>
           <h3 data-i18n="std2_title">IEA + DEFRA - Emission Factors</h3>
-          <p data-i18n="std2_text">Electricity emission factors for 96 countries from the International Energy Agency (IEA 2025) combined with DEFRA/EPA transport factors for cars, buses, trains, motorcycles, flights, and more. All validated by peer-reviewed government sources.</p>
+          <p data-i18n="std2_text">Electricity factors for 96 countries: IEA 2025 for 57 of them and Ember for the other 39. Transport factors for cars, buses, motorcycles and flights come from the UK Government (DEFRA), the US EPA and the ICCT.</p>
           <span class="badge">IEA 2025</span>
         </article>
         <article class="standard-card">
@@ -567,13 +567,13 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
         <article class="standard-card">
           <div class="icon">🏠</div>
           <h3 data-i18n="std4_title">IPCC + EPA - Household & Consumption</h3>
-          <p data-i18n="std4_text">Official IPCC Guidelines (2006 with 2019 Refinement) for household energy and waste, plus EPA/DEFRA factors for clothing, electronics, pets, accommodation, streaming, and delivery - covering 22+ consumer categories.</p>
+          <p data-i18n="std4_text">IPCC Guidelines (2006 with 2019 Refinement) for household energy and waste, plus published life-cycle studies for clothing, electronics and pets. Where no published figure exists, we use our own estimate.</p>
           <span class="badge">IPCC & EPA</span>
         </article>
       </div>
       <div class="sources-box">
         <h4 data-i18n="sources_title">📊 Data sources</h4>
-        <p data-i18n="sources_text">All emission factors in CarbonPocket are sourced from the International Energy Agency (IEA), DEFRA (UK Government), EPA (US Environmental Protection Agency), ICAO (International Civil Aviation Organization), and the scientific study Poore & Nemecek (2018). These references cover electricity grids in 96 countries, transport modes, food products, household energy, and consumer goods - making individual carbon accounting accurate and globally consistent.</p>
+        <p data-i18n="sources_text">Electricity factors come from the International Energy Agency (IEA 2025) for 57 countries and from Ember for 39. Transport factors come from the UK Government (DEFRA), the US EPA and the ICCT, and flight distances from ICAO and national statistics. Food follows Poore & Nemecek (2018) and a UK diet study in Nature Food (2023). Country averages are based on Global Carbon Project data from Our World in Data: they count imported goods where that data exists and leave out deforestation. Some habits, such as shopping and waste, are our own estimates, so every result is an approximation.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -587,7 +587,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
               <td data-i18n="row_ghg_use">Emissions categories: direct (fuel/gas), electricity, consumption</td>
             </tr>
             <tr>
-              <td data-i18n="row_iea_scope">IEA 2025</td>
+              <td data-i18n="row_iea_scope">IEA 2025 + Ember</td>
               <td data-i18n="scope_iea">Electricity factors (96 countries)</td>
               <td data-i18n="row_iea_use">Grid emission intensity per kWh for every supported country</td>
             </tr>
@@ -713,104 +713,104 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       <div class="country-selector">
         <label for="countrySelect" data-i18n="country_label">🌍 Select your country</label>
         <select id="countrySelect">
-          <option value="DZ" data-flag="🇩🇿" data-avg="350">🇩🇿 Algeria (350 kg/mo)</option>
-          <option value="AR" data-flag="🇦🇷" data-avg="480">🇦🇷 Argentina (480 kg/mo)</option>
-          <option value="AU" data-flag="🇦🇺" data-avg="1300">🇦🇺 Australia (1300 kg/mo)</option>
-          <option value="AT" data-flag="🇦🇹" data-avg="480">🇦🇹 Austria (480 kg/mo)</option>
-          <option value="BS" data-flag="🇧🇸" data-avg="550">🇧🇸 Bahamas (550 kg/mo)</option>
-          <option value="BH" data-flag="🇧🇭" data-avg="1700">🇧🇭 Bahrain (1700 kg/mo)</option>
+          <option value="DZ" data-flag="🇩🇿" data-avg="480">🇩🇿 Algeria (480 kg/mo)</option>
+          <option value="AR" data-flag="🇦🇷" data-avg="370">🇦🇷 Argentina (370 kg/mo)</option>
+          <option value="AU" data-flag="🇦🇺" data-avg="1410">🇦🇺 Australia (1410 kg/mo)</option>
+          <option value="AT" data-flag="🇦🇹" data-avg="750">🇦🇹 Austria (750 kg/mo)</option>
+          <option value="BS" data-flag="🇧🇸" data-avg="690">🇧🇸 Bahamas (690 kg/mo)</option>
+          <option value="BH" data-flag="🇧🇭" data-avg="2430">🇧🇭 Bahrain (2430 kg/mo)</option>
           <option value="BD" data-flag="🇧🇩" data-avg="100">🇧🇩 Bangladesh (100 kg/mo)</option>
-          <option value="BB" data-flag="🇧🇧" data-avg="450">🇧🇧 Barbados (450 kg/mo)</option>
-          <option value="BZ" data-flag="🇧🇿" data-avg="350">🇧🇿 Belize (350 kg/mo)</option>
-          <option value="BE" data-flag="🇧🇪" data-avg="540">🇧🇪 Belgium (540 kg/mo)</option>
-          <option value="BO" data-flag="🇧🇴" data-avg="350">🇧🇴 Bolivia (350 kg/mo)</option>
-          <option value="BR" selected data-flag="🇧🇷" data-avg="440">🇧🇷 Brazil (440 kg/mo)</option>
+          <option value="BB" data-flag="🇧🇧" data-avg="430">🇧🇧 Barbados (430 kg/mo)</option>
+          <option value="BZ" data-flag="🇧🇿" data-avg="230">🇧🇿 Belize (230 kg/mo)</option>
+          <option value="BE" data-flag="🇧🇪" data-avg="860">🇧🇪 Belgium (860 kg/mo)</option>
+          <option value="BO" data-flag="🇧🇴" data-avg="200">🇧🇴 Bolivia (200 kg/mo)</option>
+          <option value="BR" selected data-flag="🇧🇷" data-avg="260">🇧🇷 Brazil (260 kg/mo)</option>
           <option value="BG" data-flag="🇧🇬" data-avg="520">🇧🇬 Bulgaria (520 kg/mo)</option>
-          <option value="CA" data-flag="🇨🇦" data-avg="1300">🇨🇦 Canada (1300 kg/mo)</option>
-          <option value="CL" data-flag="🇨🇱" data-avg="460">🇨🇱 Chile (460 kg/mo)</option>
-          <option value="CN" data-flag="🇨🇳" data-avg="700">🇨🇳 China (700 kg/mo)</option>
-          <option value="CO" data-flag="🇨🇴" data-avg="380">🇨🇴 Colombia (380 kg/mo)</option>
-          <option value="CR" data-flag="🇨🇷" data-avg="350">🇨🇷 Costa Rica (350 kg/mo)</option>
-          <option value="HR" data-flag="🇭🇷" data-avg="480">🇭🇷 Croatia (480 kg/mo)</option>
-          <option value="CU" data-flag="🇨🇺" data-avg="350">🇨🇺 Cuba (350 kg/mo)</option>
-          <option value="CZ" data-flag="🇨🇿" data-avg="590">🇨🇿 Czech Republic (590 kg/mo)</option>
-          <option value="DK" data-flag="🇩🇰" data-avg="460">🇩🇰 Denmark (460 kg/mo)</option>
-          <option value="DO" data-flag="🇩🇴" data-avg="380">🇩🇴 Dominican Republic (380 kg/mo)</option>
-          <option value="EC" data-flag="🇪🇨" data-avg="370">🇪🇨 Ecuador (370 kg/mo)</option>
-          <option value="EG" data-flag="🇪🇬" data-avg="280">🇪🇬 Egypt (280 kg/mo)</option>
-          <option value="SV" data-flag="🇸🇻" data-avg="300">🇸🇻 El Salvador (300 kg/mo)</option>
-          <option value="EE" data-flag="🇪🇪" data-avg="700">🇪🇪 Estonia (700 kg/mo)</option>
-          <option value="FI" data-flag="🇫🇮" data-avg="450">🇫🇮 Finland (450 kg/mo)</option>
-          <option value="FR" data-flag="🇫🇷" data-avg="480">🇫🇷 France (480 kg/mo)</option>
-          <option value="DE" data-flag="🇩🇪" data-avg="700">🇩🇪 Germany (700 kg/mo)</option>
-          <option value="GR" data-flag="🇬🇷" data-avg="530">🇬🇷 Greece (530 kg/mo)</option>
-          <option value="GT" data-flag="🇬🇹" data-avg="300">🇬🇹 Guatemala (300 kg/mo)</option>
-          <option value="GY" data-flag="🇬🇾" data-avg="450">🇬🇾 Guyana (450 kg/mo)</option>
-          <option value="HT" data-flag="🇭🇹" data-avg="150">🇭🇹 Haiti (150 kg/mo)</option>
-          <option value="HN" data-flag="🇭🇳" data-avg="280">🇭🇳 Honduras (280 kg/mo)</option>
-          <option value="HK" data-flag="🇭🇰" data-avg="600">🇭🇰 Hong Kong (600 kg/mo)</option>
-          <option value="HU" data-flag="🇭🇺" data-avg="500">🇭🇺 Hungary (500 kg/mo)</option>
-          <option value="IN" data-flag="🇮🇳" data-avg="220">🇮🇳 India (220 kg/mo)</option>
-          <option value="ID" data-flag="🇮🇩" data-avg="250">🇮🇩 Indonesia (250 kg/mo)</option>
-          <option value="IQ" data-flag="🇮🇶" data-avg="500">🇮🇶 Iraq (500 kg/mo)</option>
-          <option value="IE" data-flag="🇮🇪" data-avg="540">🇮🇪 Ireland (540 kg/mo)</option>
-          <option value="IL" data-flag="🇮🇱" data-avg="700">🇮🇱 Israel (700 kg/mo)</option>
-          <option value="IT" data-flag="🇮🇹" data-avg="560">🇮🇹 Italy (560 kg/mo)</option>
-          <option value="JM" data-flag="🇯🇲" data-avg="380">🇯🇲 Jamaica (380 kg/mo)</option>
-          <option value="JP" data-flag="🇯🇵" data-avg="750">🇯🇵 Japan (750 kg/mo)</option>
-          <option value="JO" data-flag="🇯🇴" data-avg="350">🇯🇴 Jordan (350 kg/mo)</option>
-          <option value="KZ" data-flag="🇰🇿" data-avg="1100">🇰🇿 Kazakhstan (1100 kg/mo)</option>
-          <option value="KW" data-flag="🇰🇼" data-avg="1800">🇰🇼 Kuwait (1800 kg/mo)</option>
-          <option value="KH" data-flag="🇰🇭" data-avg="100">🇰🇭 Cambodia (100 kg/mo)</option>
-          <option value="LT" data-flag="🇱🇹" data-avg="480">🇱🇹 Lithuania (480 kg/mo)</option>
-          <option value="LB" data-flag="🇱🇧" data-avg="400">🇱🇧 Lebanon (400 kg/mo)</option>
-          <option value="LK" data-flag="🇱🇰" data-avg="120">🇱🇰 Sri Lanka (120 kg/mo)</option>
-          <option value="MM" data-flag="🇲🇲" data-avg="90">🇲🇲 Myanmar (90 kg/mo)</option>
-          <option value="MN" data-flag="🇲🇳" data-avg="900">🇲🇳 Mongolia (900 kg/mo)</option>
-          <option value="MY" data-flag="🇲🇾" data-avg="700">🇲🇾 Malaysia (700 kg/mo)</option>
-          <option value="MX" data-flag="🇲🇽" data-avg="500">🇲🇽 Mexico (500 kg/mo)</option>
-          <option value="NP" data-flag="🇳🇵" data-avg="60">🇳🇵 Nepal (60 kg/mo)</option>
-          <option value="NL" data-flag="🇳🇱" data-avg="560">🇳🇱 Netherlands (560 kg/mo)</option>
-          <option value="NZ" data-flag="🇳🇿" data-avg="600">🇳🇿 New Zealand (600 kg/mo)</option>
-          <option value="NI" data-flag="🇳🇮" data-avg="280">🇳🇮 Nicaragua (280 kg/mo)</option>
-          <option value="NG" data-flag="🇳🇬" data-avg="60">🇳🇬 Nigeria (60 kg/mo)</option>
-          <option value="NO" data-flag="🇳🇴" data-avg="400">🇳🇴 Norway (400 kg/mo)</option>
-          <option value="OM" data-flag="🇴🇲" data-avg="1300">🇴🇲 Oman (1300 kg/mo)</option>
-          <option value="PK" data-flag="🇵🇰" data-avg="120">🇵🇰 Pakistan (120 kg/mo)</option>
+          <option value="CA" data-flag="🇨🇦" data-avg="1320">🇨🇦 Canada (1320 kg/mo)</option>
+          <option value="CL" data-flag="🇨🇱" data-avg="450">🇨🇱 Chile (450 kg/mo)</option>
+          <option value="CN" data-flag="🇨🇳" data-avg="710">🇨🇳 China (710 kg/mo)</option>
+          <option value="CO" data-flag="🇨🇴" data-avg="230">🇨🇴 Colombia (230 kg/mo)</option>
+          <option value="CR" data-flag="🇨🇷" data-avg="280">🇨🇷 Costa Rica (280 kg/mo)</option>
+          <option value="HR" data-flag="🇭🇷" data-avg="570">🇭🇷 Croatia (570 kg/mo)</option>
+          <option value="CU" data-flag="🇨🇺" data-avg="220">🇨🇺 Cuba (220 kg/mo)</option>
+          <option value="CZ" data-flag="🇨🇿" data-avg="870">🇨🇿 Czech Republic (870 kg/mo)</option>
+          <option value="DK" data-flag="🇩🇰" data-avg="770">🇩🇰 Denmark (770 kg/mo)</option>
+          <option value="DO" data-flag="🇩🇴" data-avg="330">🇩🇴 Dominican Republic (330 kg/mo)</option>
+          <option value="EC" data-flag="🇪🇨" data-avg="300">🇪🇨 Ecuador (300 kg/mo)</option>
+          <option value="EG" data-flag="🇪🇬" data-avg="230">🇪🇬 Egypt (230 kg/mo)</option>
+          <option value="SV" data-flag="🇸🇻" data-avg="180">🇸🇻 El Salvador (180 kg/mo)</option>
+          <option value="EE" data-flag="🇪🇪" data-avg="840">🇪🇪 Estonia (840 kg/mo)</option>
+          <option value="FI" data-flag="🇫🇮" data-avg="790">🇫🇮 Finland (790 kg/mo)</option>
+          <option value="FR" data-flag="🇫🇷" data-avg="550">🇫🇷 France (550 kg/mo)</option>
+          <option value="DE" data-flag="🇩🇪" data-avg="790">🇩🇪 Germany (790 kg/mo)</option>
+          <option value="GR" data-flag="🇬🇷" data-avg="610">🇬🇷 Greece (610 kg/mo)</option>
+          <option value="GT" data-flag="🇬🇹" data-avg="170">🇬🇹 Guatemala (170 kg/mo)</option>
+          <option value="GY" data-flag="🇬🇾" data-avg="660">🇬🇾 Guyana (660 kg/mo)</option>
+          <option value="HT" data-flag="🇭🇹" data-avg="60">🇭🇹 Haiti (60 kg/mo)</option>
+          <option value="HN" data-flag="🇭🇳" data-avg="120">🇭🇳 Honduras (120 kg/mo)</option>
+          <option value="HK" data-flag="🇭🇰" data-avg="430">🇭🇰 Hong Kong (430 kg/mo)</option>
+          <option value="HU" data-flag="🇭🇺" data-avg="550">🇭🇺 Hungary (550 kg/mo)</option>
+          <option value="IN" data-flag="🇮🇳" data-avg="170">🇮🇳 India (170 kg/mo)</option>
+          <option value="ID" data-flag="🇮🇩" data-avg="320">🇮🇩 Indonesia (320 kg/mo)</option>
+          <option value="IQ" data-flag="🇮🇶" data-avg="720">🇮🇶 Iraq (720 kg/mo)</option>
+          <option value="IE" data-flag="🇮🇪" data-avg="690">🇮🇪 Ireland (690 kg/mo)</option>
+          <option value="IL" data-flag="🇮🇱" data-avg="860">🇮🇱 Israel (860 kg/mo)</option>
+          <option value="IT" data-flag="🇮🇹" data-avg="640">🇮🇹 Italy (640 kg/mo)</option>
+          <option value="JM" data-flag="🇯🇲" data-avg="250">🇯🇲 Jamaica (250 kg/mo)</option>
+          <option value="JP" data-flag="🇯🇵" data-avg="780">🇯🇵 Japan (780 kg/mo)</option>
+          <option value="JO" data-flag="🇯🇴" data-avg="270">🇯🇴 Jordan (270 kg/mo)</option>
+          <option value="KZ" data-flag="🇰🇿" data-avg="1010">🇰🇿 Kazakhstan (1010 kg/mo)</option>
+          <option value="KW" data-flag="🇰🇼" data-avg="2860">🇰🇼 Kuwait (2860 kg/mo)</option>
+          <option value="KH" data-flag="🇰🇭" data-avg="200">🇰🇭 Cambodia (200 kg/mo)</option>
+          <option value="LT" data-flag="🇱🇹" data-avg="680">🇱🇹 Lithuania (680 kg/mo)</option>
+          <option value="LB" data-flag="🇱🇧" data-avg="280">🇱🇧 Lebanon (280 kg/mo)</option>
+          <option value="LK" data-flag="🇱🇰" data-avg="190">🇱🇰 Sri Lanka (190 kg/mo)</option>
+          <option value="MM" data-flag="🇲🇲" data-avg="70">🇲🇲 Myanmar (70 kg/mo)</option>
+          <option value="MN" data-flag="🇲🇳" data-avg="1590">🇲🇳 Mongolia (1590 kg/mo)</option>
+          <option value="MY" data-flag="🇲🇾" data-avg="710">🇲🇾 Malaysia (710 kg/mo)</option>
+          <option value="MX" data-flag="🇲🇽" data-avg="420">🇲🇽 Mexico (420 kg/mo)</option>
+          <option value="NP" data-flag="🇳🇵" data-avg="160">🇳🇵 Nepal (160 kg/mo)</option>
+          <option value="NL" data-flag="🇳🇱" data-avg="740">🇳🇱 Netherlands (740 kg/mo)</option>
+          <option value="NZ" data-flag="🇳🇿" data-avg="780">🇳🇿 New Zealand (780 kg/mo)</option>
+          <option value="NI" data-flag="🇳🇮" data-avg="110">🇳🇮 Nicaragua (110 kg/mo)</option>
+          <option value="NG" data-flag="🇳🇬" data-avg="110">🇳🇬 Nigeria (110 kg/mo)</option>
+          <option value="NO" data-flag="🇳🇴" data-avg="680">🇳🇴 Norway (680 kg/mo)</option>
+          <option value="OM" data-flag="🇴🇲" data-avg="1870">🇴🇲 Oman (1870 kg/mo)</option>
+          <option value="PK" data-flag="🇵🇰" data-avg="90">🇵🇰 Pakistan (90 kg/mo)</option>
           <option value="PA" data-flag="🇵🇦" data-avg="400">🇵🇦 Panama (400 kg/mo)</option>
-          <option value="PY" data-flag="🇵🇾" data-avg="380">🇵🇾 Paraguay (380 kg/mo)</option>
-          <option value="PE" data-flag="🇵🇪" data-avg="340">🇵🇪 Peru (340 kg/mo)</option>
-          <option value="PH" data-flag="🇵🇭" data-avg="150">🇵🇭 Philippines (150 kg/mo)</option>
-          <option value="PL" data-flag="🇵🇱" data-avg="650">🇵🇱 Poland (650 kg/mo)</option>
-          <option value="PT" data-flag="🇵🇹" data-avg="500">🇵🇹 Portugal (500 kg/mo)</option>
-          <option value="QA" data-flag="🇶🇦" data-avg="2600">🇶🇦 Qatar (2600 kg/mo)</option>
-          <option value="RO" data-flag="🇷🇴" data-avg="500">🇷🇴 Romania (500 kg/mo)</option>
-          <option value="RU" data-flag="🇷🇺" data-avg="950">🇷🇺 Russia (950 kg/mo)</option>
-          <option value="SA" data-flag="🇸🇦" data-avg="1400">🇸🇦 Saudi Arabia (1400 kg/mo)</option>
-          <option value="RS" data-flag="🇷🇸" data-avg="550">🇷🇸 Serbia (550 kg/mo)</option>
-          <option value="SG" data-flag="🇸🇬" data-avg="900">🇸🇬 Singapore (900 kg/mo)</option>
-          <option value="SK" data-flag="🇸🇰" data-avg="520">🇸🇰 Slovakia (520 kg/mo)</option>
-          <option value="ES" data-flag="🇪🇸" data-avg="520">🇪🇸 Spain (520 kg/mo)</option>
-          <option value="SE" data-flag="🇸🇪" data-avg="420">🇸🇪 Sweden (420 kg/mo)</option>
-          <option value="CH" data-flag="🇨🇭" data-avg="450">🇨🇭 Switzerland (450 kg/mo)</option>
-          <option value="TW" data-flag="🇹🇼" data-avg="950">🇹🇼 Taiwan (950 kg/mo)</option>
-          <option value="TH" data-flag="🇹🇭" data-avg="350">🇹🇭 Thailand (350 kg/mo)</option>
-          <option value="TT" data-flag="🇹🇹" data-avg="1200">🇹🇹 Trinidad and Tobago (1200 kg/mo)</option>
+          <option value="PY" data-flag="🇵🇾" data-avg="190">🇵🇾 Paraguay (190 kg/mo)</option>
+          <option value="PE" data-flag="🇵🇪" data-avg="220">🇵🇪 Peru (220 kg/mo)</option>
+          <option value="PH" data-flag="🇵🇭" data-avg="180">🇵🇭 Philippines (180 kg/mo)</option>
+          <option value="PL" data-flag="🇵🇱" data-avg="670">🇵🇱 Poland (670 kg/mo)</option>
+          <option value="PT" data-flag="🇵🇹" data-avg="430">🇵🇹 Portugal (430 kg/mo)</option>
+          <option value="QA" data-flag="🇶🇦" data-avg="3310">🇶🇦 Qatar (3310 kg/mo)</option>
+          <option value="RO" data-flag="🇷🇴" data-avg="420">🇷🇴 Romania (420 kg/mo)</option>
+          <option value="RU" data-flag="🇷🇺" data-avg="1070">🇷🇺 Russia (1070 kg/mo)</option>
+          <option value="SA" data-flag="🇸🇦" data-avg="1970">🇸🇦 Saudi Arabia (1970 kg/mo)</option>
+          <option value="RS" data-flag="🇷🇸" data-avg="580">🇷🇸 Serbia (580 kg/mo)</option>
+          <option value="SG" data-flag="🇸🇬" data-avg="840">🇸🇬 Singapore (840 kg/mo)</option>
+          <option value="SK" data-flag="🇸🇰" data-avg="630">🇸🇰 Slovakia (630 kg/mo)</option>
+          <option value="ES" data-flag="🇪🇸" data-avg="500">🇪🇸 Spain (500 kg/mo)</option>
+          <option value="SE" data-flag="🇸🇪" data-avg="540">🇸🇪 Sweden (540 kg/mo)</option>
+          <option value="CH" data-flag="🇨🇭" data-avg="1130">🇨🇭 Switzerland (1130 kg/mo)</option>
+          <option value="TW" data-flag="🇹🇼" data-avg="1120">🇹🇼 Taiwan (1120 kg/mo)</option>
+          <option value="TH" data-flag="🇹🇭" data-avg="410">🇹🇭 Thailand (410 kg/mo)</option>
+          <option value="TT" data-flag="🇹🇹" data-avg="1580">🇹🇹 Trinidad and Tobago (1580 kg/mo)</option>
           <option value="TR" data-flag="🇹🇷" data-avg="560">🇹🇷 Turkey (560 kg/mo)</option>
-          <option value="UA" data-flag="🇺🇦" data-avg="420">🇺🇦 Ukraine (420 kg/mo)</option>
-          <option value="AE" data-flag="🇦🇪" data-avg="1600">🇦🇪 United Arab Emirates (1600 kg/mo)</option>
-          <option value="GB" data-flag="🇬🇧" data-avg="620">🇬🇧 United Kingdom (620 kg/mo)</option>
-          <option value="US" data-flag="🇺🇸" data-avg="1500">🇺🇸 United States (1500 kg/mo)</option>
-          <option value="UY" data-flag="🇺🇾" data-avg="420">🇺🇾 Uruguay (420 kg/mo)</option>
-          <option value="VE" data-flag="🇻🇪" data-avg="420">🇻🇪 Venezuela (420 kg/mo)</option>
-          <option value="VN" data-flag="🇻🇳" data-avg="300">🇻🇳 Vietnam (300 kg/mo)</option>
+          <option value="UA" data-flag="🇺🇦" data-avg="480">🇺🇦 Ukraine (480 kg/mo)</option>
+          <option value="AE" data-flag="🇦🇪" data-avg="2190">🇦🇪 United Arab Emirates (2190 kg/mo)</option>
+          <option value="GB" data-flag="🇬🇧" data-avg="610">🇬🇧 United Kingdom (610 kg/mo)</option>
+          <option value="US" data-flag="🇺🇸" data-avg="1480">🇺🇸 United States (1480 kg/mo)</option>
+          <option value="UY" data-flag="🇺🇾" data-avg="390">🇺🇾 Uruguay (390 kg/mo)</option>
+          <option value="VE" data-flag="🇻🇪" data-avg="340">🇻🇪 Venezuela (340 kg/mo)</option>
+          <option value="VN" data-flag="🇻🇳" data-avg="260">🇻🇳 Vietnam (260 kg/mo)</option>
           <option value="PR" data-flag="🇵🇷" data-avg="700">🇵🇷 Puerto Rico (700 kg/mo)</option>
-          <option value="GY" data-flag="🇬🇾" data-avg="450">🇬🇾 Guyana (450 kg/mo)</option>
-          <option value="SR" data-flag="🇸🇷" data-avg="420">🇸🇷 Suriname (420 kg/mo)</option>
-          <option value="GLOBAL" data-flag="🌐" data-avg="500">🌐 Other / Global average (500 kg/mo)</option>
+          <option value="GY" data-flag="🇬🇾" data-avg="660">🇬🇾 Guyana (660 kg/mo)</option>
+          <option value="SR" data-flag="🇸🇷" data-avg="450">🇸🇷 Suriname (450 kg/mo)</option>
+          <option value="GLOBAL" data-flag="🌐" data-avg="450">🌐 Other / Global average (450 kg/mo)</option>
         </select>
         <!-- TODO: Replace the source/year placeholders with validated source data. -->
-        <div class="country-avg"><span data-i18n="avg_label">National average:</span> <strong id="avgDisplay">440</strong> <span data-i18n="avg_unit">kg CO₂e/month</span> <span data-i18n="avg_source_note" hidden>(source: [SOURCE], [YEAR])</span></div>
+        <div class="country-avg"><span data-i18n="avg_label">National average:</span> <strong id="avgDisplay">260</strong> <span data-i18n="avg_unit">kg CO₂e/month</span> <span data-i18n="avg_source_note" hidden>(source: [SOURCE], [YEAR])</span></div>
       </div>
       <div class="plans-grid">
         <article class="plan-card">
@@ -885,7 +885,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
     </div>
   </footer>
 
-  <script src="translation.js?v=2"></script>
+  <script src="translation.js?v=3"></script>
   <script>
 
     let currentLanguage = 'en';
@@ -976,103 +976,103 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
     }
 
     const countryData = {
-      BR: { name: 'Brazil', avg: 440, flag: '🇧🇷' },
-      US: { name: 'United States', avg: 1500, flag: '🇺🇸' },
-      CA: { name: 'Canada', avg: 1300, flag: '🇨🇦' },
-      GB: { name: 'United Kingdom', avg: 620, flag: '🇬🇧' },
-      FR: { name: 'France', avg: 480, flag: '🇫🇷' },
-      DE: { name: 'Germany', avg: 700, flag: '🇩🇪' },
-      IT: { name: 'Italy', avg: 560, flag: '🇮🇹' },
-      ES: { name: 'Spain', avg: 520, flag: '🇪🇸' },
-      PT: { name: 'Portugal', avg: 500, flag: '🇵🇹' },
-      AR: { name: 'Argentina', avg: 480, flag: '🇦🇷' },
-      CL: { name: 'Chile', avg: 460, flag: '🇨🇱' },
-      CO: { name: 'Colombia', avg: 380, flag: '🇨🇴' },
-      MX: { name: 'Mexico', avg: 500, flag: '🇲🇽' },
-      CN: { name: 'China', avg: 700, flag: '🇨🇳' },
-      JP: { name: 'Japan', avg: 750, flag: '🇯🇵' },
-      KR: { name: 'South Korea', avg: 1000, flag: '🇰🇷' },
-      IN: { name: 'India', avg: 220, flag: '🇮🇳' },
-      AU: { name: 'Australia', avg: 1300, flag: '🇦🇺' },
-      RU: { name: 'Russia', avg: 950, flag: '🇷🇺' },
-      ZA: { name: 'South Africa', avg: 650, flag: '🇿🇦' },
-      NL: { name: 'Netherlands', avg: 560, flag: '🇳🇱' },
-      SE: { name: 'Sweden', avg: 420, flag: '🇸🇪' },
-      CH: { name: 'Switzerland', avg: 450, flag: '🇨🇭' },
-      NO: { name: 'Norway', avg: 400, flag: '🇳🇴' },
-      DK: { name: 'Denmark', avg: 460, flag: '🇩🇰' },
-      AT: { name: 'Austria', avg: 480, flag: '🇦🇹' },
-      BE: { name: 'Belgium', avg: 540, flag: '🇧🇪' },
-      IE: { name: 'Ireland', avg: 540, flag: '🇮🇪' },
-      FI: { name: 'Finland', avg: 450, flag: '🇫🇮' },
-      PL: { name: 'Poland', avg: 650, flag: '🇵🇱' },
-      CZ: { name: 'Czech Republic', avg: 590, flag: '🇨🇿' },
-      GR: { name: 'Greece', avg: 530, flag: '🇬🇷' },
-      HU: { name: 'Hungary', avg: 500, flag: '🇭🇺' },
-      RO: { name: 'Romania', avg: 500, flag: '🇷🇴' },
-      SK: { name: 'Slovakia', avg: 520, flag: '🇸🇰' },
+      BR: { name: 'Brazil', avg: 260, flag: '🇧🇷' },
+      US: { name: 'United States', avg: 1480, flag: '🇺🇸' },
+      CA: { name: 'Canada', avg: 1320, flag: '🇨🇦' },
+      GB: { name: 'United Kingdom', avg: 610, flag: '🇬🇧' },
+      FR: { name: 'France', avg: 550, flag: '🇫🇷' },
+      DE: { name: 'Germany', avg: 790, flag: '🇩🇪' },
+      IT: { name: 'Italy', avg: 640, flag: '🇮🇹' },
+      ES: { name: 'Spain', avg: 500, flag: '🇪🇸' },
+      PT: { name: 'Portugal', avg: 430, flag: '🇵🇹' },
+      AR: { name: 'Argentina', avg: 370, flag: '🇦🇷' },
+      CL: { name: 'Chile', avg: 450, flag: '🇨🇱' },
+      CO: { name: 'Colombia', avg: 230, flag: '🇨🇴' },
+      MX: { name: 'Mexico', avg: 420, flag: '🇲🇽' },
+      CN: { name: 'China', avg: 710, flag: '🇨🇳' },
+      JP: { name: 'Japan', avg: 780, flag: '🇯🇵' },
+      KR: { name: 'South Korea', avg: 1190, flag: '🇰🇷' },
+      IN: { name: 'India', avg: 170, flag: '🇮🇳' },
+      AU: { name: 'Australia', avg: 1410, flag: '🇦🇺' },
+      RU: { name: 'Russia', avg: 1070, flag: '🇷🇺' },
+      ZA: { name: 'South Africa', avg: 520, flag: '🇿🇦' },
+      NL: { name: 'Netherlands', avg: 740, flag: '🇳🇱' },
+      SE: { name: 'Sweden', avg: 540, flag: '🇸🇪' },
+      CH: { name: 'Switzerland', avg: 1130, flag: '🇨🇭' },
+      NO: { name: 'Norway', avg: 680, flag: '🇳🇴' },
+      DK: { name: 'Denmark', avg: 770, flag: '🇩🇰' },
+      AT: { name: 'Austria', avg: 750, flag: '🇦🇹' },
+      BE: { name: 'Belgium', avg: 860, flag: '🇧🇪' },
+      IE: { name: 'Ireland', avg: 690, flag: '🇮🇪' },
+      FI: { name: 'Finland', avg: 790, flag: '🇫🇮' },
+      PL: { name: 'Poland', avg: 670, flag: '🇵🇱' },
+      CZ: { name: 'Czech Republic', avg: 870, flag: '🇨🇿' },
+      GR: { name: 'Greece', avg: 610, flag: '🇬🇷' },
+      HU: { name: 'Hungary', avg: 550, flag: '🇭🇺' },
+      RO: { name: 'Romania', avg: 420, flag: '🇷🇴' },
+      SK: { name: 'Slovakia', avg: 630, flag: '🇸🇰' },
       BG: { name: 'Bulgaria', avg: 520, flag: '🇧🇬' },
-      HR: { name: 'Croatia', avg: 480, flag: '🇭🇷' },
-      RS: { name: 'Serbia', avg: 550, flag: '🇷🇸' },
-      EE: { name: 'Estonia', avg: 700, flag: '🇪🇪' },
-      LT: { name: 'Lithuania', avg: 480, flag: '🇱🇹' },
+      HR: { name: 'Croatia', avg: 570, flag: '🇭🇷' },
+      RS: { name: 'Serbia', avg: 580, flag: '🇷🇸' },
+      EE: { name: 'Estonia', avg: 840, flag: '🇪🇪' },
+      LT: { name: 'Lithuania', avg: 680, flag: '🇱🇹' },
       TR: { name: 'Turkey', avg: 560, flag: '🇹🇷' },
-      UA: { name: 'Ukraine', avg: 420, flag: '🇺🇦' },
-      IL: { name: 'Israel', avg: 700, flag: '🇮🇱' },
-      SA: { name: 'Saudi Arabia', avg: 1400, flag: '🇸🇦' },
-      AE: { name: 'United Arab Emirates', avg: 1600, flag: '🇦🇪' },
-      QA: { name: 'Qatar', avg: 2600, flag: '🇶🇦' },
-      KW: { name: 'Kuwait', avg: 1800, flag: '🇰🇼' },
-      BH: { name: 'Bahrain', avg: 1700, flag: '🇧🇭' },
-      OM: { name: 'Oman', avg: 1300, flag: '🇴🇲' },
-      IQ: { name: 'Iraq', avg: 500, flag: '🇮🇶' },
-      IR: { name: 'Iran', avg: 750, flag: '🇮🇷' },
-      JO: { name: 'Jordan', avg: 350, flag: '🇯🇴' },
-      LB: { name: 'Lebanon', avg: 400, flag: '🇱🇧' },
-      KZ: { name: 'Kazakhstan', avg: 1100, flag: '🇰🇿' },
-      EG: { name: 'Egypt', avg: 280, flag: '🇪🇬' },
-      NG: { name: 'Nigeria', avg: 60, flag: '🇳🇬' },
-      DZ: { name: 'Algeria', avg: 350, flag: '🇩🇿' },
-      SG: { name: 'Singapore', avg: 900, flag: '🇸🇬' },
-      MY: { name: 'Malaysia', avg: 700, flag: '🇲🇾' },
-      ID: { name: 'Indonesia', avg: 250, flag: '🇮🇩' },
-      PH: { name: 'Philippines', avg: 150, flag: '🇵🇭' },
-      TH: { name: 'Thailand', avg: 350, flag: '🇹🇭' },
-      VN: { name: 'Vietnam', avg: 300, flag: '🇻🇳' },
+      UA: { name: 'Ukraine', avg: 480, flag: '🇺🇦' },
+      IL: { name: 'Israel', avg: 860, flag: '🇮🇱' },
+      SA: { name: 'Saudi Arabia', avg: 1970, flag: '🇸🇦' },
+      AE: { name: 'United Arab Emirates', avg: 2190, flag: '🇦🇪' },
+      QA: { name: 'Qatar', avg: 3310, flag: '🇶🇦' },
+      KW: { name: 'Kuwait', avg: 2860, flag: '🇰🇼' },
+      BH: { name: 'Bahrain', avg: 2430, flag: '🇧🇭' },
+      OM: { name: 'Oman', avg: 1870, flag: '🇴🇲' },
+      IQ: { name: 'Iraq', avg: 720, flag: '🇮🇶' },
+      IR: { name: 'Iran', avg: 740, flag: '🇮🇷' },
+      JO: { name: 'Jordan', avg: 270, flag: '🇯🇴' },
+      LB: { name: 'Lebanon', avg: 280, flag: '🇱🇧' },
+      KZ: { name: 'Kazakhstan', avg: 1010, flag: '🇰🇿' },
+      EG: { name: 'Egypt', avg: 230, flag: '🇪🇬' },
+      NG: { name: 'Nigeria', avg: 110, flag: '🇳🇬' },
+      DZ: { name: 'Algeria', avg: 480, flag: '🇩🇿' },
+      SG: { name: 'Singapore', avg: 840, flag: '🇸🇬' },
+      MY: { name: 'Malaysia', avg: 710, flag: '🇲🇾' },
+      ID: { name: 'Indonesia', avg: 320, flag: '🇮🇩' },
+      PH: { name: 'Philippines', avg: 180, flag: '🇵🇭' },
+      TH: { name: 'Thailand', avg: 410, flag: '🇹🇭' },
+      VN: { name: 'Vietnam', avg: 260, flag: '🇻🇳' },
       BD: { name: 'Bangladesh', avg: 100, flag: '🇧🇩' },
-      PK: { name: 'Pakistan', avg: 120, flag: '🇵🇰' },
-      LK: { name: 'Sri Lanka', avg: 120, flag: '🇱🇰' },
-      NP: { name: 'Nepal', avg: 60, flag: '🇳🇵' },
-      MM: { name: 'Myanmar', avg: 90, flag: '🇲🇲' },
-      KH: { name: 'Cambodia', avg: 100, flag: '🇰🇭' },
-      MN: { name: 'Mongolia', avg: 900, flag: '🇲🇳' },
-      TW: { name: 'Taiwan', avg: 950, flag: '🇹🇼' },
-      HK: { name: 'Hong Kong', avg: 600, flag: '🇭🇰' },
-      NZ: { name: 'New Zealand', avg: 600, flag: '🇳🇿' },
-      PE: { name: 'Peru', avg: 340, flag: '🇵🇪' },
-      VE: { name: 'Venezuela', avg: 420, flag: '🇻🇪' },
-      UY: { name: 'Uruguay', avg: 420, flag: '🇺🇾' },
-      PY: { name: 'Paraguay', avg: 380, flag: '🇵🇾' },
-      BO: { name: 'Bolivia', avg: 350, flag: '🇧🇴' },
-      EC: { name: 'Ecuador', avg: 370, flag: '🇪🇨' },
-      GT: { name: 'Guatemala', avg: 300, flag: '🇬🇹' },
-      HN: { name: 'Honduras', avg: 280, flag: '🇭🇳' },
-      SV: { name: 'El Salvador', avg: 300, flag: '🇸🇻' },
-      NI: { name: 'Nicaragua', avg: 280, flag: '🇳🇮' },
-      BZ: { name: 'Belize', avg: 350, flag: '🇧🇿' },
-      CR: { name: 'Costa Rica', avg: 350, flag: '🇨🇷' },
+      PK: { name: 'Pakistan', avg: 90, flag: '🇵🇰' },
+      LK: { name: 'Sri Lanka', avg: 190, flag: '🇱🇰' },
+      NP: { name: 'Nepal', avg: 160, flag: '🇳🇵' },
+      MM: { name: 'Myanmar', avg: 70, flag: '🇲🇲' },
+      KH: { name: 'Cambodia', avg: 200, flag: '🇰🇭' },
+      MN: { name: 'Mongolia', avg: 1590, flag: '🇲🇳' },
+      TW: { name: 'Taiwan', avg: 1120, flag: '🇹🇼' },
+      HK: { name: 'Hong Kong', avg: 430, flag: '🇭🇰' },
+      NZ: { name: 'New Zealand', avg: 780, flag: '🇳🇿' },
+      PE: { name: 'Peru', avg: 220, flag: '🇵🇪' },
+      VE: { name: 'Venezuela', avg: 340, flag: '🇻🇪' },
+      UY: { name: 'Uruguay', avg: 390, flag: '🇺🇾' },
+      PY: { name: 'Paraguay', avg: 190, flag: '🇵🇾' },
+      BO: { name: 'Bolivia', avg: 200, flag: '🇧🇴' },
+      EC: { name: 'Ecuador', avg: 300, flag: '🇪🇨' },
+      GT: { name: 'Guatemala', avg: 170, flag: '🇬🇹' },
+      HN: { name: 'Honduras', avg: 120, flag: '🇭🇳' },
+      SV: { name: 'El Salvador', avg: 180, flag: '🇸🇻' },
+      NI: { name: 'Nicaragua', avg: 110, flag: '🇳🇮' },
+      BZ: { name: 'Belize', avg: 230, flag: '🇧🇿' },
+      CR: { name: 'Costa Rica', avg: 280, flag: '🇨🇷' },
       PA: { name: 'Panama', avg: 400, flag: '🇵🇦' },
-      DO: { name: 'Dominican Republic', avg: 380, flag: '🇩🇴' },
-      JM: { name: 'Jamaica', avg: 380, flag: '🇯🇲' },
-      CU: { name: 'Cuba', avg: 350, flag: '🇨🇺' },
-      HT: { name: 'Haiti', avg: 150, flag: '🇭🇹' },
-      TT: { name: 'Trinidad and Tobago', avg: 1200, flag: '🇹🇹' },
-      BS: { name: 'Bahamas', avg: 550, flag: '🇧🇸' },
-      BB: { name: 'Barbados', avg: 450, flag: '🇧🇧' },
+      DO: { name: 'Dominican Republic', avg: 330, flag: '🇩🇴' },
+      JM: { name: 'Jamaica', avg: 250, flag: '🇯🇲' },
+      CU: { name: 'Cuba', avg: 220, flag: '🇨🇺' },
+      HT: { name: 'Haiti', avg: 60, flag: '🇭🇹' },
+      TT: { name: 'Trinidad and Tobago', avg: 1580, flag: '🇹🇹' },
+      BS: { name: 'Bahamas', avg: 690, flag: '🇧🇸' },
+      BB: { name: 'Barbados', avg: 430, flag: '🇧🇧' },
       PR: { name: 'Puerto Rico', avg: 700, flag: '🇵🇷' },
-      GY: { name: 'Guyana', avg: 450, flag: '🇬🇾' },
-      SR: { name: 'Suriname', avg: 420, flag: '🇸🇷' },
-      GLOBAL: { name: 'Other / Global average', avg: 500 }
+      GY: { name: 'Guyana', avg: 660, flag: '🇬🇾' },
+      SR: { name: 'Suriname', avg: 450, flag: '🇸🇷' },
+      GLOBAL: { name: 'Other / Global average', avg: 450 }
     };
 
     function updateCountry(code) {
