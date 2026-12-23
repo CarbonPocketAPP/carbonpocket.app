@@ -9,6 +9,15 @@
       name="description"
       content="A calm, two-minute estimate of your carbon footprint. No blame, no perfect answers, just a place to begin."
     />
+    <meta property="og:title" content="CarbonPocket | Footprint Calculator" />
+    <meta property="og:description" content="A calm, two-minute estimate of your carbon footprint. No blame, no perfect answers, just a place to begin." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://carbonpocket.app/carbonpocket-calculator/" />
+    <meta property="og:image" content="https://carbonpocket.app/share-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CarbonPocket: know your carbon story" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="./carbonpocket-app-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,10 +27,11 @@
     />
     <script type="module" crossorigin src="./assets/index-8xHqDnEA.js?v=2"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-hQOtl3ms.css">
-    <link rel="stylesheet" href="./calculator-overrides.css?v=3" />
+    <link rel="stylesheet" href="./calculator-overrides.css?v=4" />
     <script src="translations.js?v=4"></script>
     <script src="translation2.js?v=4"></script>
     <script src="translation.js?v=4"></script>
+    <script src="share-result.js?v=1"></script>
   </head>
   <body>
     <div class="lang-bar">
@@ -933,6 +943,7 @@
         });
 
         const painelCheckout = document.getElementById('checkout-compensacao');
+        renderShareResult(obterEmissaoAtual(), idioma, painelCheckout, paisSelecionado);
         const painelParceiro = painelCheckout?.querySelector('.checkout-parceiro');
         if (!painelCheckout || !painelParceiro) return;
         const consentLabel = painelCheckout.querySelector('[data-public-name-consent-label]');
