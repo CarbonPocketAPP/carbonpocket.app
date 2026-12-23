@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/brand.css" />
-  <link rel="stylesheet" href="/curiosity/curiosity.css?v=1" />
+  <link rel="stylesheet" href="/curiosity/curiosity.css?v=2" />
 </head>
 <body>
   <header class="top">
@@ -52,6 +52,11 @@
       <h1 data-t="title">Small things, surprising footprints</h1>
       <p class="sub" data-t="sub">Take a guess before you look.</p>
     </div>
+    <div class="country">
+      <label for="countrySelect" data-t="country">Country</label>
+      <select id="countrySelect" class="lang-select" aria-describedby="countryHint"></select>
+    </div>
+    <p id="countryHint" class="country-hint" data-t="country_hint">Changes the numbers for cars, trains and electricity. Food uses world averages.</p>
     <section id="quiz" class="quiz is-question"></section>
     <section class="compare">
       <h2 data-t="cmp_title">Compare everyday things</h2>
@@ -61,11 +66,11 @@
     </section>
     <section class="note">
       <h2 data-t="note_title">Where the numbers come from</h2>
-      <p data-t="note"></p>
+      <p id="note"></p>
     </section>
   </main>
-  <script src="/curiosity/data.js?v=1"></script>
-  <script src="/curiosity/translations.js?v=1"></script>
-  <script src="/curiosity/curiosity.js?v=1"></script>
+  <script src="/curiosity/data.js?v=2"></script>
+  <script src="/curiosity/translations.js?v=2"></script>
+  <script src="/curiosity/curiosity.js?v=2"></script>
 </body>
 </html>

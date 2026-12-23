@@ -29,6 +29,17 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.75rem; text-wrap: balance; }
 .sub { color: rgba(255, 255, 255, 0.65); }
 
+/* Stays in reach while scrolling, because it changes both the question and the comparison. */
+.country {
+  position: sticky; top: 0.6rem; z-index: 5; width: fit-content; max-width: 100%;
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem 0.4rem 1rem;
+  border-radius: 100px; background: #14201a; border: 1px solid rgba(52, 211, 153, 0.35);
+}
+[dir="rtl"] .country { padding: 0.4rem 1rem 0.4rem 0.5rem; }
+.country label { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.country select { min-width: 0; min-height: 2.4rem; border-radius: 100px; font-size: 0.875rem; text-overflow: ellipsis; }
+.country-hint { margin: 0.6rem 0 1.5rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
+
 /* Same look as the Shorts: green for the question, dark for the answer. */
 .quiz { border-radius: 24px; padding: clamp(1.5rem, 5vw, 3rem); min-height: 27rem; display: flex; flex-direction: column; }
 .quiz.is-question { background: #20d879; color: #06130c; }
@@ -40,6 +51,7 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.1; l
 .guess { margin-top: auto; padding-top: 1.5rem; font-weight: 600; }
 .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
 .option {
+  overflow-wrap: anywhere;
   min-height: 4rem; padding: 0.75rem; border: 0; border-radius: 14px;
   background: #06130c; color: #fff; font-size: 1.25rem; font-weight: 700;
 }
@@ -47,6 +59,13 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.1; l
 .verdict { margin-top: 1.25rem; font-weight: 700; color: #fbbf24; }
 .verdict.is-right { color: #34d399; }
 .big, .quiz h2.big { font-size: clamp(2.5rem, 9vw, 4.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: #20d879; max-width: none; }
+.quiz .big.is-name { font-size: clamp(2rem, 7vw, 3rem); }
+.values { list-style: none; margin-top: 1rem; max-width: 30rem; }
+.values li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
+.values li.is-right { color: #20d879; font-weight: 600; }
+.values li span:last-child { text-align: end; }
+.source { margin-top: 0.5rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
+.tomorrow { margin-top: 1rem; font-size: 0.875rem; font-weight: 600; color: #34d399; }
 .fact { font-size: 1.1rem; margin-top: 0.75rem; max-width: 60ch; }
 .money { margin-top: 1.25rem; padding: 0.75rem 1rem; border-radius: 12px; background: rgba(52, 211, 153, 0.1); }
 .honest { margin-top: 0.5rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
@@ -94,3 +113,6 @@ html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
   .bar-track { grid-column: 1 / -1; grid-row: 2; }
   .item-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Room for the country selector above whatever is scrolled into view. */
+.quiz, .compare { scroll-margin-top: 4.5rem; }
