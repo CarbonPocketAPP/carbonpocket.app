@@ -1,13 +1,18 @@
 (function () {
   var DATA;
   var STRINGS = window.CURIOSITY_STRINGS;
-  var KM = { ru: 'км', ar: 'كم', zh: '公里' };
-  var KG = { ru: 'кг', ar: 'كغ', zh: '千克' };
+  var UNITS = {
+    ru: { km: 'км', kg: 'кг', m: 'м', min: 'мин' },
+    ar: { km: 'كم', kg: 'كغ', m: 'م', min: 'دقيقة' },
+    zh: { km: '公里', kg: '千克', m: '米', min: '分钟' }
+  };
+  var WORLD = 'GLOBAL';
   var lang = 'en';
-  var step = 0;
-  var score = 0;
-  var chosen = null;
-  var picked = ['steak', 'banana'];
+  var country = null; // Stays null until the visitor picks one.
+  var day = window.curiosityDay(new Date());
+  var chosen = readAnswer();
+  // The first pair changes with the country, so the selector visibly does something.
+  var picked = ['shower', 'banana'];
 
   function $(id) { return document.getElementById(id); }
   function s() { return STRINGS[lang]; }
@@ -19,8 +24,10 @@
   }
   // Two significant digits: these are estimates, so more would look too exact.
   function rough(value) { return number(Number(value.toPrecision(2)), { maximumFractionDigits: 3 }); }
+  function unitName(unit) { return (UNITS[lang] && UNITS[lang][unit]) || unit; }
   function withUnit(value, unit) {
-    return number(value) + (unit === 'km' ? ' ' + (KM[lang] || 'km') : '');
+    if (!unit) return number(value);
+    return unit === '%' ? number(value) + '%' : number(value) + ' ' + unitName(unit);
   }
   function node(tag, className, text) {
     var el = document.createElement(tag);
@@ -50,93 +57,110 @@
     return line;
   }
 
-  // After a tap, keep the top of the card in view: the next step can be shorter than the last one.
+  function countryName(code) {
+    // The full name of Hong Kong is far longer than any other.
+    var options = { type: 'region', style: code === 'HK' ? 'short' : 'long' };
+    try { return new Intl.DisplayNames([lang], options).of(code) || code; } catch (e) { return code; }
+  }
+  function flag(code) {
+    return String.fromCodePoint.apply(null, code.split('').map(function (letter) { return 0x1f1e6 + letter.charCodeAt(0) - 65; }));
+  }
+
+  // Source details are written the English way ("1,200 W", "0.19 kWh").
+  function localNumbers(text) {
+    return text.replace(/\d[\d.,]*\d/g, function (match) {
+      return number(Number(match.replace(/,/g, '')), { maximumFractionDigits: 3 });
+    });
+  }
+  function optionLabel(question, option) {
+    if (question.kind === 'country') return flag(option) + ' ' + countryName(option);
+    if (question.kind === 'food') return s().c[option];
+    return withUnit(option, question.unit);
+  }
+  function optionValue(question, option) {
+    var value = question.values[option];
+    var shown = number(value, { maximumFractionDigits: value >= 10 ? 0 : 1 });
+    return question.valueUnit === '%' ? shown + '%' : shown + ' ' + localNumbers(question.valueUnit);
+  }
+  function sourceLine(question) {
+    var detail = question.source === 'source_food_car' ? number(DATA.petrol, { maximumFractionDigits: 3 })
+      // Years are not amounts, so only our own estimates get local number formats.
+      : question.source === 'estimate' ? localNumbers(question.detail) : question.detail;
+    return fill(s()[question.source], { d: detail });
+  }
+
+  function readAnswer() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('carbonpocket-daily'));
+      return saved && saved.day === day ? saved.choice : null;
+    } catch (e) { return null; }
+  }
+  function saveAnswer() {
+    try { localStorage.setItem('carbonpocket-daily', JSON.stringify({ day: day, choice: chosen })); } catch (e) { /* Works without storage. */ }
+  }
+
+  // After the tap, keep the top of the card in view.
   function focusCard(el) {
     el.focus({ preventScroll: true });
     if ($('quiz').getBoundingClientRect().top < 0) $('quiz').scrollIntoView({ block: 'start' });
   }
 
-  function renderQuiz(moveFocus) {
+  function renderDaily(moveFocus) {
     var card = $('quiz');
-    card.replaceChildren();
-    if (step >= DATA.questions.length) { renderScore(card, moveFocus); return; }
-
-    var question = DATA.questions[step];
+    var question = DATA.questions[day % DATA.questions.length];
     var text = s().q[question.id];
-    var answered = chosen !== null;
+    // The position is kept, not the number: some numbers change with the country.
+    var answered = chosen !== null && question.options[chosen] !== undefined;
+    card.replaceChildren();
     card.className = 'quiz ' + (answered ? 'is-answer' : 'is-question');
 
-    card.append(
-      node('p', 'progress', fill(s().progress, { n: number(step + 1), t: number(DATA.questions.length) })),
-      node('p', 'quiz-emoji', question.emoji)
-    );
-    card.querySelector('.quiz-emoji').setAttribute('aria-hidden', 'true');
-    var heading = node('h2', '', text[0]);
-    heading.tabIndex = -1;
-    card.append(heading);
+    var emoji = node('p', 'quiz-emoji', question.emoji);
+    emoji.setAttribute('aria-hidden', 'true');
+    card.append(node('p', 'progress', s().daily_title), emoji, node('h2', '', text[0]));
 
     if (!answered) {
       card.append(node('p', 'guess', s().guess));
       var options = node('div', 'options');
-      (question.options || question.choices).forEach(function (option) {
-        var label = question.choices
-          ? DATA.items[option].emoji + ' ' + s().c[option]
-          : withUnit(option, question.unit);
-        options.append(button('option', label, function () {
-          chosen = option;
-          if (option === question.answer) score += 1;
-          renderQuiz(true);
+      question.options.forEach(function (option, index) {
+        options.append(button('option', optionLabel(question, option), function () {
+          chosen = index;
+          saveAnswer();
+          renderDaily(true);
         }));
       });
       card.append(options);
-      if (moveFocus) focusCard(heading);
       return;
     }
 
+    var isRight = question.options[chosen] === question.answer;
     var result = node('div', 'result');
-    var isRight = chosen === question.answer;
     result.append(
       node('p', isRight ? 'verdict is-right' : 'verdict', isRight ? s().right : s().wrong),
-      node('p', 'big', question.choices
-        ? s().c[question.answer]
-        : fill(s().about_n, { n: withUnit(question.answer, question.unit) })),
-      node('p', 'fact', text[1])
+      node('p', 'big' + (question.kind ? ' is-name' : ''), optionLabel(question, question.answer))
     );
-    if (question.about) result.append(compensationLine(question.about));
-    result.append(node('p', 'honest', s().honest));
-    var actions = node('div', 'actions');
-    var last = step === DATA.questions.length - 1;
-    var next = button('button', last ? s().finish : s().next, function () {
-      step += 1;
-      chosen = null;
-      renderQuiz(true);
-    });
-    actions.append(next, calculatorLink('text-link'));
-    result.append(actions);
-    result.tabIndex = -1;
-    card.append(result);
-    if (moveFocus) focusCard(result);
-  }
+    if (question.kind) {
+      var values = node('ul', 'values');
+      question.options.forEach(function (option) {
+        var row = node('li', option === question.answer ? 'is-right' : '');
+        row.append(node('span', '', optionLabel(question, option)), node('span', '', optionValue(question, option)));
+        values.append(row);
+      });
+      result.append(values);
+    }
+    result.append(node('p', 'fact', text[1]), node('p', 'source', sourceLine(question)));
+    if (question.about) result.append(compensationLine(question.about), node('p', 'honest', s().honest));
 
-  function renderScore(card, moveFocus) {
-    var total = DATA.questions.length;
-    var values = { n: number(score), t: number(total) };
-    card.className = 'quiz is-answer';
-    var heading = node('h2', 'big', fill(s().score, values));
-    heading.tabIndex = -1;
     var status = node('p', 'status');
     status.setAttribute('role', 'status');
     var actions = node('div', 'actions');
     actions.append(
-      button('button', s().share, function () { share(fill(s().share_text, values), status); }),
-      button('button button-quiet', s().again, function () {
-        step = 0; score = 0; chosen = null;
-        renderQuiz(true);
-      }),
+      button('button', s().share, function () { share(text[0], status); }),
       calculatorLink('text-link')
     );
-    card.append(heading, node('p', 'fact', score >= total * 0.75 ? s().score_high : s().score_low), actions, status);
-    if (moveFocus) focusCard(heading);
+    result.append(actions, status, node('p', 'tomorrow', s().daily_tomorrow));
+    result.tabIndex = -1;
+    card.append(result);
+    if (moveFocus) focusCard(result);
   }
 
   function share(text, status) {
@@ -175,7 +199,7 @@
         bar.style.width = Math.max(1, DATA.items[id].kg / big.kg * 100) + '%';
         var track = node('span', 'bar-track');
         track.append(bar);
-        row.append(node('span', 'bar-name', s().i[id]), track, node('span', 'bar-kg', rough(DATA.items[id].kg) + ' ' + (KG[lang] || 'kg') + ' CO₂e'));
+        row.append(node('span', 'bar-name', s().i[id]), track, node('span', 'bar-kg', rough(DATA.items[id].kg) + ' ' + unitName('kg') + ' CO₂e'));
         box.append(row);
       });
       box.append(compensationLine(pair[0]), calculatorLink('text-link'));
@@ -186,20 +210,21 @@
   }
 
   function renderItems() {
+    var ITEMS = window.curiosityData(WORLD).items;
     var list = $('items');
     list.replaceChildren();
     ['food', 'move', 'home'].forEach(function (group) {
       list.append(node('h3', '', s()['group_' + group]));
       var grid = node('div', 'item-grid');
-      Object.keys(DATA.items).forEach(function (id) {
-        if (DATA.items[id].group !== group) return;
+      Object.keys(ITEMS).forEach(function (id) {
+        if (ITEMS[id].group !== group) return;
         var item = button('item', '', function () {
           if (picked.length === 2) picked = [id];
           else if (picked[0] !== id) picked = [picked[0], id];
           renderCompare();
         });
         item.dataset.item = id;
-        var emoji = node('span', 'item-emoji', DATA.items[id].emoji);
+        var emoji = node('span', 'item-emoji', ITEMS[id].emoji);
         emoji.setAttribute('aria-hidden', 'true');
         item.append(emoji, node('span', '', s().i[id]));
         grid.append(item);
@@ -208,10 +233,26 @@
     });
   }
 
+  function renderCountries() {
+    var select = $('countrySelect');
+    var list = window.curiosityCountries.map(function (code) { return { code: code, name: countryName(code) }; });
+    list.sort(function (a, b) { return a.name.localeCompare(b.name, lang); });
+    select.replaceChildren(new Option('🌍 ' + s().country_world, WORLD));
+    list.forEach(function (item) { select.add(new Option(flag(item.code) + ' ' + item.name, item.code)); });
+  }
+
+  // Everything that depends on the country. Portuguese is written for Brazil, so it starts there.
+  function renderNumbers() {
+    var current = country || (lang === 'pt' ? 'BR' : WORLD);
+    DATA = window.curiosityData(current);
+    $('countrySelect').value = current;
+    $('note').textContent = fill(s().note, { petrol: number(DATA.petrol, { maximumFractionDigits: 3 }) });
+    renderDaily(false);
+    renderCompare();
+  }
+
   function setLanguage(next) {
     lang = STRINGS[next] ? next : 'en';
-    DATA = window.curiosityData(lang);
-    chosen = null;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = s().meta_title;
@@ -220,15 +261,35 @@
     $('langSelect').setAttribute('aria-label', s().language);
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = s()[el.dataset.t]; });
     try { localStorage.setItem('carbonpocket-lang', lang); } catch (e) { /* Works without storage. */ }
-    renderQuiz(false);
+    renderCountries();
     renderItems();
-    renderCompare();
+    renderNumbers();
+  }
+
+  // A page left open overnight moves on to the new question.
+  function checkDay() {
+    var today = window.curiosityDay(new Date());
+    if (today === day) return;
+    day = today;
+    chosen = readAnswer();
+    renderDaily(false);
   }
 
   var initial = new URLSearchParams(location.search).get('lang');
   if (!STRINGS[initial]) {
     try { initial = localStorage.getItem('carbonpocket-lang'); } catch (e) { initial = 'en'; }
   }
+  try {
+    var saved = localStorage.getItem('carbonpocket-country');
+    if (saved === WORLD || window.curiosityCountries.indexOf(saved) !== -1) country = saved;
+  } catch (e) { /* Works without storage. */ }
+  $('countrySelect').addEventListener('change', function () {
+    country = this.value;
+    try { localStorage.setItem('carbonpocket-country', country); } catch (e) { /* Works without storage. */ }
+    renderNumbers();
+  });
+  document.addEventListener('visibilitychange', checkDay);
+  setInterval(checkDay, 60000);
   $('langSelect').addEventListener('change', function () { setLanguage(this.value); });
   setLanguage(initial);
 })();
