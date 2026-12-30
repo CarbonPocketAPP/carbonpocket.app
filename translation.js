@@ -2330,6 +2330,25 @@ Object.entries(homepageExtraLabels).forEach(function ([lang, labels]) {
   Object.assign(translations[lang], labels);
 });
 
+// Added after the credit text and in the footer. Update when the first batch is retired.
+const retirementAndRefunds = {
+  en: { partner_status: 'No credits have been retired yet. We plan the first retirement for around mid-2027. We will publish the project, serial range and retirement ID when it is done.', footer_refunds: 'Cancel or refund' },
+  pt: { partner_status: 'Nenhum crédito foi aposentado até agora. Planejamos a primeira aposentadoria para meados de 2027. Publicaremos o projeto, a faixa de séries e o identificador da aposentadoria quando ela for feita.', footer_refunds: 'Cancelar ou reembolso' },
+  es: { partner_status: 'Aún no se ha retirado ningún crédito. Prevemos el primer retiro para mediados de 2027. Publicaremos el proyecto, el rango de series y el identificador del retiro cuando se realice.', footer_refunds: 'Cancelar o reembolso' },
+  fr: { partner_status: 'Aucun crédit n’a encore été retiré. Nous prévoyons le premier retrait vers la mi-2027. Nous publierons le projet, la plage de numéros de série et l’identifiant du retrait une fois celui-ci effectué.', footer_refunds: 'Résilier ou remboursement' },
+  de: { partner_status: 'Bisher wurden keine Gutschriften stillgelegt. Die erste Stilllegung planen wir für etwa Mitte 2027. Danach veröffentlichen wir Projekt, Seriennummern und Stilllegungs-ID.', footer_refunds: 'Kündigen oder Erstattung' },
+  it: { partner_status: 'Finora non è stato ritirato alcun credito. Prevediamo il primo ritiro verso metà 2027. Una volta effettuato, pubblicheremo il progetto, l’intervallo dei numeri di serie e l’identificativo del ritiro.', footer_refunds: 'Annulla o rimborso' },
+  ja: { partner_status: 'クレジットの償却はまだ行われていません。最初の償却は2027年半ば頃を予定しています。完了後に、プロジェクト、シリアル番号の範囲、償却IDを公開します。', footer_refunds: '解約・返金' },
+  ko: { partner_status: '아직 소각된 크레딧은 없습니다. 첫 소각은 2027년 중반경으로 계획하고 있습니다. 완료되면 프로젝트, 일련번호 범위, 소각 ID를 공개합니다.', footer_refunds: '해지 또는 환불' },
+  zh: { partner_status: '目前尚未注销任何碳信用额。我们计划在 2027 年年中前后进行首次注销。完成后，我们会公布项目、序列号范围和注销编号。', footer_refunds: '取消或退款' },
+  ru: { partner_status: 'Пока ни один кредит не был списан. Первое списание мы планируем примерно на середину 2027 года. После него мы опубликуем проект, диапазон серийных номеров и идентификатор списания.', footer_refunds: 'Отмена или возврат' },
+  ar: { partner_status: 'لم تُلغَ أي أرصدة في السجل حتى الآن. نخطط لأول إلغاء في منتصف عام 2027 تقريبًا. وسننشر المشروع ونطاق الأرقام التسلسلية ومعرّف الإلغاء عند إتمامه.', footer_refunds: 'الإلغاء أو الاسترداد' },
+  sv: { partner_status: 'Inga krediter har dragits in ännu. Vi planerar den första indragningen till omkring mitten av 2027. När den är klar publicerar vi projektet, serienumren och indragnings-id.', footer_refunds: 'Avsluta eller återbetalning' },
+};
+Object.entries(retirementAndRefunds).forEach(function ([lang, labels]) {
+  Object.assign(translations[lang], labels);
+});
+
 function t(key, lang) {
   if (translations[lang] && translations[lang][key] !== undefined) {
     return translations[lang][key];

@@ -1,238 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a120e">
-    <link rel="icon" type="image/png" href="/carbonpocket-calculator/carbonpocket-app-icon.png">
-    <title>CarbonPocket | Privacy Policy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../brand.css">
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #0a120e;
-            --surface: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.08);
-            --text: #e8ede8;
-            --muted: rgba(255, 255, 255, 0.58);
-            --green: #34d399;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            padding: 48px 24px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container { max-width: 860px; margin: 0 auto; }
-
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            margin-bottom: 32px;
-            color: var(--green);
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link:hover { color: #6ee7b7; }
-
-        header {
-            margin-bottom: 32px;
-            padding: 32px;
-            border: 1px solid rgba(52, 211, 153, 0.16);
-            border-radius: 20px;
-            background: radial-gradient(ellipse at top, rgba(52, 211, 153, 0.09), transparent 70%), var(--surface);
-        }
-
-        header .site-brand {
-            display: flex;
-            width: fit-content;
-            margin: 0 auto 24px;
-        }
-
-        h1 {
-            margin: 0 0 12px;
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            line-height: 1.15;
-            letter-spacing: -0.04em;
-        }
-
-        .subtitle { margin: 6px 0; color: var(--muted); }
-        .meta-info { margin: 20px 0 0; color: var(--green); font-size: 13px; }
-
-        section {
-            margin: 18px 0;
-            padding: 26px 30px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            background: var(--surface);
-        }
-
-        h2 {
-            margin: 0 0 14px;
-            color: var(--green);
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-        }
-
-        h3 { margin: 24px 0 10px; font-size: 15px; }
-        p { margin: 0 0 14px; color: var(--muted); }
-        section p:last-child { margin-bottom: 0; }
-        ul { margin: 10px 0 18px; padding-left: 22px; color: var(--muted); }
-        li { margin: 8px 0; padding-left: 4px; }
-        li::marker { color: var(--green); }
-        strong { color: var(--text); }
-
-        .footer-nav { padding: 10px 0; }
-
-        footer {
-            margin-top: 36px;
-            padding: 24px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        footer p { margin: 0; font-size: 13px; }
-
-        @media (max-width: 600px) {
-            body { padding: 28px 16px; }
-            header { padding: 24px 20px; }
-            section { padding: 22px 20px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a120e">
+  <title>Privacy policy | CarbonPocket</title>
+  <meta name="description" content="What data Carbon Pocket uses, why, for how long, and your rights.">
+  <link rel="canonical" href="https://carbonpocket.app/privacy/privacy">
+  <link rel="icon" type="image/png" href="/carbonpocket-calculator/carbonpocket-app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/legal/legal.css">
 </head>
 <body>
-<div class="container">
-    <a href="https://carbonpocket.app" class="nav-link">← Back to CarbonPocket</a>
-
-    <header>
-        <a class="site-brand" href="https://carbonpocket.app" aria-label="CarbonPocket home">Carbon<span>Pocket</span></a>
-        <h1>Privacy Policy</h1>
-        <p class="subtitle">CarbonPocket - Carbon Footprint Tracker</p>
-        <p class="subtitle">Global Data Protection Compliance (GDPR, LGPD, CCPA)</p>
-        <p class="meta-info">Last Updated: December 2026</p>
-    </header>
-
-    <section>
-        <h2>1. INTRODUCTION</h2>
-        <p>This Privacy Policy describes how CarbonPocket ("we", "us", or "our") collects, uses, and shares your personal information when you use our mobile application. We are committed to protecting your privacy and ensuring that your personal data is handled in a safe and responsible manner in accordance with the General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD), and the California Consumer Privacy Act (CCPA).</p>
-    </section>
-
-    <section>
-        <h2>2. INFORMATION WE COLLECT</h2>
-        <p>To provide our emissions tracking and compensation services, we collect the following categories of data:</p>
-        
-        <h3>2.1. Information You Provide Directly</h3>
-        <ul>
-            <li><strong>Account Data:</strong> Name, email address, and password.</li>
-            <li><strong>Profile Data:</strong> Age range and general location (Country/City).</li>
-            <li><strong>Activity Data:</strong> Information manually entered regarding transportation modes, distances traveled, food consumption patterns, energy utility bills, flight details, and purchase history.</li>
-        </ul>
-
-        <h3>2.2. Optional Information (Requires Explicit Consent)</h3>
-        <ul>
-            <li><strong>Contacts:</strong> If you choose to use social features, we read the names, phone numbers and email addresses saved in your phone contacts. The phone numbers and email addresses are sent to our server only to find friends who use CarbonPocket and have confirmed their email address; they are not stored there. The names stay on your phone.</li>
-            <li><strong>Your Phone Number:</strong> If you agree to be found by friends, we store your own phone number and email address in protected (hashed) form and use them to match you with people who have you in their contacts. They are never shown to other users.</li>
-            <li><strong>Email Confirmation:</strong> To use social features or link purchases across devices, you confirm your email address through a link we send with our email provider (Brevo). The link works only for the device that asked for it and expires after 24 hours.</li>
-        </ul>
-
-        <h3>2.3. Automatically Collected Data</h3>
-        <ul>
-            <li><strong>Usage Analytics:</strong> Information on how you interact with the app, including screens viewed, features used, and session duration.</li>
-            <li><strong>Device Information:</strong> Device model, operating system version, and unique device identifiers.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>3. DATA WE DO NOT COLLECT</h2>
-        <p>We prioritize data minimization. CarbonPocket does not collect:</p>
-        <ul>
-            <li>Precise GPS location or exact home addresses.</li>
-            <li>Government-issued identification numbers.</li>
-            <li>Financial account or credit card numbers (all transactions are processed securely via Apple App Store or Google Play Store).</li>
-            <li>Biometric or sensitive health data.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>4. HOW WE USE YOUR INFORMATION</h2>
-        <p>We process your data for the following purposes:</p>
-        <ul>
-            <li><strong>Service Provision:</strong> Calculating your carbon footprint and providing personalized reduction recommendations via our AI assistant.</li>
-            <li><strong>Social Features:</strong> Enabling friend comparisons, rankings, and community challenges.</li>
-            <li><strong>World Map:</strong> Showing aggregate emissions per country to app users (see section 5).</li>
-            <li><strong>Compensation Management:</strong> Processing your carbon credit compensation selections and generating exportable ESG reports.</li>
-            <li><strong>App Improvement:</strong> Analyzing usage patterns to optimize features and user experience.</li>
-            <li><strong>Communication:</strong> Sending essential service updates and, if opted-in, sustainability tips.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>5. DATA SHARING AND DISCLOSURE</h2>
-        <p>We do not sell your personal data. We share information only in the following circumstances:</p>
-        <ul>
-            <li><strong>With Other Users:</strong> If you use social features, your name, profile picture, and carbon footprint data (monthly/yearly totals and streaks) will be visible to your connected friends.</li>
-            <li><strong>World Map (in the app):</strong> By default, your monthly footprint, its category breakdown, your country and your in-app offset purchases are counted in country statistics that other app users can see on the world map. Only totals and averages are shown, never your name, and a country with fewer than 5 participants shows only how many people take part. You can turn this off at any time in Profile &gt; "Show me on the world map", which removes you from the map.</li>
-            <li><strong>Public Contributors Page:</strong> Your name appears on the public contributors page only if you actively check the optional consent box during checkout. It is unchecked by default; without consent, your contribution is shown anonymously.</li>
-            <li><strong>Contribution Grouping:</strong> For contributors who opt in to public display, we use a keyed, protected identifier derived from the normalized email address and name to combine eligible purchases and calculate contribution history. The email address is not included in the public response.</li>
-            <li><strong>Service Providers:</strong> We use trusted third parties for cloud hosting (e.g., AWS/Google Cloud) and analytics (e.g., Firebase).</li>
-            <li><strong>Legal Requirements:</strong> If required by law or to protect our rights and safety.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>6. DATA RETENTION</h2>
-        <p>We retain your personal information for as long as your account is active or as needed to provide you with the services. You can delete your data at any time in the app, in Profile &gt; "Delete my data", or by following the steps on our <a href="/delete-account/delete-account" class="nav-link">account deletion page</a>. We keep records of purchases, including the name and email address given for the receipt.</p>
-    </section>
-
-    <section>
-        <h2>7. YOUR RIGHTS (GDPR, LGPD, CCPA)</h2>
-        <p>Depending on your location, you have the following rights regarding your data:</p>
-        <ul>
-            <li><strong>Access and Portability:</strong> Request a copy of the data we hold about you.</li>
-            <li><strong>Correction:</strong> Request the rectification of inaccurate data.</li>
-            <li><strong>Deletion:</strong> Request the permanent removal of your personal data.</li>
-            <li><strong>Withdrawal of Consent and Objection:</strong> Revoke permissions for contact access or health integrations, or leave the world map in Profile, at any time.</li>
-            <li><strong>Non-Discrimination:</strong> California residents have the right not to receive discriminatory treatment for exercising their CCPA rights.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>8. SECURITY MEASURES</h2>
-        <p>We implement industry-standard technical and organizational measures to protect your data, including AES-256 encryption for data at rest and TLS/SSL for data in transit. However, no method of transmission over the internet is 100% secure.</p>
-    </section>
-
-    <section>
-        <h2>9. CHILDREN'S PRIVACY</h2>
-        <p>CarbonPocket is not intended for children under the age of 13 (or 16 in certain jurisdictions). We do not knowingly collect data from children. If we become aware of such collection, we will take steps to delete the information immediately.</p>
-    </section>
-
-    <section>
-        <h2>10. CONTACT</h2>
-        <p>If you have any questions about this Privacy Policy or wish to exercise your data rights, please contact our Data Protection Officer at: <strong>info@carbonpocket.app</strong></p>
-    </section>
-
-    <div class="footer-nav">
-        <a href="https://carbonpocket.app" class="nav-link">Back to CarbonPocket</a>
-    </div>
-
-    <footer>
-        <p>© 2026 CarbonPocket. All rights reserved.</p>
-    </footer>
-</div>
+<!-- Written by scripts/build-legal-pages.mjs. Change legal/privacy.js instead. -->
+<header class="legal-top">
+  <a class="site-brand" href="/" aria-label="CarbonPocket">Carbon<span>Pocket</span></a>
+  <select id="langSelect" class="lang-select" aria-label="Language">
+    <option value="en">🇬🇧 English</option>
+    <option value="pt">🇧🇷 Português</option>
+    <option value="es">🇪🇸 Español</option>
+    <option value="fr">🇫🇷 Français</option>
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="it">🇮🇹 Italiano</option>
+    <option value="ja">🇯🇵 日本語</option>
+    <option value="ko">🇰🇷 한국어</option>
+    <option value="zh">🇨🇳 中文</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="ar">🇸🇦 العربية</option>
+    <option value="sv">🇸🇪 Svenska</option>
+  </select>
+</header>
+<main id="legal">
+<h1>Privacy policy</h1>
+<p class="legal-updated">Last updated: 30 December 2026</p>
+<section>
+<h2>1. Who we are</h2>
+<p>Carbon Pocket is run by an individual entrepreneur based in Brazil (“we”). We decide how your data is used, which makes us the controller. This policy covers the Carbon Pocket app and the website carbonpocket.app.</p>
+<p>For any question or request about your data, write to <a href="mailto:info@carbonpocket.app">info@carbonpocket.app</a>.</p>
+</section>
+<section>
+<h2>2. What we use, why, and for how long</h2>
+<div class="legal-row"><h3>App profile: name, country, monthly footprint and its categories, and a random device ID</h3><dl><div><dt>Why</dt><dd>Run the app and keep your profile on our server</dd></div><div><dt>Legal basis</dt><dd>Contract with you</dd></div><div><dt>How long</dt><dd>Until you delete your data</dd></div></dl></div>
+<div class="legal-row"><h3>Your email address and phone number, stored in coded form (hash)</h3><dl><div><dt>Why</dt><dd>Confirm your email, link purchases across devices and let friends find you</dd></div><div><dt>Legal basis</dt><dd>Consent</dd></div><div><dt>How long</dt><dd>Until you delete your data</dd></div></dl></div>
+<div class="legal-row"><h3>Phone numbers and email addresses in your contacts, if you allow it</h3><dl><div><dt>Why</dt><dd>Check which contacts already use Carbon Pocket</dd></div><div><dt>Legal basis</dt><dd>Your consent, and our legitimate interest for the contacts themselves</dd></div><div><dt>How long</dt><dd>Not stored. A match link lasts 10 minutes</dd></div></dl></div>
+<div class="legal-row"><h3>World map: footprint, categories, country and app purchase totals</h3><dl><div><dt>Why</dt><dd>Show statistics by country. The app adds you automatically, and you can leave in Profile</dd></div><div><dt>Legal basis</dt><dd>Legitimate interest</dd></div><div><dt>How long</dt><dd>Until you leave the map or delete your data</dd></div></dl></div>
+<div class="legal-row"><h3>A coded form of the Android ID, and security checks by Google App Check</h3><dl><div><dt>Why</dt><dd>Count each phone once and prevent abuse</dd></div><div><dt>Legal basis</dt><dd>Legitimate interest</dd></div><div><dt>How long</dt><dd>Until you delete your data</dd></div></dl></div>
+<div class="legal-row"><h3>A coded log of joining, updating or leaving the map</h3><dl><div><dt>Why</dt><dd>Prove and check map choices</dd></div><div><dt>Legal basis</dt><dd>Legitimate interest</dd></div><div><dt>How long</dt><dd>As long as we need to prove those choices</dd></div></dl></div>
+<div class="legal-row"><h3>Purchases: product, amount, date, payment reference, receipt name and email, and country if given</h3><dl><div><dt>Why</dt><dd>Deliver the compensation, send receipts, handle refunds and meet legal duties</dd></div><div><dt>Legal basis</dt><dd>Contract and legal obligation</dd></div><div><dt>How long</dt><dd>As long as tax and consumer law requires</dd></div></dl></div>
+<div class="legal-row"><h3>Gifts: your friend’s name and email address</h3><dl><div><dt>Why</dt><dd>Tell your friend about the gift</dd></div><div><dt>Legal basis</dt><dd>Legitimate interest</dd></div><div><dt>How long</dt><dd>Together with the purchase record</dd></div></dl></div>
+<div class="legal-row"><h3>Your name on the public contributors page, if you ticked the box</h3><dl><div><dt>Why</dt><dd>Recognise contributors</dd></div><div><dt>Legal basis</dt><dd>Consent</dd></div><div><dt>How long</dt><dd>Until you withdraw it</dd></div></dl></div>
+<p>Your profile photo, the names of your contacts, your history, your commitments and your daily answers stay on your phone.</p>
+<p>The website calculator works in your browser. We receive your result only if you start a purchase. The website saves your language, country and quiz answer in your browser. We use no advertising or analytics cookies.</p>
+</section>
+<section>
+<h2>3. If you are in someone’s contacts</h2>
+<p>A user may let the app check their contacts. If you do not use Carbon Pocket, your phone number and email address are compared and not stored.</p>
+<p>If someone sends you a gift, we use your name and email address to tell you. Write to us if you do not want this.</p>
+</section>
+<section>
+<h2>4. Who receives data</h2>
+<p>We do not sell your data or share it for advertising. These companies process it for the purposes above:</p>
+<ul><li>Stripe: website payments, subscriptions and refunds. Stripe receives your data only for this.</li><li>Apple and Google: app purchases.</li><li>RevenueCat: managing app purchases, including receipt and gift details.</li><li>Brevo: confirmation, receipt, refund and gift emails.</li><li>Vercel, Neon, Cloudflare and GitHub: hosting, database and email confirmation.</li><li>Google: app security checks and website fonts.</li><li>jsDelivr: one script on the home page.</li></ul>
+<p>The companies that host the website, its fonts and its script receive your IP address when a page loads.</p>
+<p>Friends see your name and footprint after both of you confirm your email. People who open the world map see totals and averages by country. If few people in your country take part, others could work out your number.</p>
+<p>We may also share data when the law requires it.</p>
+</section>
+<section>
+<h2>5. Transfers between countries</h2>
+<p>We are in Brazil and our database is in São Paulo, Brazil. Some of the companies above process data in the United States, the European Union or other countries. Brazil and the European Union recognise each other’s data protection as adequate. Other transfers happen because they are needed to give you the service you asked for. Write to us if you want to know more.</p>
+</section>
+<section>
+<h2>6. Your rights</h2>
+<p>Wherever you live, you can ask us to:</p>
+<ul><li>confirm that we use your data and give you a copy</li><li>correct it</li><li>delete, block or anonymise it</li><li>move it to another service</li><li>tell you who received it</li><li>stop a use based on legitimate interest</li></ul>
+<p>You can withdraw your consent at any time. You can remove your name from the contributors page, leave the map in Profile, or turn off contacts in your phone settings. We make no automated decisions with legal effects.</p>
+<p>Write to <a href="mailto:info@carbonpocket.app">info@carbonpocket.app</a>. We answer within 15 days and never treat you worse for asking. You can also complain to the ANPD in Brazil, or to the data protection authority where you live.</p>
+</section>
+<section>
+<h2>7. Deleting your data</h2>
+<p>In the app, open Profile and tap “Delete my data”, or follow the <a href="/delete-account/delete-account">deletion page</a>. This removes your profile and your map entry. Purchase records and the coded map log stay for the periods in section 2. To delete data held by our purchase or email providers, or your name on the contributors page, write to us.</p>
+</section>
+<section>
+<h2>8. Security</h2>
+<p>Data travels over encrypted connections. Phone numbers and email addresses used to find friends are stored in coded form. No system is completely secure. If a breach could harm you, we tell you and the authorities as the law requires.</p>
+</section>
+<section>
+<h2>9. Children and teenagers</h2>
+<p>Carbon Pocket is made for adults and is not aimed at children. Do not use it if you are under 13, or under 16 where the law requires it. Teenagers need permission from a parent or guardian. If a child has used it, write to us and we delete the data.</p>
+</section>
+<section>
+<h2>10. Changes</h2>
+<p>We publish changes here with a new date and announce important ones in the app or on the website.</p>
+</section>
+</main>
+<footer><a id="back" href="/">Back to CarbonPocket</a></footer>
+<script src="/legal/privacy.js"></script>
+<script src="/legal/legal.js"></script>
 </body>
 </html>

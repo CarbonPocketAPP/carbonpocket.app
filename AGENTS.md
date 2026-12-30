@@ -13,8 +13,9 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `carbonpocket-calculator/contributors/` | Public contributors page and its strings |
 | `curiosity/` | Question of the day and comparisons by country: figures in `data.js`, strings in `translations.js` |
 | `compensation-service/` | Service terms (PT, and `en/`) |
-| `privacy/`, `delete-account/`, `verify/` | Legal pages and email verification |
-| `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name |
+| `privacy/`, `delete-account/`, `refunds/` | Legal pages, written by `scripts/build-legal-pages.mjs` from the 12-language texts in `legal/` |
+| `verify/` | Email verification |
+| `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name, subscription cancelling, refund requests |
 | `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`), Stripe metadata helpers (`lib/stripe-metadata.js`: reuse, do not copy) |
 | `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
 | `tests/` | Node tests |
@@ -44,5 +45,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | Change calculator or checkout text | `carbonpocket-calculator/translation.js`, `carbonpocket-calculator/translation2.js` |
 | Change curiosity questions or figures | `curiosity/data.js` + `curiosity/translations.js` (`carbonpocket-calculator/share-result.js` repeats three figures). Questions and their order match the app's `lib/dailyQuestion.ts`: change both |
 | Change receipt page or email text | `carbonpocket-calculator/receipt-translations.js`, `lib/receipt-email.js` |
+| Change the privacy, deletion or refund page | `legal/*.js`, then `node scripts/build-legal-pages.mjs` |
+| Change cancelling or refund requests | `api/manage-purchase.js`, `lib/stripe-portal.js`, `lib/refund-email.js` |
 | Change payments or prices | `api/checkout.js`, `api/webhook.js`, Stripe price IDs in `.env.example` |
 | Change the database | `lib/schema.js` + a new SQL file in `scripts/` |
