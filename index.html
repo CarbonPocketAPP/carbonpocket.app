@@ -304,6 +304,11 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
     .partner-left .badge-group span { padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.7rem; font-weight: 600; background: rgba(52,211,153,0.1); color: #34d399; }
     .partner-left h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
     .partner-left p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 1rem; }
+    .company-card { border: 1px solid rgba(52,211,153,0.12); border-radius: 24px; padding: 2.5rem; margin-top: 1.5rem; }
+    .company-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .company-card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 1rem; max-width: 75ch; }
+    .company-card .company-contact { color: rgba(255,255,255,0.85); margin-bottom: 0.25rem; }
+    .company-card .company-note { font-size: 0.8rem; margin: 1rem 0 0; }
     .partner-visit { color: #34d399; font-weight: 500; text-decoration: none; }
     .partner-visit:hover { text-decoration: underline; }
     .partner-right { background: rgba(255,255,255,0.03); border: 1px solid rgba(52,211,153,0.1); border-radius: 20px; padding: 2rem; text-align: center; }
@@ -740,6 +745,14 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
           <div class="website">brcarbon.com.br</div>
           <p class="subtitle" data-i18n="partner_standard_label">Verra VCS is the credit certification standard, not an endorsement of this app.</p>
         </div>
+      </div>
+      <div class="company-card">
+        <h3 data-i18n="company_title">Buying for a company?</h3>
+        <p data-i18n="company_partner">Our partner BR Carbon is a Brazilian company that runs forest conservation and restoration projects. Its Brazilian Amazon project protects forest that could otherwise be legally cleared. It is registered with Verra under the VCS and CCB standards and, according to BR Carbon, has benefited more than 770 families.</p>
+        <p data-i18n="company_compensation">With carbon compensation, your company pays for one tonne of CO₂e to be avoided or removed elsewhere for each tonne it emits. It does not erase your own emissions, so measure and reduce them first. When you buy, ask for the credits to be retired in the Verra registry in your company's name, so nobody can sell them again.</p>
+        <p class="company-contact" data-i18n="company_contact">Companies can buy directly from BR Carbon. Mention Carbon Pocket when you write and get a discount.</p>
+        <a class="partner-visit" href="mailto:contato@brcarbon.com.br?subject=Carbon%20Pocket" dir="ltr">contato@brcarbon.com.br</a>
+        <p class="company-note" data-i18n="company_note">Price and contract are agreed directly between your company and BR Carbon.</p>
       </div>
     </section>
 

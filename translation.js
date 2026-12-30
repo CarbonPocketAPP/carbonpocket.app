@@ -2349,6 +2349,97 @@ Object.entries(retirementAndRefunds).forEach(function ([lang, labels]) {
   Object.assign(translations[lang], labels);
 });
 
+// Company purchases: sold by BR Carbon directly. company_contact carries the discount offer.
+const companyPurchases = {
+  en: {
+    company_title: "Buying for a company?",
+    company_partner: "Our partner BR Carbon is a Brazilian company that runs forest conservation and restoration projects. Its Brazilian Amazon project protects forest that could otherwise be legally cleared. It is registered with Verra under the VCS and CCB standards and, according to BR Carbon, has benefited more than 770 families.",
+    company_compensation: "With carbon compensation, your company pays for one tonne of CO₂e to be avoided or removed elsewhere for each tonne it emits. It does not erase your own emissions, so measure and reduce them first. When you buy, ask for the credits to be retired in the Verra registry in your company's name, so nobody can sell them again.",
+    company_contact: "Companies can buy directly from BR Carbon. Mention Carbon Pocket when you write and get a discount.",
+    company_note: "Price and contract are agreed directly between your company and BR Carbon.",
+  },
+  pt: {
+    company_title: "Quer comprar para uma empresa?",
+    company_partner: "Nossa parceira BR Carbon é uma empresa brasileira que conduz projetos de conservação e restauração florestal. Seu projeto Brazilian Amazon protege florestas que poderiam ser desmatadas legalmente. Ele é registrado na Verra sob os padrões VCS e CCB e, segundo a BR Carbon, já beneficiou mais de 770 famílias.",
+    company_compensation: "Na compensação de carbono, sua empresa paga para que uma tonelada de CO₂e seja evitada ou removida em outro lugar para cada tonelada que emite. Isso não apaga as emissões da empresa, então meça e reduza primeiro. Ao comprar, peça que os créditos sejam aposentados no registro da Verra em nome da sua empresa, para que ninguém possa vendê-los de novo.",
+    company_contact: "Empresas podem comprar diretamente da BR Carbon. Mencione o Carbon Pocket ao escrever e ganhe um desconto.",
+    company_note: "Preço e contrato são combinados diretamente entre a sua empresa e a BR Carbon.",
+  },
+  es: {
+    company_title: "¿Compras para una empresa?",
+    company_partner: "Nuestro socio BR Carbon es una empresa brasileña que gestiona proyectos de conservación y restauración forestal. Su proyecto Brazilian Amazon protege bosques que, de otro modo, podrían talarse legalmente. Está registrado en Verra bajo los estándares VCS y CCB y, según BR Carbon, ha beneficiado a más de 770 familias.",
+    company_compensation: "Con la compensación de carbono, tu empresa paga para que se evite o elimine en otro lugar una tonelada de CO₂e por cada tonelada que emite. Esto no borra sus propias emisiones, así que primero conviene medirlas y reducirlas. Al comprar, pide que los créditos se retiren en el registro de Verra a nombre de tu empresa, para que nadie pueda volver a venderlos.",
+    company_contact: "Las empresas pueden comprar directamente a BR Carbon. Menciona Carbon Pocket al escribir y obtén un descuento.",
+    company_note: "El precio y el contrato se acuerdan directamente entre tu empresa y BR Carbon.",
+  },
+  fr: {
+    company_title: "Vous achetez pour une entreprise ?",
+    company_partner: "Notre partenaire BR Carbon est une entreprise brésilienne qui mène des projets de conservation et de restauration des forêts. Son projet Brazilian Amazon protège des forêts qui pourraient sinon être défrichées légalement. Il est enregistré auprès de Verra selon les normes VCS et CCB et, d’après BR Carbon, a bénéficié à plus de 770 familles.",
+    company_compensation: "Avec la compensation carbone, votre entreprise paie pour qu’une tonne de CO₂e soit évitée ou éliminée ailleurs pour chaque tonne qu’elle émet. Cela n’efface pas ses propres émissions : commencez par les mesurer et les réduire. Lors de l’achat, demandez que les crédits soient retirés dans le registre Verra au nom de votre entreprise, afin que personne ne puisse les revendre.",
+    company_contact: "Les entreprises peuvent acheter directement auprès de BR Carbon. Mentionnez Carbon Pocket dans votre message et bénéficiez d’une remise.",
+    company_note: "Le prix et le contrat sont convenus directement entre votre entreprise et BR Carbon.",
+  },
+  de: {
+    company_title: "Sie kaufen für ein Unternehmen?",
+    company_partner: "Unser Partner BR Carbon ist ein brasilianisches Unternehmen, das Projekte zum Schutz und zur Wiederherstellung von Wäldern betreibt. Sein Projekt Brazilian Amazon schützt Wald, der sonst legal gerodet werden könnte. Es ist bei Verra nach den Standards VCS und CCB registriert und kam laut BR Carbon mehr als 770 Familien zugute.",
+    company_compensation: "Bei der CO₂-Kompensation bezahlt Ihr Unternehmen dafür, dass für jede ausgestoßene Tonne anderswo eine Tonne CO₂e vermieden oder entfernt wird. Die eigenen Emissionen verschwinden dadurch nicht. Messen und senken Sie diese deshalb zuerst. Bitten Sie beim Kauf darum, dass die Gutschriften im Verra-Register auf den Namen Ihres Unternehmens stillgelegt werden, damit niemand sie erneut verkaufen kann.",
+    company_contact: "Unternehmen können direkt bei BR Carbon kaufen. Erwähnen Sie Carbon Pocket in Ihrer Nachricht und erhalten Sie einen Rabatt.",
+    company_note: "Preis und Vertrag vereinbaren Ihr Unternehmen und BR Carbon direkt miteinander.",
+  },
+  it: {
+    company_title: "Acquisti per un'azienda?",
+    company_partner: "Il nostro partner BR Carbon è un'azienda brasiliana che gestisce progetti di conservazione e ripristino delle foreste. Il suo progetto Brazilian Amazon protegge foreste che altrimenti potrebbero essere disboscate legalmente. È registrato presso Verra secondo gli standard VCS e CCB e, secondo BR Carbon, ha aiutato più di 770 famiglie.",
+    company_compensation: "Con la compensazione di carbonio, la tua azienda paga perché una tonnellata di CO₂e venga evitata o rimossa altrove per ogni tonnellata che emette. Questo non cancella le sue emissioni, quindi prima è bene misurarle e ridurle. Al momento dell'acquisto, chiedi che i crediti vengano ritirati nel registro Verra a nome della tua azienda, così nessuno potrà rivenderli.",
+    company_contact: "Le aziende possono acquistare direttamente da BR Carbon. Cita Carbon Pocket quando scrivi e ottieni uno sconto.",
+    company_note: "Prezzo e contratto si concordano direttamente tra la tua azienda e BR Carbon.",
+  },
+  ja: {
+    company_title: "法人でのご購入をお考えですか？",
+    company_partner: "パートナーのBR Carbonは、森林の保全と再生のプロジェクトを運営するブラジルの企業です。同社のBrazilian Amazonプロジェクトは、合法的に伐採される可能性のある森林を守っています。VerraのVCSおよびCCB基準で登録されており、BR Carbonによると、これまでに770を超える家族が恩恵を受けています。",
+    company_compensation: "カーボン・オフセットとは、会社が排出する1トンごとに、別の場所で1トンのCO₂eを回避または除去するための費用を負担することです。自社の排出が消えるわけではないため、まず測定と削減に取り組んでください。購入の際は、クレジットが再び販売されないよう、Verraの登録簿で貴社名義で償却するよう依頼してください。",
+    company_contact: "法人はBR Carbonから直接購入できます。お問い合わせの際にCarbon Pocketの名前を伝えると、割引を受けられます。",
+    company_note: "価格と契約は、貴社とBR Carbonの間で直接取り決めていただきます。",
+  },
+  ko: {
+    company_title: "회사에서 구매하시나요?",
+    company_partner: "파트너사인 BR Carbon은 산림 보전 및 복원 프로젝트를 운영하는 브라질 기업입니다. 이 회사의 Brazilian Amazon 프로젝트는 합법적으로 벌채될 수 있는 숲을 보호합니다. Verra에 VCS 및 CCB 기준으로 등록되어 있으며, BR Carbon에 따르면 770가구 이상이 혜택을 받았습니다.",
+    company_compensation: "탄소 상쇄는 회사가 배출하는 1톤마다 다른 곳에서 CO₂e 1톤을 회피하거나 제거하도록 비용을 지불하는 것입니다. 회사 자체의 배출량이 사라지는 것은 아니므로 먼저 측정하고 줄이세요. 구매할 때 크레딧이 다시 판매되지 않도록 Verra 등록부에서 회사 명의로 소각해 달라고 요청하세요.",
+    company_contact: "기업은 BR Carbon에서 직접 구매할 수 있습니다. 문의할 때 Carbon Pocket을 언급하면 할인을 받을 수 있습니다.",
+    company_note: "가격과 계약은 귀사와 BR Carbon이 직접 협의합니다.",
+  },
+  zh: {
+    company_title: "为公司购买？",
+    company_partner: "我们的合作伙伴 BR Carbon 是一家巴西公司，从事森林保护与恢复项目。其 Brazilian Amazon 项目保护的是原本可能被合法砍伐的森林。该项目按照 VCS 和 CCB 标准在 Verra 注册。据 BR Carbon 介绍，已有 770 多个家庭受益。",
+    company_compensation: "碳抵消是指公司每排放一吨，就出资在其他地方避免或清除一吨 CO₂e。这并不会消除公司自身的排放，因此请先测量并减少排放。购买时，请要求以贵公司的名义在 Verra 登记处注销碳信用，这样任何人都无法再次出售。",
+    company_contact: "企业可以直接向 BR Carbon 购买。联系时提及 Carbon Pocket，即可享受折扣。",
+    company_note: "价格和合同由贵公司与 BR Carbon 直接商定。",
+  },
+  ru: {
+    company_title: "Покупаете для компании?",
+    company_partner: "Наш партнёр BR Carbon — бразильская компания, которая ведёт проекты по сохранению и восстановлению лесов. Её проект Brazilian Amazon защищает леса, которые иначе могли бы быть законно вырублены. Он зарегистрирован в Verra по стандартам VCS и CCB и, по данным BR Carbon, помог более чем 770 семьям.",
+    company_compensation: "При углеродной компенсации ваша компания платит за то, чтобы на каждую выброшенную ею тонну в другом месте была предотвращена или удалена одна тонна CO₂e. Это не отменяет собственных выбросов, поэтому сначала измерьте и сократите их. При покупке попросите списать кредиты в реестре Verra на имя вашей компании, чтобы никто не мог продать их снова.",
+    company_contact: "Компании могут покупать напрямую у BR Carbon. Упомяните Carbon Pocket в письме и получите скидку.",
+    company_note: "Цену и договор ваша компания согласует напрямую с BR Carbon.",
+  },
+  ar: {
+    company_title: "هل تشتري لصالح شركة؟",
+    company_partner: "شريكتنا BR Carbon شركة برازيلية تدير مشاريع للحفاظ على الغابات واستعادتها. ويحمي مشروعها Brazilian Amazon غابات كان من الممكن إزالتها بشكل قانوني. المشروع مسجّل لدى Verra وفق معياري VCS وCCB، وقد استفادت منه أكثر من 770 أسرة بحسب BR Carbon.",
+    company_compensation: "في تعويض الكربون، تدفع شركتك مقابل تجنّب أو إزالة طن واحد من CO₂e في مكان آخر عن كل طن تصدره. هذا لا يمحو انبعاثات الشركة نفسها، لذا ابدأ بقياسها وخفضها. وعند الشراء، اطلب إلغاء الأرصدة في سجل Verra باسم شركتك حتى لا يتمكن أحد من بيعها مرة أخرى.",
+    company_contact: "يمكن للشركات الشراء مباشرة من BR Carbon. اذكر Carbon Pocket عند المراسلة واحصل على خصم.",
+    company_note: "يُتفق على السعر والعقد مباشرة بين شركتك وBR Carbon.",
+  },
+  sv: {
+    company_title: "Köper du för ett företag?",
+    company_partner: "Vår partner BR Carbon är ett brasilianskt företag som driver projekt för att bevara och återställa skog. Dess projekt Brazilian Amazon skyddar skog som annars skulle kunna avverkas lagligt. Det är registrerat hos Verra enligt standarderna VCS och CCB och har enligt BR Carbon gynnat mer än 770 familjer.",
+    company_compensation: "Med koldioxidkompensation betalar ditt företag för att ett ton CO₂e undviks eller avlägsnas någon annanstans för varje ton företaget släpper ut. Det tar inte bort företagets egna utsläpp, så mät och minska dem först. När du köper, be om att krediterna dras in i Verras register i företagets namn, så att ingen kan sälja dem igen.",
+    company_contact: "Företag kan köpa direkt från BR Carbon. Nämn Carbon Pocket när du skriver och få rabatt.",
+    company_note: "Pris och avtal görs upp direkt mellan ditt företag och BR Carbon.",
+  },
+};
+Object.entries(companyPurchases).forEach(function ([lang, labels]) {
+  Object.assign(translations[lang], labels);
+});
+
 function t(key, lang) {
   if (translations[lang] && translations[lang][key] !== undefined) {
     return translations[lang][key];
