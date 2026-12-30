@@ -12,6 +12,7 @@ const pages = [
   'curiosity/index.html',
   'privacy/privacy.html',
   'delete-account/delete-account.html',
+  'refunds/index.html',
   'compensation-service/index.html',
   'compensation-service/en/index.html',
   'verify/verify.html',

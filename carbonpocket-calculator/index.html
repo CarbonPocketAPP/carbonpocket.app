@@ -28,8 +28,8 @@
     />
     <script type="module" crossorigin src="./assets/index-8xHqDnEA.js?v=2"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-hQOtl3ms.css">
-    <link rel="stylesheet" href="./calculator-overrides.css?v=4" />
-    <script src="translations.js?v=4"></script>
+    <link rel="stylesheet" href="./calculator-overrides.css?v=5" />
+    <script src="translations.js?v=5"></script>
     <script src="translation2.js?v=4"></script>
     <script src="translation.js?v=4"></script>
     <script src="share-result.js?v=1"></script>
@@ -268,6 +268,7 @@
             <p data-partner-roles></p>
             <p><span data-partner-link-label>Link:</span> <a href="https://brcarbon.com.br/" target="_blank" rel="noopener noreferrer">https://brcarbon.com.br/</a></p>
           </aside>
+          <p class="checkout-rights"><bdi lang="pt" dir="ltr">João Mattos Levorin · CNPJ 63.965.607/0001-26 · Arceburgo, Minas Gerais, Brasil</bdi><br><span data-rights-text></span> <a data-rights="checkout_terms" target="_blank" rel="noopener"></a> · <a data-rights="checkout_privacy" target="_blank" rel="noopener"></a> · <a data-rights="checkout_refunds" target="_blank" rel="noopener"></a></p>
           <div class="checkout-acoes">
             <button type="button" class="button button-primary" data-categoria="unico">Compensate once</button>
             <button type="button" class="button button-primary" data-categoria="mensal"><span class="checkout-plan-icon" aria-hidden="true"><img src="./contributors/icons/monthly-badge.png" alt=""></span><span>Monthly subscription</span></button>
@@ -381,6 +382,7 @@
               <ul data-verification-list></ul>
             </details>
           </aside>
+          <p class="checkout-rights"><bdi lang="pt" dir="ltr">João Mattos Levorin · CNPJ 63.965.607/0001-26 · Arceburgo, Minas Gerais, Brasil</bdi><br><span data-rights-text></span> <a data-rights="checkout_terms" target="_blank" rel="noopener"></a> · <a data-rights="checkout_privacy" target="_blank" rel="noopener"></a> · <a data-rights="checkout_refunds" target="_blank" rel="noopener"></a></p>
           <div class="checkout-acoes">
             <button type="button" class="button button-primary" data-categoria="avulso">Compensate once</button>
             <button type="button" class="button button-primary" data-categoria="mensal"><span class="checkout-plan-icon" aria-hidden="true"><img src="./contributors/icons/monthly-badge.png" alt=""></span><span>Monthly subscription</span></button>
@@ -941,6 +943,18 @@
             item.textContent = tTokens(chave, idioma, valores);
             return item;
           }));
+        });
+
+        document.querySelectorAll('.checkout-rights').forEach((linha) => {
+          linha.querySelector('[data-rights-text]').textContent = t('checkout_rights', idioma);
+          linha.querySelectorAll('[data-rights]').forEach((link) => {
+            link.textContent = t(link.dataset.rights, idioma);
+            link.href = {
+              checkout_terms: idioma === 'pt' ? '/compensation-service/' : '/compensation-service/en/',
+              checkout_privacy: `/privacy/privacy?lang=${idioma}`,
+              checkout_refunds: `/refunds/?lang=${idioma}`,
+            }[link.dataset.rights];
+          });
         });
 
         const painelCheckout = document.getElementById('checkout-compensacao');

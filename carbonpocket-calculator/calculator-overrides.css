@@ -723,3 +723,14 @@ html:lang(ja) h3 {
 #share-result .share-status:not(:empty) {
   margin-top: 10px;
 }
+
+.checkout-rights {
+  margin: 14px 0;
+  color: #b9c8bc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.checkout-rights a {
+  color: #72e19a;
+}

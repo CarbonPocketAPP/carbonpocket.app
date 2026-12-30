@@ -26,6 +26,8 @@ const staticDirectories = [
   'curiosity',
   'delete-account',
   'privacy',
+  'legal',
+  'refunds',
   'verify',
 ];
 const allowedExtensions = new Set([

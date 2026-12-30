@@ -390,7 +390,7 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
     }
     footer .copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
-    footer .links { display: flex; gap: 1.5rem; }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.5rem; }
     footer .links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: color 0.2s; }
     footer .links a:hover { color: #34d399; }
 
@@ -728,7 +728,8 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
             <span data-i18n="partner_badge_supplier">BR Carbon: credit supplier</span>
           </div>
           <h3 data-i18n="partner_title">Verified credits, fully disclosed</h3>
-          <p data-i18n="partner_text">Verra VCS certified REDD+ credits, retired in the public registry. Project, serial range and retirement ID are published for every cycle. Carbon Pocket is not certified or endorsed by Verra. Co-benefit information is that published by the project developer.</p>
+          <p data-i18n="partner_text">Credits come from REDD+ projects in the Brazilian Amazon under the Verra VCS standard. Co-benefit information is that published by the project developer.</p>
+          <p data-i18n="partner_status">No credits have been retired yet. We plan the first retirement for around mid-2027. We will publish the project, serial range and retirement ID when it is done.</p>
           <a class="partner-visit" href="https://brcarbon.com.br/brazilian-amazon/" target="_blank" rel="noopener noreferrer">Brazilian Amazon REDD+ APD Project ↗</a>
           <a class="partner-visit" href="https://brcarbon.com.br" target="_blank" rel="noopener" data-i18n="partner_visit">Visit brcarbon.com.br →</a>
         </div>
@@ -911,17 +912,19 @@ SECURITY HEADERS (configured in the root _headers file for Cloudflare):
   </main>
 
   <footer class="reveal">
-    <div class="copy" data-i18n="footer_copy">© 2026 CarbonPocket. All rights reserved.</div>
+    <div class="copy"><div data-i18n="footer_copy">© 2026 CarbonPocket. All rights reserved.</div>
+      <bdi lang="pt" dir="ltr">João Mattos Levorin · CNPJ 63.965.607/0001-26 · Arceburgo, Minas Gerais, Brasil</bdi></div>
     <div class="links">
       <a href="/privacy/privacy" data-i18n="footer_privacy">Privacy</a>
       <a href="/compensation-service/" data-i18n="footer_compensation">Compensation Service</a>
       <a href="/delete-account/delete-account" data-i18n="footer_delete_account">Delete Account</a>
+      <a href="/refunds/" data-i18n="footer_refunds">Cancel or refund</a>
       <a href="#hero" data-i18n="footer_top">Back to top</a>
       <a href="#" id="contactLink" data-i18n="footer_contact">Contact</a>
     </div>
   </footer>
 
-  <script src="translation.js?v=4"></script>
+  <script src="translation.js?v=5"></script>
   <script>
 
     let currentLanguage = 'en';
