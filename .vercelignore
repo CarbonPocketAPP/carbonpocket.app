@@ -1,9 +1,8 @@
-# Vercel runs only the API (api/ functions and the lib/ code they import).
-# The site itself is built and served elsewhere, so nothing else is
-# uploaded: no scratch files, scripts or large images on *.vercel.app.
-# vercel.json points the static output at vercel-static/ (a 404 page only),
-# so lib/ and the package files are bundled into the functions but are
-# never served as files.
+# Vercel runs the API (api/ functions and the lib/ code they import) and
+# serves the site that scripts/build-pages.mjs builds into public/.
+# Only what those two need is uploaded. Nothing outside public/ is served:
+# vercel.json points the static output there, so lib/ and the package files
+# are bundled into the functions but are never served as files.
 /*
 !/api
 !/lib
@@ -11,3 +10,30 @@
 !/package-lock.json
 !/vercel.json
 !/vercel-static
+!/scripts
+/scripts/*
+!/scripts/build-pages.mjs
+
+# Site files: keep in step with the allowlist in scripts/build-pages.mjs
+!/index.html
+!/translation.js
+!/brand.css
+!/icon.png
+!/01-onboarding-welcome-dark.jpg
+!/02-results-ring-dark.jpg
+!/03-recommendations-dark.jpg
+!/04-calculator-graph-dark.png
+!/share-home.png
+!/share-curiosity.png
+!/sitemap.xml
+!/CNAME
+!/_headers
+!/_redirects
+!/carbonpocket-calculator
+!/compensation-service
+!/curiosity
+!/delete-account
+!/privacy
+!/legal
+!/refunds
+!/verify

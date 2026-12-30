@@ -1,4 +1,29 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "vercel-static"
+  "buildCommand": "node scripts/build-pages.mjs && cp vercel-static/404.html public/404.html",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/:path(carbonpocket-calculator|carbonpocket-calculator/contributors|compensation-service|compensation-service/en|curiosity|refunds|verify)",
+      "destination": "/:path/",
+      "permanent": false
+    },
+    {
+      "source": "/:page(privacy/privacy|delete-account/delete-account|verify/verify|carbonpocket-calculator/ledger|carbonpocket-calculator/sucesso)",
+      "destination": "/:page.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!api/).*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" }
+      ]
+    }
+  ]
 }

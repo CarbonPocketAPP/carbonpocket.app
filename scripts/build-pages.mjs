@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'public');
+// Also list new entries in .vercelignore, or the Vercel build will not find them.
 const rootFiles = [
   'index.html',
   'translation.js',
