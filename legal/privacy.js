@@ -5,7 +5,7 @@ window.CP_LEGAL = {
     title: 'Privacy policy', updated: 'Last updated: 30 December 2026', back: 'Back to CarbonPocket',
     labels: ['Why', 'Legal basis', 'How long'],
     sections: [
-      ['1. Who we are', 'Carbon Pocket is run by an individual entrepreneur based in Brazil (“we”). We decide how your data is used, which makes us the controller. This policy covers the Carbon Pocket app and the website carbonpocket.app.', 'For any question or request about your data, write to info@carbonpocket.app.'],
+      ['1. Who we are', 'Carbon Pocket is run by João Mattos Levorin, an individual entrepreneur in Arceburgo, Minas Gerais, Brazil, CNPJ 63.965.607/0001-26 (“we”). We decide how your data is used, which makes us the controller. This policy covers the Carbon Pocket app and the website carbonpocket.app.', 'For any question or request about your data, write to info@carbonpocket.app.'],
       ['2. What we use, why, and for how long', { rows: [
         ['App profile: name, country, monthly footprint and its categories, and a random device ID', 'Run the app and keep your profile on our server', 'Contract with you', 'Until you delete your data'],
         ['Your email address and phone number, stored in coded form (hash)', 'Confirm your email, link purchases across devices and let friends find you', 'Consent', 'Until you delete your data'],
@@ -39,7 +39,7 @@ window.CP_LEGAL = {
     title: 'Política de Privacidade', updated: 'Última atualização: 30 de dezembro de 2026', back: 'Voltar ao CarbonPocket',
     labels: ['Para quê', 'Base legal', 'Por quanto tempo'],
     sections: [
-      ['1. Quem somos', 'O Carbon Pocket é operado por um empreendedor individual com sede no Brasil (“nós”). Decidimos como seus dados são usados, ou seja, somos o controlador. Esta política vale para o aplicativo Carbon Pocket e para o site carbonpocket.app.', 'Para qualquer dúvida ou pedido sobre seus dados, escreva para info@carbonpocket.app.'],
+      ['1. Quem somos', 'O Carbon Pocket é operado por João Mattos Levorin, microempreendedor individual em Arceburgo, Minas Gerais, Brasil, CNPJ 63.965.607/0001-26 (“nós”). Decidimos como seus dados são usados, ou seja, somos o controlador. Esta política vale para o aplicativo Carbon Pocket e para o site carbonpocket.app.', 'Para qualquer dúvida ou pedido sobre seus dados, escreva para info@carbonpocket.app.'],
       ['2. O que usamos, para quê e por quanto tempo', { rows: [
         ['Perfil no app: nome, país, pegada mensal e suas categorias, e um identificador aleatório do aparelho', 'Fazer o app funcionar e guardar seu perfil no nosso servidor', 'Contrato com você', 'Até você excluir seus dados'],
         ['Seu e-mail e seu número de telefone, guardados em forma codificada (hash)', 'Confirmar seu e-mail, vincular compras entre aparelhos e permitir que amigos encontrem você', 'Consentimento', 'Até você excluir seus dados'],
@@ -73,7 +73,7 @@ window.CP_LEGAL = {
     title: 'Política de privacidad', updated: 'Última actualización: 30 de diciembre de 2026', back: 'Volver a CarbonPocket',
     labels: ['Para qué', 'Base legal', 'Cuánto tiempo'],
     sections: [
-      ['1. Quiénes somos', 'Carbon Pocket está a cargo de un empresario individual con sede en Brasil («nosotros»). Decidimos cómo se usan tus datos, es decir, somos el responsable del tratamiento. Esta política se aplica a la app Carbon Pocket y al sitio web carbonpocket.app.', 'Para cualquier pregunta o solicitud sobre tus datos, escribe a info@carbonpocket.app.'],
+      ['1. Quiénes somos', 'Carbon Pocket está a cargo de João Mattos Levorin, empresario individual en Arceburgo, Minas Gerais, Brasil, CNPJ 63.965.607/0001-26 («nosotros»). Decidimos cómo se usan tus datos, es decir, somos el responsable del tratamiento. Esta política se aplica a la app Carbon Pocket y al sitio web carbonpocket.app.', 'Para cualquier pregunta o solicitud sobre tus datos, escribe a info@carbonpocket.app.'],
       ['2. Qué usamos, para qué y durante cuánto tiempo', { rows: [
         ['Perfil de la app: nombre, país, huella mensual y sus categorías, y un identificador aleatorio del dispositivo', 'Hacer funcionar la app y guardar tu perfil en nuestro servidor', 'Contrato contigo', 'Hasta que elimines tus datos'],
         ['Tu correo electrónico y tu número de teléfono, guardados en forma codificada (hash)', 'Confirmar tu correo, vincular compras entre dispositivos y permitir que tus amigos te encuentren', 'Consentimiento', 'Hasta que elimines tus datos'],
@@ -107,7 +107,7 @@ window.CP_LEGAL = {
     title: 'Politique de confidentialité', updated: 'Dernière mise à jour : 30 décembre 2026', back: 'Retour à CarbonPocket',
     labels: ['Pourquoi', 'Base légale', 'Combien de temps'],
     sections: [
-      ['1. Qui nous sommes', 'Carbon Pocket est exploité par un entrepreneur individuel établi au Brésil (« nous »). Nous décidons de l’utilisation de vos données : nous en sommes le responsable du traitement. Cette politique couvre l’application Carbon Pocket et le site carbonpocket.app.', 'Pour toute question ou demande sur vos données, écrivez à info@carbonpocket.app.'],
+      ['1. Qui nous sommes', 'Carbon Pocket est exploité par João Mattos Levorin, entrepreneur individuel à Arceburgo, Minas Gerais, Brésil, CNPJ 63.965.607/0001-26 (« nous »). Nous décidons de l’utilisation de vos données : nous en sommes le responsable du traitement. Cette politique couvre l’application Carbon Pocket et le site carbonpocket.app.', 'Pour toute question ou demande sur vos données, écrivez à info@carbonpocket.app.'],
       ['2. Ce que nous utilisons, pourquoi et combien de temps', { rows: [
         ['Profil de l’application : nom, pays, empreinte mensuelle et ses catégories, et un identifiant d’appareil aléatoire', 'Faire fonctionner l’application et conserver votre profil sur notre serveur', 'Contrat avec vous', 'Jusqu’à ce que vous supprimiez vos données'],
         ['Votre adresse e-mail et votre numéro de téléphone, conservés sous forme codée (hachage)', 'Confirmer votre e-mail, relier vos achats entre appareils et permettre à vos amis de vous trouver', 'Consentement', 'Jusqu’à ce que vous supprimiez vos données'],
@@ -141,7 +141,7 @@ window.CP_LEGAL = {
     title: 'Datenschutzerklärung', updated: 'Zuletzt aktualisiert: 30. Dezember 2026', back: 'Zurück zu CarbonPocket',
     labels: ['Wofür', 'Rechtsgrundlage', 'Wie lange'],
     sections: [
-      ['1. Wer wir sind', 'Carbon Pocket wird von einem Einzelunternehmen mit Sitz in Brasilien betrieben („wir“). Wir entscheiden, wie Ihre Daten verwendet werden, und sind damit der Verantwortliche. Diese Erklärung gilt für die App Carbon Pocket und die Website carbonpocket.app.', 'Bei Fragen oder Anliegen zu Ihren Daten schreiben Sie an info@carbonpocket.app.'],
+      ['1. Wer wir sind', 'Carbon Pocket wird von João Mattos Levorin betrieben, Einzelunternehmen in Arceburgo, Minas Gerais, Brasilien, CNPJ 63.965.607/0001-26 („wir“). Wir entscheiden, wie Ihre Daten verwendet werden, und sind damit der Verantwortliche. Diese Erklärung gilt für die App Carbon Pocket und die Website carbonpocket.app.', 'Bei Fragen oder Anliegen zu Ihren Daten schreiben Sie an info@carbonpocket.app.'],
       ['2. Was wir verwenden, wofür und wie lange', { rows: [
         ['App-Profil: Name, Land, monatlicher Fußabdruck und seine Kategorien sowie eine zufällige Geräte-ID', 'Die App betreiben und Ihr Profil auf unserem Server speichern', 'Vertrag mit Ihnen', 'Bis Sie Ihre Daten löschen'],
         ['Ihre E-Mail-Adresse und Telefonnummer, in codierter Form (Hash) gespeichert', 'Ihre E-Mail bestätigen, Käufe zwischen Geräten verknüpfen und Freunden ermöglichen, Sie zu finden', 'Einwilligung', 'Bis Sie Ihre Daten löschen'],
@@ -175,7 +175,7 @@ window.CP_LEGAL = {
     title: 'Informativa sulla privacy', updated: 'Ultimo aggiornamento: 30 dicembre 2026', back: 'Torna a CarbonPocket',
     labels: ['Perché', 'Base giuridica', 'Per quanto tempo'],
     sections: [
-      ['1. Chi siamo', 'Carbon Pocket è gestito da un imprenditore individuale con sede in Brasile («noi»). Decidiamo come vengono usati i tuoi dati, quindi siamo il titolare del trattamento. Questa informativa riguarda l’app Carbon Pocket e il sito carbonpocket.app.', 'Per qualsiasi domanda o richiesta sui tuoi dati, scrivi a info@carbonpocket.app.'],
+      ['1. Chi siamo', 'Carbon Pocket è gestito da João Mattos Levorin, impresa individuale ad Arceburgo, Minas Gerais, Brasile, CNPJ 63.965.607/0001-26 («noi»). Decidiamo come vengono usati i tuoi dati, quindi siamo il titolare del trattamento. Questa informativa riguarda l’app Carbon Pocket e il sito carbonpocket.app.', 'Per qualsiasi domanda o richiesta sui tuoi dati, scrivi a info@carbonpocket.app.'],
       ['2. Che cosa usiamo, perché e per quanto tempo', { rows: [
         ['Profilo dell’app: nome, paese, impronta mensile e relative categorie, e un identificativo casuale del dispositivo', 'Far funzionare l’app e conservare il tuo profilo sul nostro server', 'Contratto con te', 'Finché non elimini i tuoi dati'],
         ['Il tuo indirizzo email e il tuo numero di telefono, conservati in forma codificata (hash)', 'Confermare la tua email, collegare gli acquisti tra dispositivi e permettere agli amici di trovarti', 'Consenso', 'Finché non elimini i tuoi dati'],
@@ -209,7 +209,7 @@ window.CP_LEGAL = {
     title: 'プライバシーポリシー', updated: '最終更新日：2026年12月30日', back: 'CarbonPocketに戻る',
     labels: ['目的', '法的根拠', '保存期間'],
     sections: [
-      ['1. 運営者について', 'Carbon Pocketは、ブラジルを拠点とする個人事業主（以下「当方」）が運営しています。お客様のデータの利用方法を決める管理者は当方です。本ポリシーは、Carbon Pocketアプリとウェブサイト carbonpocket.app に適用されます。', 'データに関するご質問やご請求は、info@carbonpocket.app までご連絡ください。'],
+      ['1. 運営者について', 'Carbon Pocketは、ブラジル、ミナスジェライス州アルセブルゴの個人事業主 João Mattos Levorin（CNPJ 63.965.607/0001-26、以下「当方」）が運営しています。お客様のデータの利用方法を決める管理者は当方です。本ポリシーは、Carbon Pocketアプリとウェブサイト carbonpocket.app に適用されます。', 'データに関するご質問やご請求は、info@carbonpocket.app までご連絡ください。'],
       ['2. 利用するデータ、目的、保存期間', { rows: [
         ['アプリのプロフィール：名前、国、月間フットプリントとその内訳、ランダムな端末ID', 'アプリの提供と、サーバーでのプロフィールの保存', 'お客様との契約', 'データを削除するまで'],
         ['メールアドレスと電話番号（ハッシュ化して保存）', 'メールアドレスの確認、端末間での購入の連携、友だちによる検索', '同意', 'データを削除するまで'],
@@ -243,7 +243,7 @@ window.CP_LEGAL = {
     title: '개인정보 처리방침', updated: '최종 업데이트: 2026년 12월 30일', back: 'CarbonPocket으로 돌아가기',
     labels: ['목적', '법적 근거', '보관 기간'],
     sections: [
-      ['1. 운영자', 'Carbon Pocket은 브라질에 기반을 둔 개인사업자(이하 “운영자”)가 운영합니다. 운영자는 데이터의 이용 방법을 결정하는 개인정보처리자입니다. 이 방침은 Carbon Pocket 앱과 웹사이트 carbonpocket.app에 적용됩니다.', '데이터에 관한 질문이나 요청은 info@carbonpocket.app으로 보내 주세요.'],
+      ['1. 운영자', 'Carbon Pocket은 브라질 미나스제라이스주 아르세부르구의 개인사업자 João Mattos Levorin(CNPJ 63.965.607/0001-26, 이하 “운영자”)이 운영합니다. 운영자는 데이터의 이용 방법을 결정하는 개인정보처리자입니다. 이 방침은 Carbon Pocket 앱과 웹사이트 carbonpocket.app에 적용됩니다.', '데이터에 관한 질문이나 요청은 info@carbonpocket.app으로 보내 주세요.'],
       ['2. 이용하는 데이터, 목적 및 보관 기간', { rows: [
         ['앱 프로필: 이름, 국가, 월간 탄소 발자국과 세부 항목, 무작위 기기 ID', '앱 운영 및 서버에 프로필 보관', '이용자와의 계약', '데이터를 삭제할 때까지'],
         ['이메일 주소와 전화번호(해시로 변환하여 저장)', '이메일 확인, 기기 간 구매 연결, 친구가 이용자를 찾도록 지원', '동의', '데이터를 삭제할 때까지'],
@@ -277,7 +277,7 @@ window.CP_LEGAL = {
     title: '隐私政策', updated: '最后更新：2026年12月30日', back: '返回 CarbonPocket',
     labels: ['用途', '法律依据', '保存多久'],
     sections: [
-      ['1. 我们是谁', 'Carbon Pocket 由一位位于巴西的个体经营者（“我们”）运营。我们决定如何使用您的数据，因此是数据控制者。本政策适用于 Carbon Pocket 应用和网站 carbonpocket.app。', '如对您的数据有任何问题或请求，请写信至 info@carbonpocket.app。'],
+      ['1. 我们是谁', 'Carbon Pocket 由位于巴西米纳斯吉拉斯州阿尔塞布尔古的个体经营者 João Mattos Levorin（CNPJ 63.965.607/0001-26，以下称“我们”）运营。我们决定如何使用您的数据，因此是数据控制者。本政策适用于 Carbon Pocket 应用和网站 carbonpocket.app。', '如对您的数据有任何问题或请求，请写信至 info@carbonpocket.app。'],
       ['2. 我们使用哪些数据、用途及保存时间', { rows: [
         ['应用资料：姓名、国家、每月碳足迹及其类别，以及随机设备 ID', '运行应用并在我们的服务器上保存您的资料', '与您的合同', '直到您删除数据'],
         ['您的电子邮箱和电话号码，以编码形式（哈希）保存', '确认您的邮箱、在设备之间关联购买记录，并让朋友找到您', '同意', '直到您删除数据'],
@@ -311,7 +311,7 @@ window.CP_LEGAL = {
     title: 'Политика конфиденциальности', updated: 'Последнее обновление: 30 декабря 2026 г.', back: 'Вернуться в CarbonPocket',
     labels: ['Зачем', 'Правовое основание', 'Как долго'],
     sections: [
-      ['1. Кто мы', 'Carbon Pocket управляется индивидуальным предпринимателем из Бразилии («мы»). Мы решаем, как используются ваши данные, то есть являемся их оператором (контролёром). Эта политика действует для приложения Carbon Pocket и сайта carbonpocket.app.', 'По любым вопросам и запросам о ваших данных пишите на info@carbonpocket.app.'],
+      ['1. Кто мы', 'Carbon Pocket принадлежит индивидуальному предпринимателю João Mattos Levorin, Арсебургу, Минас-Жерайс, Бразилия, CNPJ 63.965.607/0001-26 («мы»). Мы решаем, как используются ваши данные, то есть являемся их оператором (контролёром). Эта политика действует для приложения Carbon Pocket и сайта carbonpocket.app.', 'По любым вопросам и запросам о ваших данных пишите на info@carbonpocket.app.'],
       ['2. Что мы используем, зачем и как долго', { rows: [
         ['Профиль в приложении: имя, страна, месячный след и его категории, случайный идентификатор устройства', 'Работа приложения и хранение вашего профиля на нашем сервере', 'Договор с вами', 'Пока вы не удалите данные'],
         ['Ваш адрес электронной почты и номер телефона в закодированном виде (хеш)', 'Подтверждение почты, связь покупок между устройствами и возможность для друзей найти вас', 'Согласие', 'Пока вы не удалите данные'],
@@ -345,7 +345,7 @@ window.CP_LEGAL = {
     title: 'سياسة الخصوصية', updated: 'آخر تحديث: 30 ديسمبر 2026', back: 'العودة إلى CarbonPocket',
     labels: ['الغرض', 'الأساس القانوني', 'المدة'],
     sections: [
-      ['1. من نحن', 'يدير Carbon Pocket صاحب عمل فردي مقره البرازيل («نحن»). نحن من يقرر كيفية استخدام بياناتك، أي أننا الجهة المتحكمة فيها. تسري هذه السياسة على تطبيق Carbon Pocket وموقع carbonpocket.app.', 'لأي سؤال أو طلب بشأن بياناتك، اكتب إلى info@carbonpocket.app.'],
+      ['1. من نحن', 'يدير Carbon Pocket João Mattos Levorin، وهو صاحب عمل فردي في أرسيبورغو، ميناس جيرايس، البرازيل، CNPJ 63.965.607/0001-26 («نحن»). نحن من يقرر كيفية استخدام بياناتك، أي أننا الجهة المتحكمة فيها. تسري هذه السياسة على تطبيق Carbon Pocket وموقع carbonpocket.app.', 'لأي سؤال أو طلب بشأن بياناتك، اكتب إلى info@carbonpocket.app.'],
       ['2. ما الذي نستخدمه ولماذا وإلى متى', { rows: [
         ['ملف التطبيق: الاسم والبلد والبصمة الشهرية وفئاتها ومعرّف عشوائي للجهاز', 'تشغيل التطبيق وحفظ ملفك على خادمنا', 'العقد معك', 'حتى تحذف بياناتك'],
         ['بريدك الإلكتروني ورقم هاتفك، محفوظان بشكل مشفّر (تجزئة)', 'تأكيد بريدك وربط المشتريات بين الأجهزة وتمكين الأصدقاء من العثور عليك', 'الموافقة', 'حتى تحذف بياناتك'],
@@ -379,7 +379,7 @@ window.CP_LEGAL = {
     title: 'Integritetspolicy', updated: 'Senast uppdaterad: 30 december 2026', back: 'Tillbaka till CarbonPocket',
     labels: ['Varför', 'Rättslig grund', 'Hur länge'],
     sections: [
-      ['1. Vilka vi är', 'Carbon Pocket drivs av en enskild företagare i Brasilien (”vi”). Vi bestämmer hur dina uppgifter används och är därmed personuppgiftsansvarig. Policyn gäller appen Carbon Pocket och webbplatsen carbonpocket.app.', 'Skriv till info@carbonpocket.app om du har en fråga eller begäran som gäller dina uppgifter.'],
+      ['1. Vilka vi är', 'Carbon Pocket drivs av João Mattos Levorin, enskild företagare i Arceburgo, Minas Gerais, Brasilien, CNPJ 63.965.607/0001-26 (”vi”). Vi bestämmer hur dina uppgifter används och är därmed personuppgiftsansvarig. Policyn gäller appen Carbon Pocket och webbplatsen carbonpocket.app.', 'Skriv till info@carbonpocket.app om du har en fråga eller begäran som gäller dina uppgifter.'],
       ['2. Vad vi använder, varför och hur länge', { rows: [
         ['Appprofil: namn, land, månatligt avtryck och dess kategorier samt ett slumpmässigt enhets-id', 'Driva appen och spara din profil på vår server', 'Avtal med dig', 'Tills du raderar dina uppgifter'],
         ['Din e-postadress och ditt telefonnummer, sparade i kodad form (hash)', 'Bekräfta din e-post, koppla köp mellan enheter och låta vänner hitta dig', 'Samtycke', 'Tills du raderar dina uppgifter'],

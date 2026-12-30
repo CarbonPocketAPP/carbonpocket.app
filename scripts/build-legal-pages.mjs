@@ -74,7 +74,7 @@ ${LANGUAGES.map(([code, name]) => `    <option value="${code}">${name}</option>`
 <h1>${escape(text.title)}</h1>
 ${text.updated ? `<p class="legal-updated">${escape(text.updated)}</p>\n` : ''}${sections}
 </main>
-<footer><a id="back" href="/">${escape(text.back)}</a></footer>
+<footer><a id="back" href="/">${escape(text.back)}</a><p><bdi lang="pt" dir="ltr">João Mattos Levorin · CNPJ 63.965.607/0001-26 · Arceburgo, Minas Gerais, Brasil</bdi></p></footer>
 <script src="/legal/${texts}.js"></script>
 <script src="/legal/legal.js"></script>
 </body>
