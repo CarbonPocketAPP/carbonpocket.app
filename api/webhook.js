@@ -126,6 +126,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
     const contribution = await registrarContribuicaoFatura({
       invoice,
       kg: kgInteiro,
+      category,
     });
     if (contribution.code) {
       await sendReceiptForContribution(
@@ -135,7 +136,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
           name: name === 'Anonymous' ? sanitizeName(customerName) : name,
           category,
           receiptUrl: invoice.hosted_invoice_url || '',
-          displayKg: category === 'anual' ? contribution.kg * 12 : contribution.kg,
+          displayKg: contribution.kg,
         },
         invoiceId,
         invoiceId,
@@ -189,9 +190,7 @@ async function processCheckoutSession(stripe, session, eventId) {
           currentSession.metadata?.nome || currentSession.customer_details?.name,
         ),
         category: currentSession.metadata?.categoria,
-        displayKg: currentSession.metadata?.categoria === 'anual'
-          ? contribution.kg * 12
-          : contribution.kg,
+        displayKg: contribution.kg,
       },
       eventId,
       currentSession.id,

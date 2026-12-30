@@ -1,8 +1,9 @@
-import { and, eq, isNull, sql } from 'drizzle-orm';
-import { attestations, retirementBatches } from '../lib/schema.js';
+import Stripe from 'stripe';
+import { APP_DB_NAME, collectRound, saveRound } from '../lib/round-records.js';
 import { createUnpooledDatabase } from './db-unpooled.js';
 
-const cycle = process.argv[2];
+const [cycle, option] = process.argv.slice(2);
+const previewOnly = option === '--preview';
 
 function projectDetailsFromEnvironment() {
   const details = {
@@ -25,102 +26,53 @@ function projectDetailsFromEnvironment() {
 }
 
 async function main() {
-  if (!/^\d{4}-\d{2}$/.test(cycle || '')) {
-    console.error('Uso: node scripts/close-round.js AAAA-MM');
+  if (!/^\d{4}-\d{2}$/.test(cycle || '') || (option && !previewOnly)) {
+    console.error('Uso: node scripts/close-round.js AAAA-MM [--preview]');
     process.exitCode = 1;
     return;
   }
 
   const { db, pool } = createUnpooledDatabase();
+  const { db: appDb, pool: appPool } = createUnpooledDatabase(APP_DB_NAME);
   try {
-    const [pending] = await db
-      .select({
-        totalKg: sql`coalesce(sum(${attestations.kg}), 0)`,
-      })
-      .from(attestations)
-      .where(and(
-        eq(attestations.status, 'pending_batch'),
-        isNull(attestations.batchId),
-      ));
+    if (!process.env.STRIPE_SECRET_KEY) {
+      throw new Error('STRIPE_SECRET_KEY é obrigatória para conferir os reembolsos.');
+    }
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+    const round = await collectRound({ db, appDb, stripe });
+    const sumKg = (sales) => sales.reduce((total, sale) => total + sale.kg, 0);
+    console.log('RESUMO_RODADA', {
+      cycle,
+      site: { vendas: round.pending.length, kg: sumKg(round.pending) },
+      siteSemRegistro: { vendas: round.missing.length, kg: sumKg(round.missing) },
+      app: { vendas: round.app.length, kg: sumKg(round.app) },
+      reembolsadasForaDaSoma: { vendas: round.refunded.length, kg: sumKg(round.refunded) },
+      totalKg: round.totalKg,
+      totalTonnes: round.totalTonnes,
+      roundingDelta: round.totalTonnes * 1000 - round.totalKg,
+    });
+    for (const sale of round.review) {
+      console.warn('CONFERIR_NA_STRIPE', { pagamento: sale.reference, kg: sale.kg, motivo: sale.reason });
+    }
 
-    const totalKg = Number(pending.totalKg);
-    if (totalKg === 0) {
+    if (round.totalKg === 0) {
       console.log('Nenhuma contribuição pendente para fechar.');
       return;
     }
-    if (!Number.isSafeInteger(totalKg) || totalKg < 0) {
-      throw new Error('A soma de kg pendentes está fora do intervalo seguro.');
+    if (previewOnly) {
+      console.log('Prévia: nada foi gravado.');
+      return;
     }
 
-    const totalTonnes = Math.ceil(totalKg / 1000);
-    const roundingDelta = totalTonnes * 1000 - totalKg;
-    console.log('ARREDONDAMENTO_RODADA', {
+    const saved = await saveRound(db, {
       cycle,
-      totalKg,
-      totalTonnes,
-      roundingDelta,
+      round,
+      projectDetails: projectDetailsFromEnvironment,
     });
-
-    await db.transaction(async (tx) => {
-      let [batch] = await tx
-        .select()
-        .from(retirementBatches)
-        .where(and(
-          eq(retirementBatches.cycle, cycle),
-          eq(retirementBatches.registry, 'verra'),
-        ))
-        .for('update');
-
-      if (!batch) {
-        const inserted = await tx
-          .insert(retirementBatches)
-          .values({
-            cycle,
-            registry: 'verra',
-            totalTonnes,
-            status: 'planned',
-            ...projectDetailsFromEnvironment(),
-          })
-          .onConflictDoNothing({
-            target: [retirementBatches.cycle, retirementBatches.registry],
-          })
-          .returning();
-
-        [batch] = inserted;
-        if (!batch) {
-          [batch] = await tx
-            .select()
-            .from(retirementBatches)
-            .where(and(
-              eq(retirementBatches.cycle, cycle),
-              eq(retirementBatches.registry, 'verra'),
-            ))
-            .for('update');
-        }
-      }
-
-      if (!batch) {
-        throw new Error('Não foi possível bloquear ou criar a rodada.');
-      }
-      if (batch.status !== 'planned') {
-        throw new Error('A rodada já foi aposentada ou publicada.');
-      }
-
-      await tx
-        .update(attestations)
-        .set({
-          batchId: batch.id,
-          status: 'attributed',
-        })
-        .where(and(
-          eq(attestations.status, 'pending_batch'),
-          isNull(attestations.batchId),
-        ));
-    });
-
-    console.log('RODADA_FECHADA', { cycle, totalKg, totalTonnes });
+    console.log('RODADA_FECHADA', { cycle, ...saved });
   } finally {
     await pool.end();
+    await appPool.end();
   }
 }
 

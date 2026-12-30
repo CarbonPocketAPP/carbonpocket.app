@@ -7,8 +7,8 @@ import { withWebsiteDatabase } from '../lib/database-url.js';
 dotenv.config({ path: '.env.local' });
 dotenv.config();
 
-export function createUnpooledDatabase() {
-  const connectionString = withWebsiteDatabase(process.env.DATABASE_URL_UNPOOLED);
+export function createUnpooledDatabase(databaseName) {
+  const connectionString = withWebsiteDatabase(process.env.DATABASE_URL_UNPOOLED, databaseName);
   if (!connectionString) {
     throw new Error('DATABASE_URL_UNPOOLED é obrigatória para scripts manuais.');
   }
