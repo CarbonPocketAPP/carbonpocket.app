@@ -20,13 +20,13 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
 | `tests/` | Node tests |
 | `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
-| `.vercelignore` | Vercel uploads only `api/`, `lib/`, the package files, `vercel.json` and `vercel-static/` |
-| `vercel.json` + `vercel-static/` | Vercel serves no static files except a 404 page; `lib/` is only bundled into the functions |
+| `.vercelignore` | What Vercel uploads: `api/`, `lib/`, the package files and the site files that `scripts/build-pages.mjs` copies |
+| `vercel.json` + `vercel-static/` | Vercel builds and serves `public/`, with security headers and a 404 page; `lib/` is only bundled into the functions |
 | `.env.example` | Names of the env vars set in Vercel |
 
 ## How it ships
 
-- Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app.
+- Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app until the domain is pointed to Vercel, which builds the same files.
 - API: Vercel project `carbonpocket.app` deploys `main` to production automatically.
 - See `README.md` for headers, Cloudflare and contributor grouping details.
 
