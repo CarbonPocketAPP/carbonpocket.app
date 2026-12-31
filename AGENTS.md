@@ -27,6 +27,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 ## How it ships
 
 - Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app.
+- GitHub also publishes the branch itself ("pages build and deployment"). `_config.yml` keeps server code and internal files out of that copy: add new internal folders there.
 - API: Vercel project `carbonpocket.app` deploys `main` to production automatically.
 - See `README.md` for headers, Cloudflare and contributor grouping details.
 

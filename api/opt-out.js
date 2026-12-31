@@ -1,7 +1,8 @@
 import Stripe from 'stripe';
 import { eq } from 'drizzle-orm';
 import { db } from '../lib/db.js';
-import { attestations, contributorProfiles } from '../lib/schema.js';
+import { attestations, contributorPayments, contributorProfiles } from '../lib/schema.js';
+import { findPurchase } from './manage-purchase.js';
 
 const responseMessage = 'Your request has been received.';
 const CODE_RE = /^CP-\d{4}-[A-HJ-NP-Z2-9]{8}$/;
@@ -56,47 +57,40 @@ export default async function handler(req, res) {
     }
 
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-    const session = await stripe.checkout.sessions.retrieve(contribution.paymentReference);
-    const sessionEmail = String(
-      session.customer_details?.email ?? session.customer_email ?? '',
-    ).trim().toLowerCase();
-    if (
-      !['paid', 'no_payment_required'].includes(session.payment_status) ||
-      sessionEmail !== email
-    ) {
+    // Works for a first purchase and for a subscription renewal.
+    const purchase = await findPurchase(stripe, contribution.paymentReference);
+    if (!purchase?.settled || purchase.email !== email) {
       return res.status(200).json({ message: responseMessage });
     }
 
-    await stripe.checkout.sessions.update(session.id, {
-      metadata: {
-        ...session.metadata,
-        opt_out: 'true',
-        exibir_nome: 'false',
-      },
-    });
-
-    const subscriptionId = typeof session.subscription === 'string'
-      ? session.subscription
-      : session.subscription?.id;
-    if (subscriptionId) {
-      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-      await stripe.subscriptions.update(subscriptionId, {
-        metadata: {
-          ...subscription.metadata,
-          opt_out: 'true',
-          exibir_nome: 'false',
-        },
+    const optedOut = { opt_out: 'true', exibir_nome: 'false' };
+    if (contribution.paymentReference.startsWith('cs_')) {
+      await stripe.checkout.sessions.update(contribution.paymentReference, {
+        metadata: { ...purchase.metadata, ...optedOut },
+      });
+    }
+    if (purchase.subscriptionId) {
+      const subscription = await stripe.subscriptions.retrieve(purchase.subscriptionId);
+      await stripe.subscriptions.update(purchase.subscriptionId, {
+        metadata: { ...subscription.metadata, ...optedOut },
       });
     }
 
-    if (contribution.contributorId) {
+    // A renewal's profile is linked to its payment, not to its receipt code.
+    const [payment] = contribution.contributorId ? [] : await db
+      .select({ contributorId: contributorPayments.contributorId })
+      .from(contributorPayments)
+      .where(eq(contributorPayments.stripeReference, contribution.paymentReference))
+      .limit(1);
+    const contributorId = contribution.contributorId || payment?.contributorId;
+    if (contributorId) {
       await db
         .update(contributorProfiles)
         .set({
           consentToPublish: false,
           updatedAt: new Date(),
         })
-        .where(eq(contributorProfiles.id, contribution.contributorId));
+        .where(eq(contributorProfiles.id, contributorId));
     }
   } catch (error) {
     console.error('ERRO_STRIPE_EXCLUSAO_NOME', error?.type, error?.code);

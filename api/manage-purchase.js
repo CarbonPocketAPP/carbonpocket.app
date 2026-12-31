@@ -24,6 +24,8 @@ export async function findPurchase(stripe, reference) {
     return {
       email: lower(invoice.customer_email),
       paid: invoice.status === 'paid',
+      settled: invoice.status === 'paid',
+      metadata: invoice.metadata,
       requestedAt: invoice.metadata?.refund_requested_at,
       amount: invoice.amount_paid,
       currency: invoice.currency,
@@ -40,6 +42,9 @@ export async function findPurchase(stripe, reference) {
   return {
     email: lower(session.customer_details?.email ?? session.customer_email),
     paid: session.payment_status === 'paid',
+    // Also true for a purchase that cost nothing.
+    settled: ['paid', 'no_payment_required'].includes(session.payment_status),
+    metadata: session.metadata,
     requestedAt: session.metadata?.refund_requested_at,
     amount: session.amount_total,
     currency: session.currency,

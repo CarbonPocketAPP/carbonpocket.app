@@ -66,6 +66,8 @@ export default async function handler(req, res) {
       email,
       name,
       consent,
+      // The app marks renewals as 'invoice'.
+      freshConsent: paymentType === 'checkout',
     });
     return res.status(200).json({ ok: true, created: result.created });
   } catch (error) {

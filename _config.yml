@@ -1,0 +1,21 @@
+# GitHub also publishes this branch on its own ("pages build and deployment"),
+# next to .github/workflows/pages.yml. When that copy goes live it holds every
+# file in the repository, so keep server code and internal files out of it.
+exclude:
+  - api/
+  - lib/
+  - scripts/
+  - tests/
+  - workers/
+  - vercel-static/
+  - node_modules/
+  - carbonpocket-calculator/email/
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - _verify_translations.py
+  - drizzle.config.js
+  - package.json
+  - package-lock.json
+  - vercel.json
+  - wrangler.jsonc
