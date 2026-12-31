@@ -22,6 +22,7 @@ test('every page has a Content-Security-Policy', async () => {
   for (const page of pages) {
     const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
     assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';/, page);
+    assert.match(html, /object-src 'none'; base-uri 'self'; form-action 'self'/, page);
   }
 });
 

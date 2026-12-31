@@ -110,6 +110,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
     email,
     name: name === 'Anonymous' ? sanitizeName(customerName) : name,
     consent: isPublicConsent(metadata),
+    freshConsent: invoice.billing_reason === 'subscription_create',
   });
   console.log(result.created ? 'WEBHOOK_INVOICE_RECORDED' : 'WEBHOOK_INVOICE_DUPLICATE', JSON.stringify({
     invoice_id: invoiceId,
@@ -170,6 +171,7 @@ async function processCheckoutSession(stripe, session, eventId) {
         email,
         name,
         consent,
+        freshConsent: true,
         attestationPaymentReference: currentSession.id,
       });
     } else {
@@ -178,6 +180,7 @@ async function processCheckoutSession(stripe, session, eventId) {
         email,
         name,
         consent,
+        freshConsent: true,
       });
     }
   }
