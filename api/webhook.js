@@ -12,6 +12,7 @@ import { sendContributionReceipt } from '../lib/receipt-email.js';
 import { db } from '../lib/db.js';
 import {
   clampKg,
+  creditType,
   normalizeCountryCode,
   isPublicConsent,
   invoiceLineForSubscription,
@@ -136,6 +137,7 @@ async function accumulatePaidInvoice(stripe, invoice) {
           email,
           name: name === 'Anonymous' ? sanitizeName(customerName) : name,
           category,
+          credit: creditType(metadata),
           receiptUrl: invoice.hosted_invoice_url || '',
           displayKg: contribution.kg,
         },
@@ -193,6 +195,7 @@ async function processCheckoutSession(stripe, session, eventId) {
           currentSession.metadata?.nome || currentSession.customer_details?.name,
         ),
         category: currentSession.metadata?.categoria,
+        credit: creditType(currentSession.metadata),
         displayKg: contribution.kg,
       },
       eventId,
@@ -235,6 +238,7 @@ async function sendReceiptForContribution(contribution, details, eventId, paymen
         : category === 'mensal'
           ? 'Starter Compensation'
           : 'One-time purchase',
+      credit: details.credit,
       displayKg: details.displayKg,
     });
     if (!result.sent) {

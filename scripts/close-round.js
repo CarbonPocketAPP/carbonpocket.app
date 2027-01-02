@@ -46,6 +46,7 @@ async function main() {
       site: { vendas: round.pending.length, kg: sumKg(round.pending) },
       siteSemRegistro: { vendas: round.missing.length, kg: sumKg(round.missing) },
       app: { vendas: round.app.length, kg: sumKg(round.app) },
+      arrForaDaSoma: { vendas: round.arr.length, kg: sumKg(round.arr) },
       reembolsadasForaDaSoma: { vendas: round.refunded.length, kg: sumKg(round.refunded) },
       totalKg: round.totalKg,
       totalTonnes: round.totalTonnes,

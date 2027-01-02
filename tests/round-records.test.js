@@ -32,7 +32,7 @@ test('refunds are found on one-time, first subscription and renewal payments', a
 
 test('a partial refund or dispute still counts but is listed for review', async () => {
   const state = (charge) => stripeSaleState(stripeWith({ invoice: { charge } }), 'in_1');
-  assert.deepEqual(await state({ refunded: false, amount_refunded: 0 }), { refunded: false, review: null });
+  assert.deepEqual(await state({ refunded: false, amount_refunded: 0 }), { refunded: false, review: null, credit: 'redd' });
   assert.equal((await state({ refunded: false, amount_refunded: 5 })).review, 'reembolso parcial');
   assert.equal((await state({ refunded: false, amount_refunded: 0, disputed: true })).review, 'contestado');
 });

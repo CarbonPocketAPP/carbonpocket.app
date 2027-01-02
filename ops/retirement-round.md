@@ -10,6 +10,9 @@ the round and assigns every sale to it. It counts:
   writes the missing record;
 - confirmed app purchases, read from `offset_purchase` in the app's database.
 
+ARR sales are left out and shown as `arrForaDaSoma`: these rounds retire REDD+
+credits (see `arr-credits.md`).
+
 Each website sale is checked in Stripe first: a full refund is left out and marked
 with `reversed_at`; a partial refund or dispute is counted and listed for a manual
 check. Entries whose payment reference starts with `test:` never count.

@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { sanitizeName } from './name.js';
 import { db } from '../lib/db.js';
 import { attestations } from '../lib/schema.js';
+import { creditType } from '../lib/stripe-metadata.js';
 import { maskEmail } from '../lib/mask-email.js';
 
 function formatarBRL(centavos) {
@@ -63,6 +64,7 @@ export default async function handler(req, res) {
       quantity: session.line_items?.data?.[0]?.quantity ?? null,
       customer_email: maskEmail(session.customer_details?.email ?? session.customer_email ?? null),
       categoria: session.metadata?.categoria ?? null,
+      credito: creditType(session.metadata),
       emissao_kg: session.metadata?.emissao_kg ?? null,
       nome: sanitizeName(session.metadata?.nome),
       database_code: databaseCode,
