@@ -24,3 +24,6 @@ desktop.ini
 node_modules/
 .wrangler
 public/
+
+# Code map, rebuilt locally with graphify
+graphify-out/

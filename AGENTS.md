@@ -1,42 +1,22 @@
 # AGENTS.md: carbonpocket.app website router
 
-Start here. This file only points to where things are. It does not hold the details.
+The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverless functions in `api/`, with shared server code in `lib/`.
 
-## Where am I
+## Read less
 
-The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverless functions.
-
-| Path | What it is |
-|---|---|
-| `index.html`, `translation.js` | Landing page and its strings |
-| `carbonpocket-calculator/` | Calculator, Stripe checkout, success page, ledger, receipt page |
-| `carbonpocket-calculator/contributors/` | Public contributors page and its strings |
-| `curiosity/` | Question of the day and comparisons by country: figures in `data.js`, strings in `translations.js` |
-| `compensation-service/` | Service terms (PT, and `en/`) |
-| `privacy/`, `delete-account/`, `refunds/` | Legal pages, written by `scripts/build-legal-pages.mjs` from the 12-language texts in `legal/` |
-| `verify/` | Email verification |
-| `api/` | Vercel functions: checkout, Stripe webhook, contributors, ledger, session, opt-out, name, subscription cancelling, refund requests |
-| `lib/` | Shared server code: Drizzle schema (`lib/schema.js`), receipt email (`lib/receipt-email.js`), Stripe metadata helpers (`lib/stripe-metadata.js`: reuse, do not copy) |
-| `scripts/` | Pages build (`scripts/build-pages.mjs`), reviewed SQL, one-off maintenance scripts |
-| `tests/` | Node tests |
-| `workers/verify/` | Source of the Cloudflare Worker `carbonpocket-verify` (app email verification); deployed by hand, see its README |
-| `.vercelignore` | Vercel uploads only `api/`, `lib/`, the package files, `vercel.json` and `vercel-static/` |
-| `vercel.json` + `vercel-static/` | Vercel serves no static files except a 404 page; `lib/` is only bundled into the functions |
-| `.env.example` | Names of the env vars set in Vercel |
-
-## How it ships
-
-- Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app.
-- GitHub also publishes the branch itself ("pages build and deployment"). `_config.yml` keeps server code and internal files out of that copy: add new internal folders there.
-- API: Vercel project `carbonpocket.app` deploys `main` to production automatically.
-- See `README.md` for headers, Cloudflare and contributor grouping details.
+- Find code with the graphify map instead of opening files (`uv tool install graphifyy` once):
+  `GRAPHIFY_BACKEND=none graphify extract . --code-only` (3 seconds), then `graphify explain "<function or file>"`
+  (where it is, what calls it) or `graphify affected "<function>"` (what a change touches). Open only those lines.
+- Never open these whole, use grep: `translation.js`, `carbonpocket-calculator/translation*.js`, `curiosity/translations.js`, `legal/privacy.js` (40 to 190 KB each), and `carbonpocket-calculator/assets/` (minified bundle).
 
 ## Rules that always apply
 
-- Never run `drizzle-kit push`. Migrations are reviewed SQL in `scripts/*.sql`, run by hand on Neon.
+- Never run `drizzle-kit push`. Migrations are reviewed SQL in `scripts/sql/*.sql`, run by hand on Neon.
 - Any visible text change goes in all 12 languages (en, pt, es, fr, de, it, ja, ko, zh, ru, ar, sv).
   Check each one rendered, not just the keys.
 - The receipt email is sent once per purchase from the webhook. Keep the send-once guard.
+- Keep the CSP `<meta>` tag in every new page.
+- This repo is public, and GitHub also publishes the branch itself: add new internal folders to `_config.yml`.
 
 ## Where to go for task X
 
@@ -44,9 +24,20 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 |---|---|
 | Change landing page text | `index.html` + `translation.js` |
 | Change calculator or checkout text | `carbonpocket-calculator/translation.js`, `carbonpocket-calculator/translation2.js` |
+| Change the contributors page | `carbonpocket-calculator/contributors/` |
 | Change curiosity questions or figures | `curiosity/data.js` + `curiosity/translations.js` (`carbonpocket-calculator/share-result.js` repeats three figures). Questions and their order match the app's `lib/dailyQuestion.ts`: change both |
-| Change receipt page or email text | `carbonpocket-calculator/receipt-translations.js`, `lib/receipt-email.js` |
-| Change the privacy, deletion or refund page | `legal/*.js`, then `node scripts/build-legal-pages.mjs` |
+| Change receipt page or email text | `carbonpocket-calculator/receipt-translations.js`, `lib/receipt-email.js`; template and test send: `ops/receipt-email.md` |
+| Change the privacy, deletion or refund page | `legal/*.js`, then `node scripts/build-legal-pages.mjs` (it writes `privacy/`, `delete-account/`, `refunds/`) |
+| Change the service terms | `compensation-service/` (PT) and `compensation-service/en/` |
 | Change cancelling or refund requests | `api/manage-purchase.js`, `lib/stripe-portal.js`, `lib/refund-email.js` |
-| Change payments or prices | `api/checkout.js`, `api/webhook.js`, Stripe price IDs in `.env.example` |
-| Change the database | `lib/schema.js` + a new SQL file in `scripts/` |
+| Change payments or prices | `api/checkout.js`, `api/webhook.js`, `lib/stripe-metadata.js` (reuse, do not copy), Stripe price IDs in `.env.example` |
+| Change the database | `lib/schema.js` + a new SQL file in `scripts/sql/` |
+| Change app email verification | `verify/` (page) and `workers/verify/` (Cloudflare Worker, deployed by hand, see its README) |
+| Close or publish a retirement round | `ops/retirement-round.md` |
+| Import or link past contributors | `ops/contributor-ledger.md` |
+
+## How it ships
+
+- Static pages: `scripts/build-pages.mjs` builds `public/` from an allowlist; GitHub Pages (`.github/workflows/pages.yml`) serves it at carbonpocket.app. Headers and Cloudflare: `README.md`.
+- API: Vercel project `carbonpocket.app` deploys `main` to production automatically. `.vercelignore` uploads only `api/`, `lib/`, the package files, `vercel.json` and `vercel-static/` (a 404 page).
+- Tests: `npm test`.

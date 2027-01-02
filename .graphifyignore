@@ -1,0 +1,4 @@
+# Left out of the graphify code map: minified bundle and build output
+carbonpocket-calculator/assets/
+*.min.js
+public/
