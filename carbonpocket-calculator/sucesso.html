@@ -240,6 +240,7 @@
       </section>
     </main>
     <script>
+      const ARR_PROJECT_LABEL = 'ARR · BR Carbon';
       const CHECKOUT_API = 'https://carbonpocketapp.vercel.app/api/session';
       const sessionId = new URLSearchParams(window.location.search).get('session_id');
       const receiptTranslations = window.CARBONPOCKET_RECEIPT_TRANSLATIONS;
@@ -432,7 +433,7 @@
             context.fillText(badgeText, badgeX + 13, badgeY + 23, badgeWidth - 20);
           }
         }
-        drawReceiptRow(text('project'), 'Brazilian Amazon REDD+ APD');
+        drawReceiptRow(text('project'), payment.credito === 'arr' ? ARR_PROJECT_LABEL : 'Brazilian Amazon REDD+ APD');
         drawReceiptRow(text('volume'), volume);
         if (payment.database_code) {
           drawReceiptRow(text('code'), payment.database_code);
@@ -557,6 +558,12 @@
             payment.payment_status === 'no_payment_required'
           ) {
             currentPayment = payment;
+            if (payment.credito === 'arr') {
+              // The ARR project is not chosen yet, so there is no page to link to.
+              const project = document.getElementById('payment-project');
+              project.textContent = ARR_PROJECT_LABEL;
+              project.removeAttribute('href');
+            }
             paymentState = 'completed';
             applyLanguage();
           } else if (payment.payment_status === 'unpaid') {

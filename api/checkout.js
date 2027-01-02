@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { sanitizeName } from './name.js';
+import { creditType } from '../lib/stripe-metadata.js';
 
 const priceIds = {
   unico: process.env.STRIPE_PRICE_UNICO,
@@ -7,6 +8,16 @@ const priceIds = {
   avulso: process.env.STRIPE_PRICE_UNICO,
   mensal: process.env.STRIPE_PRICE_MENSAL,
   anual: process.env.STRIPE_PRICE_ANUAL,
+};
+
+// Créditos ARR: preparados, ainda fora de venda. Só são aceitos com ARR_SALES=true
+// e com Prices próprios, para que a Stripe nunca cobre ARR com o nome de REDD+.
+// Veja ops/arr-credits.md.
+const arrPriceIds = {
+  unico: process.env.STRIPE_PRICE_ARR_UNICO,
+  avulso: process.env.STRIPE_PRICE_ARR_UNICO,
+  mensal: process.env.STRIPE_PRICE_ARR_MENSAL,
+  anual: process.env.STRIPE_PRICE_ARR_ANUAL,
 };
 
 // Converte o valor informado pelo Stripe sem mascarar valores decimais ou nulos.
@@ -90,6 +101,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ erro: 'Invalid credit amount.' });
   }
 
+  const credito = creditType(body);
+  if (credito === 'arr' && process.env.ARR_SALES !== 'true') {
+    return res.status(400).json({ erro: 'Credit type not available' });
+  }
+
   try {
     const requiredVariables = {
       STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
@@ -97,6 +113,13 @@ export default async function handler(req, res) {
       STRIPE_PRICE_MENSAL: process.env.STRIPE_PRICE_MENSAL,
       STRIPE_PRICE_ANUAL: process.env.STRIPE_PRICE_ANUAL,
       SITE_URL: process.env.SITE_URL,
+      ...(credito === 'arr'
+        ? {
+            STRIPE_PRICE_ARR_UNICO: arrPriceIds.unico,
+            STRIPE_PRICE_ARR_MENSAL: arrPriceIds.mensal,
+            STRIPE_PRICE_ARR_ANUAL: arrPriceIds.anual,
+          }
+        : {}),
     };
     const missingVariables = Object.entries(requiredVariables)
       .filter(([, value]) => !value)
@@ -129,6 +152,7 @@ export default async function handler(req, res) {
       nome,
       emissao_kg: String(quantidade),
       categoria,
+      credito,
       opt_out: String(optOut),
       exibir_nome: String(publicNameConsent),
       // Registra a origem da compra; o app deve enviar origem = 'app'.
@@ -139,7 +163,7 @@ export default async function handler(req, res) {
       mode,
       line_items: [
         {
-          price: priceIds[categoria],
+          price: (credito === 'arr' ? arrPriceIds : priceIds)[categoria],
           quantity: quantidade,
         },
       ],

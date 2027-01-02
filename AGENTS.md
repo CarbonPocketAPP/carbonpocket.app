@@ -33,6 +33,7 @@ The Carbon Pocket website: static HTML/CSS/JS (no framework) plus Vercel serverl
 | Change payments or prices | `api/checkout.js`, `api/webhook.js`, `lib/stripe-metadata.js` (reuse, do not copy), Stripe price IDs in `.env.example` |
 | Change the database | `lib/schema.js` + a new SQL file in `scripts/sql/` |
 | Change app email verification | `verify/` (page) and `workers/verify/` (Cloudflare Worker, deployed by hand, see its README) |
+| Put ARR credits on sale (prepared, hidden) | `ops/arr-credits.md` |
 | Close or publish a retirement round | `ops/retirement-round.md` |
 | Import or link past contributors | `ops/contributor-ledger.md` |
 
